@@ -178,7 +178,8 @@ def main():
     estado = carregar_estado()
     atualizar_shopee(estado)
     ofertas = ler_planilha() + estado.get("shopee", [])   # planilha tem prioridade
-    gerar_vitrine(ofertas, agora)
+    if ofertas:  # sem planilha ligada, mantém a vitrine que já está no ar
+        gerar_vitrine(ofertas, agora)
     dentro_do_horario = HORA_INICIO <= agora.hour < HORA_FIM
     o = escolher(ofertas, estado, agora) if dentro_do_horario else None
     if not dentro_do_horario:
