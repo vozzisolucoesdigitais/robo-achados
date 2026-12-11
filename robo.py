@@ -186,8 +186,7 @@ def main():
     elif not o:
         print("Nenhuma oferta nova na fila.")
     elif env("DRY_RUN") or not env("TELEGRAM_TOKEN"):
-        print("[teste] postaria:\n" + legenda(o))
-        estado["postados"][o["link_afiliado"]] = agora.isoformat()
+        print("[teste] postaria (nada foi postado nem marcado):\n" + legenda(o))
     else:
         postar_telegram(o)
         estado["postados"][o["link_afiliado"]] = agora.isoformat()
