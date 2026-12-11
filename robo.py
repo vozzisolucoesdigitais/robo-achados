@@ -113,13 +113,19 @@ def atualizar_shopee(estado):
 
 
 # ---------- escolha e postagem ----------
+def alternar(candidatos, ultima_loja):
+    """Prefere uma loja diferente da última postada, para variar entre os marketplaces."""
+    for o in candidatos:
+        if o.get("loja") != ultima_loja:
+            return o
+    return candidatos[0] if candidatos else None
+
+
 def escolher(ofertas, estado, agora):
     limite = agora - timedelta(days=NAO_REPETIR_DIAS)
-    for o in ofertas:
-        quando = estado["postados"].get(o["link_afiliado"])
-        if not quando or datetime.fromisoformat(quando) < limite:
-            return o
-    return None
+    livres = [o for o in ofertas if not estado["postados"].get(o["link_afiliado"])
+              or datetime.fromisoformat(estado["postados"][o["link_afiliado"]]) < limite]
+    return alternar(livres, estado.get("ultima_loja"))
 
 
 def legenda(o):
@@ -280,17 +286,20 @@ def main():
     else:
         postar_telegram(o)
         estado["postados"][o["link_afiliado"]] = agora.isoformat()
+        estado["ultima_loja"] = o.get("loja")
         print("Postado:", o["titulo"])
     # Instagram e Facebook: 3 vezes por dia, a oferta mais antiga ainda não postada nas redes
     if env("META_PAGE_TOKEN") and vez_das_redes(estado, agora):
         estado.setdefault("meta_postados", {})
         limite = agora - timedelta(days=7)
-        rede = next((x for x in ofertas if not estado["meta_postados"].get(x["link_afiliado"])
-                     or datetime.fromisoformat(estado["meta_postados"][x["link_afiliado"]]) < limite), None)
+        livres = [x for x in ofertas if not estado["meta_postados"].get(x["link_afiliado"])
+                  or datetime.fromisoformat(estado["meta_postados"][x["link_afiliado"]]) < limite]
+        rede = alternar(livres, estado.get("meta_ultima_loja"))
         if rede:
             try:
                 print("Redes:", postar_redes(rede), "->", rede["titulo"])
                 estado["meta_postados"][rede["link_afiliado"]] = agora.isoformat()
+                estado["meta_ultima_loja"] = rede.get("loja")
             except Exception as e:
                 print("Falha ao postar nas redes:", e)
     salvar_estado(estado)
