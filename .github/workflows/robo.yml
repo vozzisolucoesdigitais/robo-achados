@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "*/30 * * * *"   # a cada 30 minutos (o robô só posta das 7h às 23h, horário de Brasília)
   workflow_dispatch:          # botão "Run workflow" para rodar na hora
+    inputs:
+      testar_redes:
+        description: "Postar agora no Instagram e no Facebook (teste)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -29,6 +34,7 @@ jobs:
           SHOPEE_SECRET: ${{ secrets.SHOPEE_SECRET }}
           SHOPEE_PALAVRAS: ${{ vars.SHOPEE_PALAVRAS }}
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          META_FORCAR: ${{ inputs.testar_redes && '1' || '' }}
           META_PAGE_ID: "1004891909370407"      # página Shopee.Mercado-livre. Amazon
           META_IG_USER_ID: "17841477065391951"  # @shopee.mercadolivre.amazon
           LINK_GRUPO_TELEGRAM: ${{ vars.LINK_GRUPO_TELEGRAM }}

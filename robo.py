@@ -224,6 +224,8 @@ def postar_redes(o):
 
 
 def vez_das_redes(estado, agora):
+    if env("META_FORCAR"):
+        return True
     if agora.hour not in META_HORARIOS:
         return False
     chave = agora.strftime("%Y-%m-%d-%H")
