@@ -1,0 +1,199 @@
+#!/usr/bin/env python3
+"""Robô de achados: lê a planilha de ofertas, posta 1 oferta por vez no Telegram
+e gera a vitrine (docs/index.html). Sem dependências externas (só Python 3.10+).
+
+Variáveis de ambiente (no GitHub: Settings > Secrets and variables > Actions):
+  PLANILHA_CSV_URL   link CSV da planilha publicada (Arquivo > Compartilhar > Publicar na Web > CSV)
+  TELEGRAM_TOKEN     token do bot criado no @BotFather
+  TELEGRAM_CHAT_ID   id do grupo (ex.: -1001234567890) ou @nome_do_canal
+  SHOPEE_APP_ID      (opcional) AppID da Open API de Afiliados Shopee
+  SHOPEE_SECRET      (opcional) senha da Open API
+  SHOPEE_PALAVRAS    (opcional) termos de busca separados por vírgula
+  LINK_GRUPO_TELEGRAM / LINK_CANAL_WHATSAPP / LINK_INSTAGRAM  (opcional) aparecem na vitrine
+  DRY_RUN=1          não posta nada, só mostra o que faria
+"""
+import csv, hashlib, html, io, json, os, sys, time, urllib.parse, urllib.request
+from datetime import datetime, timedelta, timezone
+
+BRT = timezone(timedelta(hours=-3))
+AQUI = os.path.dirname(os.path.abspath(__file__))
+ESTADO = os.path.join(AQUI, "estado.json")
+VITRINE = os.path.join(AQUI, "docs", "index.html")
+MODELO = os.path.join(AQUI, "vitrine_modelo.html")
+HORA_INICIO, HORA_FIM = 7, 23          # posta só entre 7h e 23h (horário de Brasília)
+NAO_REPETIR_DIAS = 3                   # não repete o mesmo link por N dias
+SHOPEE_URL = "https://open-api.affiliate.shopee.com.br/graphql"
+
+
+def env(nome, padrao=""):
+    return os.environ.get(nome, padrao).strip()
+
+
+def baixar(url, dados=None, cabecalhos=None):
+    req = urllib.request.Request(url, data=dados, headers=cabecalhos or {"User-Agent": "robo-achados"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read().decode("utf-8")
+
+
+def carregar_estado():
+    if os.path.exists(ESTADO):
+        with open(ESTADO, encoding="utf-8") as f:
+            return json.load(f)
+    return {"postados": {}, "shopee": []}
+
+
+def salvar_estado(estado):
+    with open(ESTADO, "w", encoding="utf-8") as f:
+        json.dump(estado, f, ensure_ascii=False, indent=1)
+
+
+def ler_planilha():
+    url = env("PLANILHA_CSV_URL")
+    if url.startswith("http"):
+        texto = baixar(url)
+    elif url:  # caminho local, para teste
+        texto = open(url, encoding="utf-8").read()
+    else:
+        return []
+    linhas = []
+    for l in csv.DictReader(io.StringIO(texto)):
+        l = {k.strip().lower(): (v or "").strip() for k, v in l.items() if k}
+        if l.get("link_afiliado", "").startswith("http") and l.get("status", "fila") not in ("pausado", "exemplo"):
+            linhas.append(l)
+    return linhas
+
+
+# ---------- Shopee Open API (só funciona depois que a Shopee liberar o acesso) ----------
+def shopee_buscar(palavra, limite=10):
+    app_id, segredo = env("SHOPEE_APP_ID"), env("SHOPEE_SECRET")
+    consulta = ('{productOfferV2(keyword:%s, sortType:2, page:1, limit:%d)'
+                '{nodes{itemId productName priceMin priceDiscountRate imageUrl offerLink sales ratingStar commissionRate}}}'
+                % (json.dumps(palavra), limite))
+    corpo = json.dumps({"query": consulta}, separators=(",", ":"))
+    ts = str(int(time.time()))
+    assinatura = hashlib.sha256((app_id + ts + corpo + segredo).encode()).hexdigest()
+    cab = {"Content-Type": "application/json",
+           "Authorization": f"SHA256 Credential={app_id}, Timestamp={ts}, Signature={assinatura}"}
+    resp = json.loads(baixar(SHOPEE_URL, corpo.encode(), cab))
+    if resp.get("errors"):
+        raise RuntimeError(resp["errors"])
+    saida = []
+    for n in resp["data"]["productOfferV2"]["nodes"]:
+        if float(n.get("ratingStar") or 0) < 4.5:
+            continue
+        saida.append({"loja": "Shopee", "titulo": n["productName"], "preco": fmt_preco(n.get("priceMin")),
+                      "preco_antigo": "", "link_afiliado": n["offerLink"], "imagem_url": n.get("imageUrl", ""),
+                      "categoria": palavra, "cupom": "",
+                      "desconto": str(n.get("priceDiscountRate") or "")})
+    return saida
+
+
+def fmt_preco(v):
+    try:
+        return f"{float(v):,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    except (TypeError, ValueError):
+        return str(v or "")
+
+
+def atualizar_shopee(estado):
+    if not (env("SHOPEE_APP_ID") and env("SHOPEE_SECRET")):
+        return
+    palavras = [p.strip() for p in env("SHOPEE_PALAVRAS", "home office,setup gamer,organizador escritorio").split(",") if p.strip()]
+    novos = []
+    for p in palavras:
+        try:
+            novos += shopee_buscar(p)
+        except Exception as e:
+            print("Shopee falhou para", p, "->", e)
+    if novos:
+        estado["shopee"] = novos[:60]
+
+
+# ---------- escolha e postagem ----------
+def escolher(ofertas, estado, agora):
+    limite = agora - timedelta(days=NAO_REPETIR_DIAS)
+    for o in ofertas:
+        quando = estado["postados"].get(o["link_afiliado"])
+        if not quando or datetime.fromisoformat(quando) < limite:
+            return o
+    return None
+
+
+def legenda(o):
+    linhas = [f"🔥 <b>{html.escape(o['titulo'])}</b>", ""]
+    if o.get("preco_antigo"):
+        linhas.append(f"De <s>R$ {html.escape(o['preco_antigo'])}</s>")
+    if o.get("preco"):
+        linhas.append(f"💰 <b>Por R$ {html.escape(o['preco'])}</b>")
+    if o.get("cupom"):
+        linhas.append(f"🎟️ Cupom: <code>{html.escape(o['cupom'])}</code>")
+    linhas += ["", f"🛒 {html.escape(o['loja'])}: {o['link_afiliado']}", "",
+               "<i>Preço pode mudar a qualquer momento. Link de afiliado.</i>"]
+    return "\n".join(linhas)
+
+
+def postar_telegram(o):
+    token, chat = env("TELEGRAM_TOKEN"), env("TELEGRAM_CHAT_ID")
+    botao = json.dumps({"inline_keyboard": [[{"text": f"Ver na {o['loja']}", "url": o["link_afiliado"]}]]})
+    if o.get("imagem_url", "").startswith("http"):
+        metodo, dados = "sendPhoto", {"chat_id": chat, "photo": o["imagem_url"], "caption": legenda(o)}
+    else:
+        metodo, dados = "sendMessage", {"chat_id": chat, "text": legenda(o)}
+    dados.update({"parse_mode": "HTML", "reply_markup": botao})
+    resp = baixar(f"https://api.telegram.org/bot{token}/{metodo}", urllib.parse.urlencode(dados).encode(),
+                  {"Content-Type": "application/x-www-form-urlencoded"})
+    if not json.loads(resp).get("ok"):
+        raise RuntimeError(resp)
+
+
+# ---------- vitrine ----------
+def gerar_vitrine(ofertas, agora):
+    cards = []
+    for o in ofertas[:80]:
+        img = (f'<img src="{html.escape(o["imagem_url"])}" alt="" loading="lazy">'
+               if o.get("imagem_url", "").startswith("http") else '<div class="semfoto">🛍️</div>')
+        antigo = f'<s>R$ {html.escape(o["preco_antigo"])}</s>' if o.get("preco_antigo") else ""
+        preco = f'<b>R$ {html.escape(o["preco"])}</b>' if o.get("preco") else ""
+        cupom = f'<span class="cupom">Cupom {html.escape(o["cupom"])}</span>' if o.get("cupom") else ""
+        loja = html.escape(o["loja"])
+        cards.append(
+            f'<a class="card" data-loja="{loja}" href="{html.escape(o["link_afiliado"])}" target="_blank" rel="nofollow sponsored noopener">'
+            f'{img}<span class="loja">{loja}</span><span class="titulo">{html.escape(o["titulo"])}</span>'
+            f'<span class="preco">{antigo} {preco}</span>{cupom}</a>')
+    modelo = open(MODELO, encoding="utf-8").read()
+    links = {"{{GRUPO_TELEGRAM}}": env("LINK_GRUPO_TELEGRAM", "#"),
+             "{{CANAL_WHATSAPP}}": env("LINK_CANAL_WHATSAPP", "#"),
+             "{{INSTAGRAM}}": env("LINK_INSTAGRAM", "https://www.instagram.com/shopee.mercadolivre.amazon/"),
+             "{{ATUALIZADO}}": agora.strftime("%d/%m/%Y às %H:%M"),
+             "{{CARDS}}": "\n".join(cards) or '<p class="vazio">Novas ofertas em breve.</p>'}
+    for k, v in links.items():
+        modelo = modelo.replace(k, v)
+    os.makedirs(os.path.dirname(VITRINE), exist_ok=True)
+    with open(VITRINE, "w", encoding="utf-8") as f:
+        f.write(modelo)
+
+
+def main():
+    agora = datetime.now(BRT)
+    estado = carregar_estado()
+    atualizar_shopee(estado)
+    ofertas = ler_planilha() + estado.get("shopee", [])   # planilha tem prioridade
+    gerar_vitrine(ofertas, agora)
+    dentro_do_horario = HORA_INICIO <= agora.hour < HORA_FIM
+    o = escolher(ofertas, estado, agora) if dentro_do_horario else None
+    if not dentro_do_horario:
+        print("Fora do horário de postagem; só atualizei a vitrine.")
+    elif not o:
+        print("Nenhuma oferta nova na fila.")
+    elif env("DRY_RUN") or not env("TELEGRAM_TOKEN"):
+        print("[teste] postaria:\n" + legenda(o))
+        estado["postados"][o["link_afiliado"]] = agora.isoformat()
+    else:
+        postar_telegram(o)
+        estado["postados"][o["link_afiliado"]] = agora.isoformat()
+        print("Postado:", o["titulo"])
+    salvar_estado(estado)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

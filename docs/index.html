@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Achados Shopee, Mercado Livre e Amazon</title>
+<meta name="description" content="As melhores ofertas da Shopee, Mercado Livre e Amazon num lugar só.">
+<style>
+  :root { --laranja:#ee4d2d; --amarelo:#ffe600; --azul:#232f3e; --fundo:#f6f6f6; --texto:#1d1d1f; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--fundo); color:var(--texto); }
+  header { background:var(--laranja); color:#fff; padding:20px 16px 16px; text-align:center; }
+  header h1 { margin:0 0 4px; font-size:1.35rem; }
+  header p { margin:0; opacity:.9; font-size:.9rem; }
+  .entrar { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
+  .entrar a { background:#fff; color:var(--laranja); padding:8px 14px; border-radius:999px; font-weight:600; text-decoration:none; font-size:.85rem; }
+  nav { display:flex; gap:8px; padding:12px 16px; overflow-x:auto; position:sticky; top:0; background:var(--fundo); z-index:2; }
+  nav button { border:1px solid #ccc; background:#fff; border-radius:999px; padding:6px 14px; font-size:.85rem; cursor:pointer; white-space:nowrap; }
+  nav button.ativo { background:var(--texto); color:#fff; border-color:var(--texto); }
+  main { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px; padding:0 16px 24px; max-width:1100px; margin:0 auto; }
+  .card { background:#fff; border-radius:12px; overflow:hidden; text-decoration:none; color:inherit; display:flex; flex-direction:column; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  .card img, .semfoto { width:100%; aspect-ratio:1; object-fit:cover; background:#eee; display:flex; align-items:center; justify-content:center; font-size:2.5rem; }
+  .loja { font-size:.7rem; font-weight:700; text-transform:uppercase; margin:8px 10px 0; color:var(--laranja); }
+  .card[data-loja="Amazon"] .loja { color:#c45500; }
+  .card[data-loja="Mercado Livre"] .loja { color:#2d3277; }
+  .titulo { font-size:.85rem; margin:4px 10px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .preco { margin:auto 10px 10px; font-size:1rem; }
+  .preco s { color:#888; font-size:.75rem; display:block; }
+  .cupom { margin:-4px 10px 10px; font-size:.75rem; background:#fff3cd; padding:2px 6px; border-radius:4px; align-self:flex-start; }
+  .vazio { grid-column:1/-1; text-align:center; color:#666; }
+  footer { text-align:center; font-size:.75rem; color:#666; padding:0 16px 32px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Achados Shopee, Mercado Livre e Amazon</h1>
+  <p>Ofertas escolhidas a dedo, atualizadas todo dia.</p>
+  <div class="entrar">
+    <a href="#">Grupo no Telegram</a>
+    <a href="#">Canal no WhatsApp</a>
+    <a href="https://www.instagram.com/shopee.mercadolivre.amazon/">Instagram</a>
+  </div>
+</header>
+<nav>
+  <button class="ativo" data-f="">Todas</button>
+  <button data-f="Shopee">Shopee</button>
+  <button data-f="Mercado Livre">Mercado Livre</button>
+  <button data-f="Amazon">Amazon</button>
+</nav>
+<main>
+<a class="card" data-loja="Amazon" href="https://amzn.to/teste" target="_blank" rel="nofollow sponsored noopener"><div class="semfoto">🛍️</div><span class="loja">Amazon</span><span class="titulo">Mouse sem fio Logitech</span><span class="preco"><s>R$ 129,90</s> <b>R$ 79,90</b></span></a>
+<a class="card" data-loja="Mercado Livre" href="https://meli.la/teste" target="_blank" rel="nofollow sponsored noopener"><img src="https://http2.mlstatic.com/x.jpg" alt="" loading="lazy"><span class="loja">Mercado Livre</span><span class="titulo">Cadeira de escritório ergonômica</span><span class="preco"> <b>R$ 499,00</b></span><span class="cupom">Cupom ACHADO10</span></a>
+</main>
+<footer>
+  Atualizado em 11/12/2026 às 11:37. Os preços podem mudar a qualquer momento; confira na loja antes de comprar.<br>
+  Esta página contém links de afiliado: podemos ganhar uma comissão pelas compras, sem custo extra para você.
+</footer>
+<script>
+  document.querySelectorAll("nav button").forEach(function (b) {
+    b.onclick = function () {
+      document.querySelectorAll("nav button").forEach(function (x) { x.classList.remove("ativo"); });
+      b.classList.add("ativo");
+      document.querySelectorAll(".card").forEach(function (c) {
+        c.style.display = !b.dataset.f || c.dataset.loja === b.dataset.f ? "" : "none";
+      });
+    };
+  });
+</script>
+</body>
+</html>
