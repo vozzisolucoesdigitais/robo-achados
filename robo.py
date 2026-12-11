@@ -151,7 +151,7 @@ def postar_telegram(o):
 
 # ---------- Instagram e página do Facebook (API oficial da Meta) ----------
 META_HORARIOS = (9, 13, 19)            # posta nas redes às 9h, 13h e 19h (horário de Brasília)
-META_VERSAO = os.environ.get("META_API_VERSION", "v26.0")
+META_VERSAO = os.environ.get("META_API_VERSION", "v27.0")
 
 
 def meta_post(caminho, dados):
