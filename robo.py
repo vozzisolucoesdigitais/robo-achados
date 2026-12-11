@@ -10,9 +10,12 @@ Variáveis de ambiente (no GitHub: Settings > Secrets and variables > Actions):
   SHOPEE_SECRET      (opcional) senha da Open API
   SHOPEE_PALAVRAS    (opcional) termos de busca separados por vírgula
   LINK_GRUPO_TELEGRAM / LINK_CANAL_WHATSAPP / LINK_INSTAGRAM  (opcional) aparecem na vitrine
+  META_PAGE_TOKEN    (opcional) token da página do Facebook (serve também para o Instagram ligado)
+  META_PAGE_ID       (opcional) id da página do Facebook
+  META_IG_USER_ID    (opcional) id da conta profissional do Instagram
   DRY_RUN=1          não posta nada, só mostra o que faria
 """
-import csv, hashlib, html, io, json, os, sys, time, urllib.parse, urllib.request
+import csv, hashlib, html, io, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
 BRT = timezone(timedelta(hours=-3))
@@ -146,6 +149,73 @@ def postar_telegram(o):
         raise RuntimeError(resp)
 
 
+# ---------- Instagram e página do Facebook (API oficial da Meta) ----------
+META_HORARIOS = (9, 13, 19)            # posta nas redes às 9h, 13h e 19h (horário de Brasília)
+META_VERSAO = os.environ.get("META_API_VERSION", "v26.0")
+
+
+def meta_post(caminho, dados):
+    url = f"https://graph.facebook.com/{META_VERSAO}/{caminho}"
+    dados = dict(dados, access_token=env("META_PAGE_TOKEN"))
+    try:
+        resp = baixar(url, urllib.parse.urlencode(dados).encode(),
+                      {"Content-Type": "application/x-www-form-urlencoded"})
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(e.read().decode("utf-8", "replace"))
+    return json.loads(resp)
+
+
+def texto_redes(o, instagram):
+    linhas = [f"🔥 {o['titulo']}", ""]
+    if o.get("preco_antigo"):
+        linhas.append(f"De R$ {o['preco_antigo']}")
+    if o.get("preco"):
+        artigo = "no" if o["loja"] == "Mercado Livre" else "na"
+        linhas.append(f"💰 Por R$ {o['preco']} {artigo} {o['loja']}")
+    if o.get("cupom"):
+        linhas.append(f"🎟️ Cupom: {o['cupom']}")
+    linhas.append("")
+    if instagram:
+        linhas += ["🔗 Link na bio, na nossa vitrine de achados.", ""]
+    else:
+        linhas += [f"🛒 Compre aqui: {o['link_afiliado']}", ""]
+    linhas += ["Preço pode mudar a qualquer momento. #publi #achadinhos #linkdeafiliado "
+               "#homeoffice #setup #ofertas #promocao"]
+    return "\n".join(linhas)
+
+
+def postar_redes(o):
+    feitos = []
+    if env("META_PAGE_ID"):
+        if o.get("imagem_url", "").startswith("http"):
+            meta_post(f"{env('META_PAGE_ID')}/photos", {"url": o["imagem_url"], "caption": texto_redes(o, False)})
+        else:
+            meta_post(f"{env('META_PAGE_ID')}/feed", {"message": texto_redes(o, False), "link": o["link_afiliado"]})
+        feitos.append("Facebook")
+    if env("META_IG_USER_ID") and o.get("imagem_url", "").startswith("http"):
+        ig = env("META_IG_USER_ID")
+        cont = meta_post(f"{ig}/media", {"image_url": o["imagem_url"], "caption": texto_redes(o, True)})
+        for _ in range(10):  # espera o Instagram processar a imagem
+            st = json.loads(baixar(f"https://graph.facebook.com/{META_VERSAO}/{cont['id']}?fields=status_code"
+                                   f"&access_token={urllib.parse.quote(env('META_PAGE_TOKEN'))}"))
+            if st.get("status_code") == "FINISHED":
+                break
+            time.sleep(3)
+        meta_post(f"{ig}/media_publish", {"creation_id": cont["id"]})
+        feitos.append("Instagram")
+    return feitos
+
+
+def vez_das_redes(estado, agora):
+    if agora.hour not in META_HORARIOS:
+        return False
+    chave = agora.strftime("%Y-%m-%d-%H")
+    if estado.get("meta_ultimo") == chave:
+        return False
+    estado["meta_ultimo"] = chave
+    return True
+
+
 # ---------- vitrine ----------
 def gerar_vitrine(ofertas, agora):
     cards = []
@@ -192,6 +262,18 @@ def main():
         postar_telegram(o)
         estado["postados"][o["link_afiliado"]] = agora.isoformat()
         print("Postado:", o["titulo"])
+    # Instagram e Facebook: 3 vezes por dia, a oferta mais antiga ainda não postada nas redes
+    if env("META_PAGE_TOKEN") and vez_das_redes(estado, agora):
+        estado.setdefault("meta_postados", {})
+        limite = agora - timedelta(days=7)
+        rede = next((x for x in ofertas if not estado["meta_postados"].get(x["link_afiliado"])
+                     or datetime.fromisoformat(estado["meta_postados"][x["link_afiliado"]]) < limite), None)
+        if rede:
+            try:
+                print("Redes:", postar_redes(rede), "->", rede["titulo"])
+                estado["meta_postados"][rede["link_afiliado"]] = agora.isoformat()
+            except Exception as e:
+                print("Falha ao postar nas redes:", e)
     salvar_estado(estado)
 
 
