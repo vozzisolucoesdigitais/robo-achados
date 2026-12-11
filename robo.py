@@ -154,9 +154,26 @@ META_HORARIOS = (9, 13, 19)            # posta nas redes às 9h, 13h e 19h (hor�
 META_VERSAO = os.environ.get("META_API_VERSION", "v27.0")
 
 
+_TOKEN_PAGINA = None
+
+
+def token_pagina():
+    """Aceita token de usuário do sistema ou de página: se der, troca pelo token da própria página."""
+    global _TOKEN_PAGINA
+    if _TOKEN_PAGINA is None:
+        _TOKEN_PAGINA = env("META_PAGE_TOKEN")
+        try:
+            r = json.loads(baixar(f"https://graph.facebook.com/{META_VERSAO}/{env('META_PAGE_ID')}?fields=access_token"
+                                  f"&access_token={urllib.parse.quote(_TOKEN_PAGINA)}"))
+            _TOKEN_PAGINA = r.get("access_token") or _TOKEN_PAGINA
+        except Exception:
+            pass
+    return _TOKEN_PAGINA
+
+
 def meta_post(caminho, dados):
     url = f"https://graph.facebook.com/{META_VERSAO}/{caminho}"
-    dados = dict(dados, access_token=env("META_PAGE_TOKEN"))
+    dados = dict(dados, access_token=token_pagina())
     try:
         resp = baixar(url, urllib.parse.urlencode(dados).encode(),
                       {"Content-Type": "application/x-www-form-urlencoded"})
@@ -197,7 +214,7 @@ def postar_redes(o):
         cont = meta_post(f"{ig}/media", {"image_url": o["imagem_url"], "caption": texto_redes(o, True)})
         for _ in range(10):  # espera o Instagram processar a imagem
             st = json.loads(baixar(f"https://graph.facebook.com/{META_VERSAO}/{cont['id']}?fields=status_code"
-                                   f"&access_token={urllib.parse.quote(env('META_PAGE_TOKEN'))}"))
+                                   f"&access_token={urllib.parse.quote(token_pagina())}"))
             if st.get("status_code") == "FINISHED":
                 break
             time.sleep(3)
