@@ -123,8 +123,8 @@ def alternar(candidatos, ultima_loja):
 
 def escolher(ofertas, estado, agora):
     limite = agora - timedelta(days=NAO_REPETIR_DIAS)
-    livres = [o for o in ofertas if o.get("status") != "vitrine" and not estado["postados"].get(o["link_afiliado"])
-              or datetime.fromisoformat(estado["postados"][o["link_afiliado"]]) < limite]
+    livres = [o for o in ofertas if o.get("status") != "vitrine" and (not estado["postados"].get(o["link_afiliado"])
+              or datetime.fromisoformat(estado["postados"][o["link_afiliado"]]) < limite)]
     return alternar(livres, estado.get("ultima_loja"))
 
 
@@ -296,8 +296,8 @@ def main():
     if env("META_PAGE_TOKEN") and vez_das_redes(estado, agora):
         estado.setdefault("meta_postados", {})
         limite = agora - timedelta(days=7)
-        livres = [x for x in ofertas if x.get("status") != "vitrine" and not estado["meta_postados"].get(x["link_afiliado"])
-                  or datetime.fromisoformat(estado["meta_postados"][x["link_afiliado"]]) < limite]
+        livres = [x for x in ofertas if x.get("status") != "vitrine" and (not estado["meta_postados"].get(x["link_afiliado"])
+                  or datetime.fromisoformat(estado["meta_postados"][x["link_afiliado"]]) < limite)]
         rede = alternar(livres, estado.get("meta_ultima_loja"))
         if rede:
             try:
