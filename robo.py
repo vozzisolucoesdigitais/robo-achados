@@ -29,7 +29,7 @@ SHOPEE_URL = "https://open-api.affiliate.shopee.com.br/graphql"
 
 
 def env(nome, padrao=""):
-    return os.environ.get(nome, padrao).strip()
+    return (os.environ.get(nome) or "").strip() or padrao
 
 
 def baixar(url, dados=None, cabecalhos=None):
@@ -244,7 +244,7 @@ def vez_das_redes(estado, agora):
 # ---------- vitrine ----------
 def gerar_vitrine(ofertas, agora):
     cards = []
-    for o in ofertas[:80]:
+    for o in ofertas[:2000]:
         img = (f'<img src="{html.escape(o["imagem_url"])}" alt="" loading="lazy">'
                if o.get("imagem_url", "").startswith("http") else '<div class="semfoto">🛍️</div>')
         antigo = f'<s>R$ {html.escape(o["preco_antigo"])}</s>' if o.get("preco_antigo") else ""
@@ -256,9 +256,13 @@ def gerar_vitrine(ofertas, agora):
             f'{img}<span class="loja">{loja}</span><span class="titulo">{html.escape(o["titulo"])}</span>'
             f'<span class="preco">{antigo} {preco}</span>{cupom}</a>')
     modelo = open(MODELO, encoding="utf-8").read()
-    links = {"{{GRUPO_TELEGRAM}}": env("LINK_GRUPO_TELEGRAM", "#"),
-             "{{CANAL_WHATSAPP}}": env("LINK_CANAL_WHATSAPP", "#"),
-             "{{INSTAGRAM}}": env("LINK_INSTAGRAM", "https://www.instagram.com/shopee.mercadolivre.amazon/"),
+    redes = [("Grupo no Telegram", env("LINK_GRUPO_TELEGRAM")),
+             ("Canal no WhatsApp", env("LINK_CANAL_WHATSAPP")),
+             ("Instagram", env("LINK_INSTAGRAM", "https://www.instagram.com/shopee.mercadolivre.amazon/")),
+             ("Facebook", env("LINK_FACEBOOK", "https://www.facebook.com/1004891909370407"))]
+    botoes = "\n    ".join(f'<a href="{html.escape(u)}" target="_blank" rel="noopener">{n}</a>'
+                          for n, u in redes if u.startswith("http"))
+    links = {"{{BOTOES}}": botoes,
              "{{ATUALIZADO}}": agora.strftime("%d/%m/%Y às %H:%M"),
              "{{CARDS}}": "\n".join(cards) or '<p class="vazio">Novas ofertas em breve.</p>'}
     for k, v in links.items():
