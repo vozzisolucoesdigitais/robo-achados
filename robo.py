@@ -199,7 +199,7 @@ def texto_redes(o, instagram):
         linhas.append(f"🎟️ Cupom: {o['cupom']}")
     linhas.append("")
     if instagram:
-        linhas += ["🔗 Link na bio, na nossa vitrine de achados.", ""]
+        linhas += ["💬 Comente EU QUERO que eu te mando o link no direct!", "🔗 Ou pegue no link da bio.", ""]
     else:
         linhas += [f"🛒 Compre aqui: {o['link_afiliado']}", ""]
     linhas += ["Preço pode mudar a qualquer momento. #publi #achadinhos #linkdeafiliado "
