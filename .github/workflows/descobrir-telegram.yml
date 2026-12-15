@@ -1,0 +1,26 @@
+name: Descobrir ID do grupo do Telegram
+on: workflow_dispatch
+jobs:
+  ids:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lista os grupos/canais onde o bot recebeu mensagens
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          t = os.environ.get("TELEGRAM_TOKEN", "").strip()
+          if not t:
+              raise SystemExit("Secret TELEGRAM_TOKEN ainda não foi criado.")
+          d = json.load(urllib.request.urlopen(f"https://api.telegram.org/bot{t}/getUpdates"))
+          vistos = {}
+          for u in d.get("result", []):
+              for k in ("message", "channel_post", "my_chat_member", "edited_message"):
+                  c = (u.get(k) or {}).get("chat")
+                  if c: vistos[c["id"]] = (c.get("type"), c.get("title") or c.get("username") or "")
+          if not vistos:
+              print("Nenhuma mensagem ainda: mande um 'oi' no grupo depois de adicionar o bot e rode de novo.")
+          for i, (tipo, nome) in vistos.items():
+              print(f"ID={i}  tipo={tipo}  nome={nome}")
+          PY
