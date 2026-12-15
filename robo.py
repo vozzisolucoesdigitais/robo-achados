@@ -13,6 +13,8 @@ Variáveis de ambiente (no GitHub: Settings > Secrets and variables > Actions):
   META_PAGE_TOKEN    (opcional) token da página do Facebook (serve também para o Instagram ligado)
   META_PAGE_ID       (opcional) id da página do Facebook
   META_IG_USER_ID    (opcional) id da conta profissional do Instagram
+  THREADS_TOKEN      (opcional) token de 60 dias da Threads API (posta junto com IG/FB)
+  PINTEREST_VERIFY   (opcional) código da meta tag p:domain_verify do Pinterest
   DRY_RUN=1          não posta nada, só mostra o que faria
 """
 import csv, hashlib, html, io, json, os, sys, time, urllib.error, urllib.parse, urllib.request
@@ -229,6 +231,38 @@ def postar_redes(o):
     return feitos
 
 
+def texto_threads(o):
+    linhas = [f"🔥 {o['titulo']}"]
+    if o.get("preco_antigo"):
+        linhas.append(f"De R$ {o['preco_antigo']}")
+    if o.get("preco"):
+        artigo = "no" if o["loja"] == "Mercado Livre" else "na"
+        linhas.append(f"💰 Por R$ {o['preco']} {artigo} {o['loja']}")
+    if o.get("cupom"):
+        linhas.append(f"🎟️ Cupom: {o['cupom']}")
+    linhas += ["", f"🛒 {o['link_afiliado']}", "", "Link de afiliado. Preço pode mudar. #achadinhos"]
+    return "\n".join(linhas)[:500]
+
+
+def postar_threads(o):
+    tk = env("THREADS_TOKEN")
+    base = "https://graph.threads.net/v1.0/me"
+    dados = {"text": texto_threads(o), "access_token": tk}
+    if o.get("imagem_url", "").startswith("http"):
+        dados.update(media_type="IMAGE", image_url=o["imagem_url"])
+    else:
+        dados["media_type"] = "TEXT"
+    cont = json.loads(baixar(f"{base}/threads", urllib.parse.urlencode(dados).encode()))
+    time.sleep(20)  # a Meta pede ~30s para processar a mídia antes de publicar
+    for _ in range(5):
+        try:
+            return json.loads(baixar(f"{base}/threads_publish",
+                                     urllib.parse.urlencode({"creation_id": cont["id"], "access_token": tk}).encode()))
+        except urllib.error.HTTPError:
+            time.sleep(10)
+    raise RuntimeError("Threads não publicou o post")
+
+
 def vez_das_redes(estado, agora):
     if env("META_FORCAR"):
         return True
@@ -242,7 +276,61 @@ def vez_das_redes(estado, agora):
 
 
 # ---------- vitrine ----------
+SITE = "https://vozzisolucoesdigitais.github.io/robo-achados/"
+
+
+def oid(o):
+    return hashlib.sha1(o["link_afiliado"].encode()).hexdigest()[:10]
+
+
+def meta_pinterest():
+    v = env("PINTEREST_VERIFY")
+    return f'<meta name="p:domain_verify" content="{html.escape(v)}"/>' if v else ""
+
+
+def gerar_paginas_e_feed(ofertas, agora):
+    """Uma página por produto (docs/p/<id>.html) + docs/feed.xml (RSS para o Pinterest publicar sozinho)."""
+    import shutil
+    pasta = os.path.join(AQUI, "docs", "p")
+    shutil.rmtree(pasta, ignore_errors=True)
+    os.makedirs(pasta, exist_ok=True)
+    itens = []
+    for o in ofertas[:2000]:
+        if not o.get("imagem_url", "").startswith("http"):
+            continue
+        i, t = oid(o), html.escape(o["titulo"])
+        antigo = f"<s>R$ {html.escape(o['preco_antigo'])}</s> " if o.get("preco_antigo") else ""
+        preco = f"<b>R$ {html.escape(o['preco'])}</b>" if o.get("preco") else ""
+        cupom = f"<p>🎟️ Cupom: <b>{html.escape(o['cupom'])}</b></p>" if o.get("cupom") else ""
+        pagina = f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">{meta_pinterest()}
+<title>{t} | Achados</title><meta property="og:title" content="{t}"><meta property="og:image" content="{html.escape(o['imagem_url'])}">
+<style>body{{font-family:system-ui,sans-serif;max-width:480px;margin:auto;padding:16px;text-align:center;background:#f6f6f6}}
+img{{width:100%;border-radius:12px;background:#fff}}s{{color:#888}}b{{font-size:1.4em;color:#e4572e}}
+a.btn{{display:block;margin:16px 0;padding:14px;border-radius:10px;background:#e4572e;color:#fff;font-weight:700;text-decoration:none}}
+small{{color:#888}}</style></head><body>
+<img src="{html.escape(o['imagem_url'])}" alt="{t}"><h1 style="font-size:1.2em">{t}</h1>
+<p>{antigo}{preco}</p>{cupom}
+<a class="btn" href="{html.escape(o['link_afiliado'])}" rel="nofollow sponsored noopener">Ver na {html.escape(o['loja'])}</a>
+<a href="../">Ver todas as ofertas</a><p><small>Link de afiliado. Preço pode mudar a qualquer momento.</small></p>
+</body></html>"""
+        with open(os.path.join(pasta, f"{i}.html"), "w", encoding="utf-8") as f:
+            f.write(pagina)
+        desc = f"{o['titulo']} por R$ {o.get('preco','')} na {o['loja']}. Link de afiliado."
+        itens.append(f"<item><title>{t}</title><link>{SITE}p/{i}.html</link><guid isPermaLink=\"false\">{i}</guid>"
+                     f"<description>{html.escape(desc)}</description>"
+                     f"<enclosure url=\"{html.escape(o['imagem_url'])}\" type=\"image/jpeg\" length=\"0\"/></item>")
+    rss = ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>'
+           f"<title>Achados Shopee, Mercado Livre e Amazon</title><link>{SITE}</link>"
+           "<description>Ofertas garimpadas todo dia</description>"
+           f"<lastBuildDate>{agora.strftime('%a, %d %b %Y %H:%M:%S %z')}</lastBuildDate>"
+           + "".join(itens[-200:]) + "</channel></rss>")
+    with open(os.path.join(AQUI, "docs", "feed.xml"), "w", encoding="utf-8") as f:
+        f.write(rss)
+
+
 def gerar_vitrine(ofertas, agora):
+    gerar_paginas_e_feed([o for o in ofertas if o.get("status") != "vitrine"], agora)
     cards = []
     for o in ofertas[:2000]:
         img = (f'<img src="{html.escape(o["imagem_url"])}" alt="" loading="lazy">'
@@ -252,7 +340,7 @@ def gerar_vitrine(ofertas, agora):
         cupom = f'<span class="cupom">Cupom {html.escape(o["cupom"])}</span>' if o.get("cupom") else ""
         loja = html.escape(o["loja"])
         cards.append(
-            f'<a class="card" data-loja="{loja}" href="{html.escape(o["link_afiliado"])}" target="_blank" rel="nofollow sponsored noopener">'
+            f'<a class="card" id="o{oid(o)}" data-loja="{loja}" href="{html.escape(o["link_afiliado"])}" target="_blank" rel="nofollow sponsored noopener">'
             f'{img}<span class="loja">{loja}</span><span class="titulo">{html.escape(o["titulo"])}</span>'
             f'<span class="preco">{antigo} {preco}</span>{cupom}</a>')
     modelo = open(MODELO, encoding="utf-8").read()
@@ -262,7 +350,7 @@ def gerar_vitrine(ofertas, agora):
              ("Facebook", env("LINK_FACEBOOK", "https://www.facebook.com/1004891909370407"))]
     botoes = "\n    ".join(f'<a href="{html.escape(u)}" target="_blank" rel="noopener">{n}</a>'
                           for n, u in redes if u.startswith("http"))
-    links = {"{{BOTOES}}": botoes,
+    links = {"{{BOTOES}}": botoes, "{{HEAD_EXTRA}}": meta_pinterest(),
              "{{ATUALIZADO}}": agora.strftime("%d/%m/%Y às %H:%M"),
              "{{CARDS}}": "\n".join(cards) or '<p class="vazio">Novas ofertas em breve.</p>'}
     for k, v in links.items():
@@ -293,7 +381,7 @@ def main():
         estado["ultima_loja"] = o.get("loja")
         print("Postado:", o["titulo"])
     # Instagram e Facebook: 3 vezes por dia, a oferta mais antiga ainda não postada nas redes
-    if env("META_PAGE_TOKEN") and vez_das_redes(estado, agora):
+    if (env("META_PAGE_TOKEN") or env("THREADS_TOKEN")) and vez_das_redes(estado, agora):
         estado.setdefault("meta_postados", {})
         limite = agora - timedelta(days=7)
         livres = [x for x in ofertas if x.get("status") != "vitrine" and (not estado["meta_postados"].get(x["link_afiliado"])
@@ -301,7 +389,13 @@ def main():
         rede = alternar(livres, estado.get("meta_ultima_loja"))
         if rede:
             try:
-                print("Redes:", postar_redes(rede), "->", rede["titulo"])
+                feitos = postar_redes(rede) if env("META_PAGE_TOKEN") else []
+                if env("THREADS_TOKEN"):
+                    try:
+                        postar_threads(rede); feitos.append("Threads")
+                    except Exception as e:
+                        print("Falha no Threads:", e)
+                print("Redes:", feitos, "->", rede["titulo"])
                 estado["meta_postados"][rede["link_afiliado"]] = agora.isoformat()
                 estado["meta_ultima_loja"] = rede.get("loja")
             except Exception as e:
