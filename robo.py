@@ -311,12 +311,12 @@ a.btn{{display:block;margin:16px 0;padding:14px;border-radius:10px;background:#e
 small{{color:#888}}</style></head><body>
 <img src="{html.escape(o['imagem_url'])}" alt="{t}"><h1 style="font-size:1.2em">{t}</h1>
 <p>{antigo}{preco}</p>{cupom}
-<a class="btn" href="{html.escape(o['link_afiliado'])}" rel="nofollow sponsored noopener">Ver na {html.escape(o['loja'])}</a>
+<a class="btn" href="{html.escape(o['link_afiliado'])}" rel="nofollow sponsored noopener">Ver {'no' if o['loja'] == 'Mercado Livre' else 'na'} {html.escape(o['loja'])}</a>
 <a href="../">Ver todas as ofertas</a><p><small>Link de afiliado. Preço pode mudar a qualquer momento.</small></p>
 </body></html>"""
         with open(os.path.join(pasta, f"{i}.html"), "w", encoding="utf-8") as f:
             f.write(pagina)
-        desc = f"{o['titulo']} por R$ {o.get('preco','')} na {o['loja']}. Link de afiliado."
+        desc = f"{o['titulo']} por R$ {o.get('preco','')} {'no' if o['loja'] == 'Mercado Livre' else 'na'} {o['loja']}. Link de afiliado."
         itens.append(f"<item><title>{t}</title><link>{SITE}p/{i}.html</link><guid isPermaLink=\"false\">{i}</guid>"
                      f"<description>{html.escape(desc)}</description>"
                      f"<enclosure url=\"{html.escape(o['imagem_url'])}\" type=\"image/jpeg\" length=\"0\"/></item>")
