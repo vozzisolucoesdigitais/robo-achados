@@ -332,7 +332,7 @@ small{{color:#888}}</style></head><body>
 def gerar_vitrine(ofertas, agora):
     gerar_paginas_e_feed([o for o in ofertas if o.get("status") != "vitrine"], agora)
     cards = []
-    for o in ofertas[:2000]:
+    for o in list(reversed(ofertas))[:2000]:  # mais novos no topo
         img = (f'<img src="{html.escape(o["imagem_url"])}" alt="" loading="lazy">'
                if o.get("imagem_url", "").startswith("http") else '<div class="semfoto">🛍️</div>')
         antigo = f'<s>R$ {html.escape(o["preco_antigo"])}</s>' if o.get("preco_antigo") else ""
