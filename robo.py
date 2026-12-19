@@ -386,7 +386,8 @@ def main():
         limite = agora - timedelta(days=7)
         livres = [x for x in ofertas if x.get("status") != "vitrine" and (not estado["meta_postados"].get(x["link_afiliado"])
                   or datetime.fromisoformat(estado["meta_postados"][x["link_afiliado"]]) < limite)]
-        rede = alternar(livres, estado.get("meta_ultima_loja"))
+        urgentes = [x for x in livres if x.get("status") == "agora"]  # pedidos do Rafael: postar primeiro
+        rede = urgentes[0] if urgentes else alternar(livres, estado.get("meta_ultima_loja"))
         if rede:
             try:
                 feitos = postar_redes(rede) if env("META_PAGE_TOKEN") else []
