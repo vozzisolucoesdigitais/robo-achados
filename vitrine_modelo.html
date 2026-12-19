@@ -15,7 +15,11 @@
   header p { margin:0; opacity:.9; font-size:.9rem; }
   .entrar { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
   .entrar a { background:#fff; color:var(--laranja); padding:8px 14px; border-radius:999px; font-weight:600; text-decoration:none; font-size:.85rem; }
-  nav { display:flex; gap:8px; padding:12px 16px; overflow-x:auto; position:sticky; top:0; background:var(--fundo); z-index:2; }
+  .filtros { position:sticky; top:0; background:var(--fundo); z-index:2; padding:12px 16px 4px; }
+  .busca { display:flex; align-items:center; gap:8px; background:#fff; border:1px solid #ccc; border-radius:999px; padding:8px 14px; max-width:600px; margin:0 auto 10px; }
+  .busca svg { flex:none; color:#666; }
+  .busca input { border:0; outline:0; font-size:1rem; width:100%; background:transparent; }
+  nav { display:flex; gap:8px; padding:0 0 8px; overflow-x:auto; }
   nav button { border:1px solid #ccc; background:#fff; border-radius:999px; padding:6px 14px; font-size:.85rem; cursor:pointer; white-space:nowrap; }
   nav button.ativo { background:var(--texto); color:#fff; border-color:var(--texto); }
   main { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px; padding:0 16px 24px; max-width:1100px; margin:0 auto; }
@@ -40,29 +44,55 @@
     {{BOTOES}}
   </div>
 </header>
-<nav>
-  <button class="ativo" data-f="">Todas</button>
-  <button data-f="Shopee">Shopee</button>
-  <button data-f="Mercado Livre">Mercado Livre</button>
-  <button data-f="Amazon">Amazon</button>
-</nav>
+<div class="filtros">
+  <label class="busca">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="O que você procura?" autocomplete="off">
+  </label>
+  <nav id="lojas">
+    <button class="ativo" data-f="">Todas as lojas</button>
+    <button data-f="Shopee">Shopee</button>
+    <button data-f="Mercado Livre">Mercado Livre</button>
+    <button data-f="Amazon">Amazon</button>
+  </nav>
+  <nav id="cats">
+    <button class="ativo" data-c="">Todas as categorias</button>{{CATEGORIAS}}
+  </nav>
+</div>
 <main>
 {{CARDS}}
+<p class="vazio" id="nada" hidden>Nenhum produto encontrado. Tente outra palavra ou categoria.</p>
 </main>
 <footer>
   Atualizado em {{ATUALIZADO}}. Os preços podem mudar a qualquer momento; confira na loja antes de comprar.<br>
   Esta página contém links de afiliado: podemos ganhar uma comissão pelas compras, sem custo extra para você.
 </footer>
 <script>
-  document.querySelectorAll("nav button").forEach(function (b) {
-    b.onclick = function () {
-      document.querySelectorAll("nav button").forEach(function (x) { x.classList.remove("ativo"); });
-      b.classList.add("ativo");
-      document.querySelectorAll(".card").forEach(function (c) {
-        c.style.display = !b.dataset.f || c.dataset.loja === b.dataset.f ? "" : "none";
+  var loja = "", cat = "";
+  function sem(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  function filtrar() {
+    var termos = sem(document.getElementById("q").value).split(/\s+/).filter(Boolean), vistos = 0;
+    document.querySelectorAll(".card").forEach(function (c) {
+      var txt = sem(c.textContent + " " + c.dataset.cat);
+      var ok = (!loja || c.dataset.loja === loja) && (!cat || c.dataset.cat === cat) &&
+               termos.every(function (t) { return txt.indexOf(t) >= 0; });
+      c.style.display = ok ? "" : "none";
+      if (ok) vistos++;
+    });
+    document.getElementById("nada").hidden = vistos > 0;
+  }
+  function grupo(id, chave) {
+    document.querySelectorAll("#" + id + " button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        document.querySelectorAll("#" + id + " button").forEach(function (x) { x.classList.remove("ativo"); });
+        b.classList.add("ativo");
+        if (chave === "f") loja = b.dataset.f; else cat = b.dataset.c;
+        filtrar();
       });
-    };
-  });
+    });
+  }
+  grupo("lojas", "f"); grupo("cats", "c");
+  document.getElementById("q").addEventListener("input", filtrar);
 </script>
 </body>
 </html>

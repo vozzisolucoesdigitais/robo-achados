@@ -329,6 +329,14 @@ small{{color:#888}}</style></head><body>
         f.write(rss)
 
 
+CATEGORIAS_JUNTAR = {"Escritório": "Home office", "Setup": "Setup gamer"}
+
+
+def categoria(o):
+    c = (o.get("categoria") or "").strip()
+    return CATEGORIAS_JUNTAR.get(c, c)
+
+
 def gerar_vitrine(ofertas, agora):
     gerar_paginas_e_feed([o for o in ofertas if o.get("status") != "vitrine"], agora)
     cards = []
@@ -339,10 +347,18 @@ def gerar_vitrine(ofertas, agora):
         preco = f'<b>R$ {html.escape(o["preco"])}</b>' if o.get("preco") else ""
         cupom = f'<span class="cupom">Cupom {html.escape(o["cupom"])}</span>' if o.get("cupom") else ""
         loja = html.escape(o["loja"])
+        cat = html.escape(categoria(o))
         cards.append(
-            f'<a class="card" id="o{oid(o)}" data-loja="{loja}" href="{html.escape(o["link_afiliado"])}" target="_blank" rel="nofollow sponsored noopener">'
+            f'<a class="card" id="o{oid(o)}" data-loja="{loja}" data-cat="{cat}" href="{html.escape(o["link_afiliado"])}" target="_blank" rel="nofollow sponsored noopener">'
             f'{img}<span class="loja">{loja}</span><span class="titulo">{html.escape(o["titulo"])}</span>'
             f'<span class="preco">{antigo} {preco}</span>{cupom}</a>')
+    contagem = {}
+    for o in ofertas:
+        c = categoria(o)
+        if c:
+            contagem[c] = contagem.get(c, 0) + 1
+    cats = "".join(f'<button data-c="{html.escape(c)}">{html.escape(c)}</button>'
+                   for c in sorted(contagem, key=lambda c: -contagem[c]))
     modelo = open(MODELO, encoding="utf-8").read()
     redes = [("Grupo no Telegram", env("LINK_GRUPO_TELEGRAM")),
              ("Canal no WhatsApp", env("LINK_CANAL_WHATSAPP")),
@@ -350,7 +366,7 @@ def gerar_vitrine(ofertas, agora):
              ("Facebook", env("LINK_FACEBOOK", "https://www.facebook.com/1004891909370407"))]
     botoes = "\n    ".join(f'<a href="{html.escape(u)}" target="_blank" rel="noopener">{n}</a>'
                           for n, u in redes if u.startswith("http"))
-    links = {"{{BOTOES}}": botoes, "{{HEAD_EXTRA}}": meta_pinterest(),
+    links = {"{{BOTOES}}": botoes, "{{CATEGORIAS}}": cats, "{{HEAD_EXTRA}}": meta_pinterest(),
              "{{ATUALIZADO}}": agora.strftime("%d/%m/%Y às %H:%M"),
              "{{CARDS}}": "\n".join(cards) or '<p class="vazio">Novas ofertas em breve.</p>'}
     for k, v in links.items():
