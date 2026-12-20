@@ -17,7 +17,7 @@ Variáveis de ambiente (no GitHub: Settings > Secrets and variables > Actions):
   PINTEREST_VERIFY   (opcional) código da meta tag p:domain_verify do Pinterest
   DRY_RUN=1          não posta nada, só mostra o que faria
 """
-import csv, hashlib, html, io, json, os, sys, time, urllib.error, urllib.parse, urllib.request
+import csv, hashlib, html, io, json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
 BRT = timezone(timedelta(hours=-3))
@@ -115,6 +115,11 @@ def atualizar_shopee(estado):
 
 
 # ---------- escolha e postagem ----------
+def normalizar(t):
+    t = unicodedata.normalize("NFKD", (t or "").lower()).encode("ascii", "ignore").decode()
+    return " ".join(re.findall(r"[a-z0-9]+", t))
+
+
 def alternar(candidatos, ultima_loja):
     """Prefere uma loja diferente da última postada, para variar entre os marketplaces."""
     for o in candidatos:
@@ -124,9 +129,7 @@ def alternar(candidatos, ultima_loja):
 
 
 def escolher(ofertas, estado, agora):
-    limite = agora - timedelta(days=NAO_REPETIR_DIAS)
-    livres = [o for o in ofertas if o.get("status") != "vitrine" and (not estado["postados"].get(o["link_afiliado"])
-              or datetime.fromisoformat(estado["postados"][o["link_afiliado"]]) < limite)]
+    livres = [o for o in ofertas if o.get("status") != "vitrine" and not estado["postados"].get(o["link_afiliado"])]
     return alternar(livres, estado.get("ultima_loja"))
 
 
@@ -399,9 +402,20 @@ def main():
     # Instagram e Facebook: 3 vezes por dia, a oferta mais antiga ainda não postada nas redes
     if (env("META_PAGE_TOKEN") or env("THREADS_TOKEN")) and vez_das_redes(estado, agora):
         estado.setdefault("meta_postados", {})
-        limite = agora - timedelta(days=7)
-        livres = [x for x in ofertas if x.get("status") != "vitrine" and (not estado["meta_postados"].get(x["link_afiliado"])
-                  or datetime.fromisoformat(estado["meta_postados"][x["link_afiliado"]]) < limite)]
+        # Nunca repete nas redes: nem o mesmo link, nem o mesmo produto (mesma foto ou mesmo título)
+        ja_img = set(estado.setdefault("meta_postados_img", []))
+        ja_tit = set(estado.setdefault("meta_postados_tit", []))
+        for x in ofertas:
+            if x["link_afiliado"] in estado["meta_postados"]:
+                if x.get("imagem_url"):
+                    ja_img.add(x["imagem_url"])
+                ja_tit.add(normalizar(x.get("titulo")))
+        livres = [x for x in ofertas if x.get("status") != "vitrine"
+                  and x["link_afiliado"] not in estado["meta_postados"]
+                  and not (x.get("imagem_url") and x["imagem_url"] in ja_img)
+                  and normalizar(x.get("titulo")) not in ja_tit]
+        if not livres:
+            print("AVISO: não há oferta nova para as redes; nada foi postado para não repetir.")
         urgentes = [x for x in livres if x.get("status") == "agora"]  # pedidos do Rafael: postar primeiro
         rede = urgentes[0] if urgentes else alternar(livres, estado.get("meta_ultima_loja"))
         if rede:
@@ -414,6 +428,11 @@ def main():
                         print("Falha no Threads:", e)
                 print("Redes:", feitos, "->", rede["titulo"])
                 estado["meta_postados"][rede["link_afiliado"]] = agora.isoformat()
+                if rede.get("imagem_url"):
+                    ja_img.add(rede["imagem_url"])
+                ja_tit.add(normalizar(rede.get("titulo")))
+                estado["meta_postados_img"] = sorted(ja_img)
+                estado["meta_postados_tit"] = sorted(ja_tit)
                 estado["meta_ultima_loja"] = rede.get("loja")
             except Exception as e:
                 print("Falha ao postar nas redes:", e)
