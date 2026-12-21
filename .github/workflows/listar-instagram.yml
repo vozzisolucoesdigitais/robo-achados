@@ -1,0 +1,38 @@
+name: Listar posts repetidos do Instagram
+on: workflow_dispatch
+jobs:
+  listar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lista os posts do Instagram e agrupa os repetidos
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          META_PAGE_ID: "1004891909370407"
+          META_IG_USER_ID: "17841477065391951"
+        run: |
+          python3 - <<'PY'
+          import json, os, re, unicodedata, urllib.parse, urllib.request
+          V = "v27.0"
+          def get(u): return json.load(urllib.request.urlopen(u))
+          tk = os.environ["META_PAGE_TOKEN"]
+          try:
+              tk = get(f"https://graph.facebook.com/{V}/{os.environ['META_PAGE_ID']}?fields=access_token&access_token={urllib.parse.quote(tk)}").get("access_token") or tk
+          except Exception: pass
+          url = (f"https://graph.facebook.com/{V}/{os.environ['META_IG_USER_ID']}/media"
+                 f"?fields=id,timestamp,permalink,caption&limit=100&access_token={urllib.parse.quote(tk)}")
+          posts = []
+          while url:
+              d = get(url); posts += d.get("data", []); url = (d.get("paging") or {}).get("next")
+          def norm(t): return re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", t).encode("ascii","ignore").decode().lower())
+          grupos = {}
+          for p in posts:
+              cap = (p.get("caption") or "").strip()
+              tit = cap.splitlines()[0].replace("🔥", "").strip() if cap else "(sem legenda)"
+              grupos.setdefault(norm(tit), []).append((p["timestamp"], p["permalink"], tit))
+          print(f"TOTAL_POSTS={len(posts)}")
+          rep = [g for g in grupos.values() if len(g) > 1]
+          print(f"GRUPOS_REPETIDOS={len(rep)}")
+          for g in sorted(rep, key=lambda g: g[0][2]):
+              print("##", g[0][2], f"({len(g)}x)")
+              for ts, link, _ in sorted(g): print("   ", ts[:16], link)
+          PY
