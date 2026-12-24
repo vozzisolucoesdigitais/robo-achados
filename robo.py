@@ -230,25 +230,73 @@ def texto_redes(o, instagram):
     return "\n".join(linhas)
 
 
+def fotos_redes(o):
+    """Foto principal + até 3 extras da coluna imagens_extras (separadas por espaço, vírgula ou |)."""
+    fotos = [o["imagem_url"]] if o.get("imagem_url", "").startswith("http") else []
+    for u in re.split(r"[\s,|]+", o.get("imagens_extras", "")):
+        if u.startswith("http") and u not in fotos:
+            fotos.append(u)
+    return fotos[:4]
+
+
+def esperar_ig(cont_id):
+    for _ in range(10):  # espera o Instagram processar a imagem
+        st = json.loads(baixar(f"https://graph.facebook.com/{META_VERSAO}/{cont_id}?fields=status_code"
+                               f"&access_token={urllib.parse.quote(token_pagina())}"))
+        if st.get("status_code") == "FINISHED":
+            return
+        time.sleep(3)
+
+
+def ig_carrossel(ig, fotos, legenda_ig):
+    filhos = []
+    for f in fotos:
+        try:
+            c = meta_post(f"{ig}/media", {"image_url": imagem_redes(f), "is_carousel_item": "true"})
+        except Exception:  # noqa: BLE001
+            c = meta_post(f"{ig}/media", {"image_url": f, "is_carousel_item": "true"})
+        filhos.append(c["id"])
+    for c in filhos:
+        esperar_ig(c)
+    cont = meta_post(f"{ig}/media", {"media_type": "CAROUSEL", "children": ",".join(filhos), "caption": legenda_ig})
+    esperar_ig(cont["id"])
+    meta_post(f"{ig}/media_publish", {"creation_id": cont["id"]})
+
+
+def fb_varias_fotos(pagina, fotos, texto):
+    ids = []
+    for f in fotos:
+        r = com_foto_boa({"imagem_url": f},
+                         lambda img: meta_post(f"{pagina}/photos", {"url": img, "published": "false"}))
+        ids.append(r["id"])
+    dados = {"message": texto}
+    for i, pid in enumerate(ids):
+        dados[f"attached_media[{i}]"] = json.dumps({"media_fbid": pid})
+    meta_post(f"{pagina}/feed", dados)
+
+
 def postar_redes(o):
     feitos = []
+    fotos = fotos_redes(o)
     if env("META_PAGE_ID"):
-        if o.get("imagem_url", "").startswith("http"):
-            com_foto_boa(o, lambda img: meta_post(f"{env('META_PAGE_ID')}/photos",
+        pagina = env("META_PAGE_ID")
+        if len(fotos) > 1:
+            fb_varias_fotos(pagina, fotos, texto_redes(o, False))
+        elif fotos:
+            com_foto_boa(o, lambda img: meta_post(f"{pagina}/photos",
                                                   {"url": img, "caption": texto_redes(o, False)}))
         else:
-            meta_post(f"{env('META_PAGE_ID')}/feed", {"message": texto_redes(o, False), "link": o["link_afiliado"]})
+            meta_post(f"{pagina}/feed", {"message": texto_redes(o, False), "link": o["link_afiliado"]})
         feitos.append("Facebook")
-    if env("META_IG_USER_ID") and o.get("imagem_url", "").startswith("http"):
+    if env("META_IG_USER_ID") and fotos:
         ig = env("META_IG_USER_ID")
-        cont = com_foto_boa(o, lambda img: meta_post(f"{ig}/media", {"image_url": img, "caption": texto_redes(o, True)}))
-        for _ in range(10):  # espera o Instagram processar a imagem
-            st = json.loads(baixar(f"https://graph.facebook.com/{META_VERSAO}/{cont['id']}?fields=status_code"
-                                   f"&access_token={urllib.parse.quote(token_pagina())}"))
-            if st.get("status_code") == "FINISHED":
-                break
-            time.sleep(3)
-        meta_post(f"{ig}/media_publish", {"creation_id": cont["id"]})
+        if len(fotos) > 1:
+            ig_carrossel(ig, fotos, texto_redes(o, True))
+        else:
+            cont = com_foto_boa(o, lambda img: meta_post(f"{ig}/media",
+                                                         {"image_url": img, "caption": texto_redes(o, True)}))
+            esperar_ig(cont["id"])
+            meta_post(f"{ig}/media_publish", {"creation_id": cont["id"]})
         feitos.append("Instagram")
     return feitos
 
@@ -270,8 +318,18 @@ def postar_threads(o):
     tk = env("THREADS_TOKEN")
     base = "https://graph.threads.net/v1.0/me"
     dados = {"text": texto_threads(o), "access_token": tk}
-    if o.get("imagem_url", "").startswith("http"):
-        dados.update(media_type="IMAGE", image_url=imagem_redes(o["imagem_url"]))
+    fotos = fotos_redes(o)
+    if len(fotos) > 1:
+        filhos = []
+        for f in fotos:
+            c = json.loads(baixar(f"{base}/threads", urllib.parse.urlencode(
+                {"media_type": "IMAGE", "image_url": imagem_redes(f), "is_carousel_item": "true",
+                 "access_token": tk}).encode()))
+            filhos.append(c["id"])
+        time.sleep(20)
+        dados.update(media_type="CAROUSEL", children=",".join(filhos))
+    elif fotos:
+        dados.update(media_type="IMAGE", image_url=imagem_redes(fotos[0]))
     else:
         dados["media_type"] = "TEXT"
     cont = json.loads(baixar(f"{base}/threads", urllib.parse.urlencode(dados).encode()))
