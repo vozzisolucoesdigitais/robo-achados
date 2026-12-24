@@ -1,1 +1,4 @@
-{"erro": "Secret TELEGRAM_TOKEN vazio ou com outro nome"}
+{
+ "bot": "Achados_Vozzi_bot",
+ "chats": []
+}
