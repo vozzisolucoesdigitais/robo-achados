@@ -281,7 +281,12 @@ def postar_redes(o):
     if env("META_PAGE_ID"):
         pagina = env("META_PAGE_ID")
         if len(fotos) > 1:
-            fb_varias_fotos(pagina, fotos, texto_redes(o, False))
+            try:
+                fb_varias_fotos(pagina, fotos, texto_redes(o, False))
+            except Exception as e:  # noqa: BLE001
+                print("Carrossel no Facebook falhou, postando 1 foto:", e)
+                com_foto_boa(o, lambda img: meta_post(f"{pagina}/photos",
+                                                      {"url": img, "caption": texto_redes(o, False)}))
         elif fotos:
             com_foto_boa(o, lambda img: meta_post(f"{pagina}/photos",
                                                   {"url": img, "caption": texto_redes(o, False)}))
@@ -290,9 +295,14 @@ def postar_redes(o):
         feitos.append("Facebook")
     if env("META_IG_USER_ID") and fotos:
         ig = env("META_IG_USER_ID")
+        feito = False
         if len(fotos) > 1:
-            ig_carrossel(ig, fotos, texto_redes(o, True))
-        else:
+            try:
+                ig_carrossel(ig, fotos, texto_redes(o, True))
+                feito = True
+            except Exception as e:  # noqa: BLE001
+                print("Carrossel no Instagram falhou, postando 1 foto:", e)
+        if not feito:
             cont = com_foto_boa(o, lambda img: meta_post(f"{ig}/media",
                                                          {"image_url": img, "caption": texto_redes(o, True)}))
             esperar_ig(cont["id"])
