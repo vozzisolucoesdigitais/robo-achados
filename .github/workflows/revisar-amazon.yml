@@ -1,0 +1,69 @@
+name: Revisar posts da Amazon nas redes
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lista posts do FB e IG que citam a Amazon e descobre a etiqueta de cada link
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          META_PAGE_ID: "1004891909370407"
+          META_IG_USER_ID: "17841477065391951"
+        run: |
+          mkdir -p relatorios
+          python3 - <<'PY'
+          import json, os, re, urllib.parse, urllib.request
+          V = "v27.0"
+          def get(u): return json.load(urllib.request.urlopen(u))
+          tk = os.environ["META_PAGE_TOKEN"]
+          try:
+              tk = get(f"https://graph.facebook.com/{V}/{os.environ['META_PAGE_ID']}?fields=access_token&access_token={urllib.parse.quote(tk)}").get("access_token") or tk
+          except Exception: pass
+          q = urllib.parse.quote(tk)
+          def todos(url):
+              out = []
+              while url:
+                  d = get(url); out += d.get("data", []); url = (d.get("paging") or {}).get("next")
+              return out
+          fb = todos(f"https://graph.facebook.com/{V}/{os.environ['META_PAGE_ID']}/posts?fields=id,created_time,permalink_url,message&limit=100&access_token={q}")
+          ig = todos(f"https://graph.facebook.com/{V}/{os.environ['META_IG_USER_ID']}/media?fields=id,timestamp,permalink,caption&limit=100&access_token={q}")
+          class NoRedir(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *a, **k): return None
+          op = urllib.request.build_opener(NoRedir)
+          cache = {}
+          def etiqueta(u):
+              if u in cache: return cache[u]
+              atual, tag = u, ""
+              for _ in range(6):
+                  m = re.search(r"[?&]tag=([^&]+)", atual)
+                  if m: tag = m.group(1); break
+                  try:
+                      r = op.open(urllib.request.Request(atual, method="GET", headers={"User-Agent": "Mozilla/5.0"}), timeout=15)
+                      break
+                  except urllib.error.HTTPError as e:
+                      loc = e.headers.get("Location")
+                      if not loc: break
+                      atual = urllib.parse.urljoin(atual, loc)
+                  except Exception: break
+              cache[u] = {"final": atual[:300], "tag": tag}
+              return cache[u]
+          rel = []
+          for rede, lista, txt, quando, link in (("facebook", fb, "message", "created_time", "permalink_url"), ("instagram", ig, "caption", "timestamp", "permalink")):
+              for p in lista:
+                  t = p.get(txt) or ""
+                  if "amazon" not in t.lower() and "amzn" not in t.lower(): continue
+                  urls = [u for u in re.findall(r"https?://\S+", t) if "amzn" in u or "amazon" in u]
+                  rel.append({"rede": rede, "id": p["id"], "data": p.get(quando, "")[:16], "post": p.get(link, ""),
+                              "titulo": t.strip().splitlines()[0][:120] if t.strip() else "",
+                              "links": [dict(url=u, **etiqueta(u)) for u in urls]})
+          json.dump(rel, open("relatorios/amazon-redes.json", "w"), ensure_ascii=False, indent=1)
+          print(f"FB={len(fb)} IG={len(ig)} citam_amazon={len(rel)}")
+          PY
+      - name: Salvar relatório
+        run: |
+          git config user.name "robo-achados"; git config user.email "robo@users.noreply.github.com"
+          git add relatorios; git commit -m "Relatório: posts da Amazon nas redes" || exit 0
+          git pull --rebase -q; git push
