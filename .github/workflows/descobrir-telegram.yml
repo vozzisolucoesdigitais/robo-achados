@@ -12,11 +12,18 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
         run: |
           python3 - <<'PY'
-          import json, os, urllib.request
+          import json, os, urllib.request, urllib.error
           t = os.environ.get("TELEGRAM_TOKEN", "").strip()
+          os.makedirs("relatorios", exist_ok=True)
+          def erro(msg):
+              json.dump({"erro": msg}, open("relatorios/telegram-chats.json", "w"), ensure_ascii=False); raise SystemExit(0)
           if not t:
-              raise SystemExit("Secret TELEGRAM_TOKEN ainda não foi criado.")
-          d = json.load(urllib.request.urlopen(f"https://api.telegram.org/bot{t}/getUpdates"))
+              erro("Secret TELEGRAM_TOKEN vazio ou com outro nome")
+          try:
+              me = json.load(urllib.request.urlopen(f"https://api.telegram.org/bot{t}/getMe"))["result"]
+              d = json.load(urllib.request.urlopen(f"https://api.telegram.org/bot{t}/getUpdates"))
+          except urllib.error.HTTPError as e:
+              erro(f"Telegram respondeu {e.code}: {e.read().decode()[:200]}")
           vistos = {}
           for u in d.get("result", []):
               for k in ("message", "channel_post", "my_chat_member", "edited_message"):
@@ -25,7 +32,7 @@ jobs:
           if not vistos:
               print("Nenhuma mensagem ainda: mande um 'oi' no grupo depois de adicionar o bot e rode de novo.")
           os.makedirs("relatorios", exist_ok=True)
-          json.dump([{"id": i, "tipo": t2, "nome": n} for i, (t2, n) in vistos.items()],
+          json.dump({"bot": me.get("username"), "chats": [{"id": i, "tipo": t2, "nome": n} for i, (t2, n) in vistos.items()]},
                     open("relatorios/telegram-chats.json", "w"), ensure_ascii=False, indent=1)
           for i, (tipo, nome) in vistos.items():
               print(f"ID={i}  tipo={tipo}  nome={nome}")
