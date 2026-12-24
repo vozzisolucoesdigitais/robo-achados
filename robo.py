@@ -167,7 +167,7 @@ def com_foto_boa(o, enviar):
 
 def postar_telegram(o):
     token, chat = env("TELEGRAM_TOKEN"), env("TELEGRAM_CHAT_ID")
-    botao = json.dumps({"inline_keyboard": [[{"text": f"Ver na {o['loja']}", "url": o["link_afiliado"]}]]})
+    botao = json.dumps({"inline_keyboard": [[{"text": f"Ver {'no' if o['loja'] == 'Mercado Livre' else 'na'} {o['loja']}", "url": o["link_afiliado"]}]]})
     if o.get("imagem_url", "").startswith("http"):
         metodo, dados = "sendPhoto", {"chat_id": chat, "photo": imagem_redes(o["imagem_url"]), "caption": legenda(o)}
     else:
