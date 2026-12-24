@@ -44,7 +44,7 @@ jobs:
         env:
           PLANILHA_CSV_URL: ${{ secrets.PLANILHA_CSV_URL }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '-1005675533415' }}
           SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
           SHOPEE_SECRET: ${{ secrets.SHOPEE_SECRET }}
           SHOPEE_PALAVRAS: ${{ vars.SHOPEE_PALAVRAS }}
@@ -71,7 +71,7 @@ jobs:
         env:
           PLANILHA_CSV_URL: ${{ secrets.PLANILHA_CSV_URL }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '-1005675533415' }}
           SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
           SHOPEE_SECRET: ${{ secrets.SHOPEE_SECRET }}
           SHOPEE_PALAVRAS: ${{ vars.SHOPEE_PALAVRAS }}
