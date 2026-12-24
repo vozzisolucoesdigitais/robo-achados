@@ -1,4 +1,10 @@
 {
  "bot": "Achados_Vozzi_bot",
- "chats": []
+ "chats": [
+  {
+   "id": -1005675533415,
+   "tipo": "supergroup",
+   "nome": "VOZZI - Preço shoppe, mercado livre, amazon"
+  }
+ ]
 }
