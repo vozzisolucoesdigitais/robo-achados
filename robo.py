@@ -24,6 +24,7 @@ from datetime import datetime, timedelta, timezone
 BRT = timezone(timedelta(hours=-3))
 AQUI = os.path.dirname(os.path.abspath(__file__))
 ESTADO = os.path.join(AQUI, "estado.json")
+REDES_MANUAIS = os.path.join(AQUI, "redes_manuais.json")
 VITRINE = os.path.join(AQUI, "docs", "index.html")
 MODELO = os.path.join(AQUI, "vitrine_modelo.html")
 HORA_INICIO, HORA_FIM = 7, 23          # posta só entre 7h e 23h (horário de Brasília)
@@ -365,6 +366,9 @@ def livres_redes(ofertas, estado):
                 ja_img.add(x["imagem_url"])
             ja_tit.add(normalizar(x.get("titulo")))
     ocupados = {p.get("link_afiliado") for p in estado.get("midia_pendente", [])}
+    if os.path.exists(REDES_MANUAIS):  # produtos que já saíram em posts feitos fora do robô
+        with open(REDES_MANUAIS, encoding="utf-8") as f:
+            ocupados.update(link for links in json.load(f).values() for link in links)
     return [x for x in ofertas if x.get("status") != "vitrine"
             and x["link_afiliado"] not in estado["meta_postados"]
             and x["link_afiliado"] not in ocupados
