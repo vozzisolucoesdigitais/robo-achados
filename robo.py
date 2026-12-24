@@ -353,6 +353,34 @@ def postar_threads(o):
     raise RuntimeError("Threads não publicou o post")
 
 
+def livres_redes(ofertas, estado):
+    """Ofertas ainda não postadas nas redes (nem o mesmo link, nem a mesma foto, nem o mesmo título)."""
+    estado.setdefault("meta_postados", {})
+    ja_img = set(estado.setdefault("meta_postados_img", []))
+    ja_tit = set(estado.setdefault("meta_postados_tit", []))
+    for x in ofertas:
+        if x["link_afiliado"] in estado["meta_postados"]:
+            if x.get("imagem_url"):
+                ja_img.add(x["imagem_url"])
+            ja_tit.add(normalizar(x.get("titulo")))
+    ocupados = {p.get("link_afiliado") for p in estado.get("midia_pendente", [])}
+    return [x for x in ofertas if x.get("status") != "vitrine"
+            and x["link_afiliado"] not in estado["meta_postados"]
+            and x["link_afiliado"] not in ocupados
+            and not (x.get("imagem_url") and x["imagem_url"] in ja_img)
+            and normalizar(x.get("titulo")) not in ja_tit]
+
+
+def marcar_postado_redes(estado, o, agora):
+    estado.setdefault("meta_postados", {})[o["link_afiliado"]] = agora.isoformat()
+    img = set(estado.setdefault("meta_postados_img", []))
+    tit = set(estado.setdefault("meta_postados_tit", []))
+    if o.get("imagem_url"):
+        img.add(o["imagem_url"])
+    tit.add(normalizar(o.get("titulo")))
+    estado["meta_postados_img"], estado["meta_postados_tit"] = sorted(img), sorted(tit)
+
+
 def vez_das_redes(estado, agora):
     if env("META_FORCAR"):
         return True
@@ -466,6 +494,103 @@ def gerar_vitrine(ofertas, agora):
         f.write(modelo)
 
 
+# ---------- Reels e Stories (o robô monta a arte/vídeo, publica no Pages e posta no passo seguinte) ----------
+REELS_HORARIOS = (11, 17)               # 2 Reels por dia
+STORIES_HORARIOS = (10, 15, 21)         # 3 Stories por dia
+MIDIA_DIR = os.path.join(AQUI, "docs", "midia")
+
+
+def vez_de(estado, agora, tipo, horarios):
+    if env("MIDIA_FORCAR") == tipo:
+        return True
+    if agora.hour not in horarios:
+        return False
+    chave = agora.strftime("%Y-%m-%d-%H")
+    if estado.get(f"{tipo}_ultimo") == chave:
+        return False
+    estado[f"{tipo}_ultimo"] = chave
+    return True
+
+
+def preparar_midia(ofertas, estado, agora):
+    """Monta o Reels/Story da vez em docs/midia; o passo 'midia' do workflow posta depois do push."""
+    import midia
+    os.makedirs(MIDIA_DIR, exist_ok=True)
+    pend = estado.setdefault("midia_pendente", [])
+    usados = {p["arquivo"] for p in pend}
+    for arq in os.listdir(MIDIA_DIR):  # apaga mídia com mais de 3 dias (já postada)
+        cam = os.path.join(MIDIA_DIR, arq)
+        if arq not in usados and time.time() - os.path.getmtime(cam) > 3 * 86400:
+            os.remove(cam)
+    for tipo, horarios in (("reel", REELS_HORARIOS), ("story", STORIES_HORARIOS)):
+        if not vez_de(estado, agora, tipo, horarios):
+            continue
+        livres = [x for x in livres_redes(ofertas, estado) if x.get("imagem_url", "").startswith("http")]
+        if tipo == "reel":  # Reels fica melhor com várias fotos
+            livres.sort(key=lambda x: -len(fotos_redes(x)))
+        o = alternar(livres, estado.get(f"{tipo}_ultima_loja"))
+        if not o:
+            print(f"AVISO: sem oferta nova para {tipo}.")
+            continue
+        nome = f"{tipo}-{agora.strftime('%Y%m%d-%H%M')}-{hashlib.md5(o['link_afiliado'].encode()).hexdigest()[:6]}"
+        try:
+            if tipo == "reel":
+                arq = nome + ".mp4"
+                midia.video_reel(o, fotos_redes(o), os.path.join(MIDIA_DIR, arq))
+            else:
+                arq = nome + ".jpg"
+                midia.arte_story(o, os.path.join(MIDIA_DIR, arq))
+            pend.append({"tipo": tipo, "arquivo": arq, "link_afiliado": o["link_afiliado"],
+                         "titulo": o.get("titulo", ""), "imagem_url": o.get("imagem_url", ""),
+                         "legenda": texto_redes(o, True), "loja": o.get("loja", ""), "tentativas": 0})
+            print(f"{tipo} preparado:", arq, "->", o.get("titulo"))
+        except Exception as e:  # noqa: BLE001
+            print(f"Falha ao montar {tipo}:", e)
+
+
+def publicar_midia():
+    """Roda depois do push: espera o arquivo aparecer no Pages e posta no Instagram."""
+    estado = carregar_estado()
+    pend = estado.get("midia_pendente", [])
+    if not pend or not env("META_IG_USER_ID") or not env("META_PAGE_TOKEN"):
+        return
+    ig, agora, resto = env("META_IG_USER_ID"), datetime.now(BRT), []
+    for p in pend:
+        url = SITE + "midia/" + p["arquivo"]
+        try:
+            for _ in range(30):  # até ~10 min para o Pages publicar
+                try:
+                    urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=20)
+                    break
+                except Exception:  # noqa: BLE001
+                    time.sleep(20)
+            if p["tipo"] == "reel":
+                cont = meta_post(f"{ig}/media", {"media_type": "REELS", "video_url": url,
+                                                 "caption": p["legenda"], "share_to_feed": "true"})
+                for _ in range(40):  # vídeo demora mais para processar
+                    st = json.loads(baixar(f"https://graph.facebook.com/{META_VERSAO}/{cont['id']}?fields=status_code"
+                                           f"&access_token={urllib.parse.quote(token_pagina())}"))
+                    if st.get("status_code") == "FINISHED":
+                        break
+                    if st.get("status_code") == "ERROR":
+                        raise RuntimeError(f"Instagram recusou o vídeo: {st}")
+                    time.sleep(10)
+            else:
+                cont = meta_post(f"{ig}/media", {"media_type": "STORIES", "image_url": url})
+                esperar_ig(cont["id"])
+            meta_post(f"{ig}/media_publish", {"creation_id": cont["id"]})
+            marcar_postado_redes(estado, p, agora)
+            estado[f"{p['tipo']}_ultima_loja"] = p.get("loja")
+            print(f"{p['tipo']} postado:", p["titulo"])
+        except Exception as e:  # noqa: BLE001
+            p["tentativas"] = p.get("tentativas", 0) + 1
+            print(f"Falha ao postar {p['tipo']} ({p['tentativas']}ª):", e)
+            if p["tentativas"] < 3:
+                resto.append(p)
+    estado["midia_pendente"] = resto
+    salvar_estado(estado)
+
+
 def main():
     agora = datetime.now(BRT)
     estado = carregar_estado()
@@ -488,19 +613,7 @@ def main():
         print("Postado:", o["titulo"])
     # Instagram e Facebook: 3 vezes por dia, a oferta mais antiga ainda não postada nas redes
     if (env("META_PAGE_TOKEN") or env("THREADS_TOKEN")) and vez_das_redes(estado, agora):
-        estado.setdefault("meta_postados", {})
-        # Nunca repete nas redes: nem o mesmo link, nem o mesmo produto (mesma foto ou mesmo título)
-        ja_img = set(estado.setdefault("meta_postados_img", []))
-        ja_tit = set(estado.setdefault("meta_postados_tit", []))
-        for x in ofertas:
-            if x["link_afiliado"] in estado["meta_postados"]:
-                if x.get("imagem_url"):
-                    ja_img.add(x["imagem_url"])
-                ja_tit.add(normalizar(x.get("titulo")))
-        livres = [x for x in ofertas if x.get("status") != "vitrine"
-                  and x["link_afiliado"] not in estado["meta_postados"]
-                  and not (x.get("imagem_url") and x["imagem_url"] in ja_img)
-                  and normalizar(x.get("titulo")) not in ja_tit]
+        livres = livres_redes(ofertas, estado)
         if not livres:
             print("AVISO: não há oferta nova para as redes; nada foi postado para não repetir.")
         urgentes = [x for x in livres if x.get("status") == "agora"]  # pedidos do Rafael: postar primeiro
@@ -514,17 +627,19 @@ def main():
                     except Exception as e:
                         print("Falha no Threads:", e)
                 print("Redes:", feitos, "->", rede["titulo"])
-                estado["meta_postados"][rede["link_afiliado"]] = agora.isoformat()
-                if rede.get("imagem_url"):
-                    ja_img.add(rede["imagem_url"])
-                ja_tit.add(normalizar(rede.get("titulo")))
-                estado["meta_postados_img"] = sorted(ja_img)
-                estado["meta_postados_tit"] = sorted(ja_tit)
+                marcar_postado_redes(estado, rede, agora)
                 estado["meta_ultima_loja"] = rede.get("loja")
             except Exception as e:
                 print("Falha ao postar nas redes:", e)
+    if env("META_PAGE_TOKEN") and env("META_IG_USER_ID") and dentro_do_horario:
+        try:
+            preparar_midia(ofertas, estado, agora)
+        except Exception as e:  # noqa: BLE001
+            print("Falha ao preparar Reels/Stories:", e)
     salvar_estado(estado)
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["midia"]:
+        sys.exit(publicar_midia())
     sys.exit(main())

@@ -9,6 +9,11 @@ on:
         description: "Postar agora no Instagram e no Facebook (teste)"
         type: boolean
         default: false
+      midia:
+        description: "Montar e postar agora um Reels ou Story (teste)"
+        type: choice
+        options: ["", "reel", "story"]
+        default: ""
 
 permissions:
   contents: write
@@ -25,6 +30,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Instalar Pillow (artes de Reels e Stories)
+        run: pip install --quiet pillow
       - name: Rodar o robô
         env:
           PLANILHA_CSV_URL: ${{ secrets.PLANILHA_CSV_URL }}
@@ -37,6 +44,7 @@ jobs:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           PINTEREST_VERIFY: ${{ vars.PINTEREST_VERIFY }}
           META_FORCAR: ${{ inputs.testar_redes && '1' || '' }}
+          MIDIA_FORCAR: ${{ inputs.midia }}
           META_PAGE_ID: "1004891909370407"      # página Shopee.Mercado-livre. Amazon
           META_IG_USER_ID: "17841477065391951"  # @shopee.mercadolivre.amazon
           LINK_GRUPO_TELEGRAM: ${{ vars.LINK_GRUPO_TELEGRAM }}
@@ -49,4 +57,29 @@ jobs:
           git config user.email "robo-achados@users.noreply.github.com"
           git add -A estado.json docs
           git diff --cached --quiet || git commit -m "Robô: atualiza estado e vitrine"
+          git push
+      - name: Postar Reels e Stories
+        env:
+          PLANILHA_CSV_URL: ${{ secrets.PLANILHA_CSV_URL }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
+          SHOPEE_SECRET: ${{ secrets.SHOPEE_SECRET }}
+          SHOPEE_PALAVRAS: ${{ vars.SHOPEE_PALAVRAS }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          PINTEREST_VERIFY: ${{ vars.PINTEREST_VERIFY }}
+          META_FORCAR: ${{ inputs.testar_redes && '1' || '' }}
+          MIDIA_FORCAR: ${{ inputs.midia }}
+          META_PAGE_ID: "1004891909370407"      # página Shopee.Mercado-livre. Amazon
+          META_IG_USER_ID: "17841477065391951"  # @shopee.mercadolivre.amazon
+          LINK_GRUPO_TELEGRAM: ${{ vars.LINK_GRUPO_TELEGRAM }}
+          LINK_CANAL_WHATSAPP: ${{ vars.LINK_CANAL_WHATSAPP }}
+          LINK_INSTAGRAM: ${{ vars.LINK_INSTAGRAM }}
+        run: python robo.py midia
+      - name: Salvar estado dos Reels e Stories
+        run: |
+          git add -A estado.json
+          git diff --cached --quiet || git commit -m "Robô: Reels e Stories"
+          git pull --rebase --quiet || true
           git push
