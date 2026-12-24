@@ -38,7 +38,8 @@
   "https://s.shopee.com.br/1CIOR7B15": "2026-12-23T13:10:20.529294-03:00",
   "https://mercadolivre.com/sec/32Y1Qwi": "2026-12-23T19:29:55.589393-03:00",
   "https://meli.la/1Pnngrm": "2026-12-24T08:25:48.464917-03:00",
-  "https://s.shopee.com.br/gRzMrf0g9": "2026-12-24T08:29:43.240824-03:00"
+  "https://s.shopee.com.br/gRzMrf0g9": "2026-12-24T08:29:43.240824-03:00",
+  "https://meli.la/1D8GbcA": "2026-12-24T08:36:48.776151-03:00"
  },
  "meta_ultimo": "2026-12-23-19",
  "meta_ultima_loja": "Mercado Livre",
@@ -64,6 +65,7 @@
   "https://http2.mlstatic.com/D_Q_NP_2X_653368-MLA107759717948_032026-AB.jpg",
   "https://http2.mlstatic.com/D_Q_NP_2X_696266-MLA97205822349_112025-AB.jpg",
   "https://http2.mlstatic.com/D_Q_NP_2X_700512-MLB119356118709_102026-AB.jpg",
+  "https://http2.mlstatic.com/D_Q_NP_2X_753003-MLA120147428973_102026-AB.jpg",
   "https://http2.mlstatic.com/D_Q_NP_2X_756222-MLA121224724407_112026-AB.jpg",
   "https://http2.mlstatic.com/D_Q_NP_2X_805562-MLA99401759950_112025-AB.jpg",
   "https://http2.mlstatic.com/D_Q_NP_2X_827740-MLA99943629541_112025-AB.jpg",
@@ -76,6 +78,7 @@
  ],
  "meta_postados_tit": [
   "bastao de led portatil rgb para foto e video com controle",
+  "batata pringles original 104 g",
   "cadeira ergonomica giratoria begonia mesh",
   "cadeira presidente de couro com molas ensacadas",
   "caixa de som aiwa sp 01 20w bluetooth ip65",
@@ -106,17 +109,7 @@
   "tablet vaio tl10 128gb tela 2k com teclado magnetico",
   "travesseiro ortopedico cervical ajustavel"
  ],
- "midia_pendente": [
-  {
-   "tipo": "reel",
-   "arquivo": "reel-20261224-0836-c30f47.mp4",
-   "link_afiliado": "https://meli.la/1D8GbcA",
-   "titulo": "Batata Pringles Original 104 g",
-   "imagem_url": "https://http2.mlstatic.com/D_Q_NP_2X_753003-MLA120147428973_102026-AB.jpg",
-   "legenda": "🔥 Batata Pringles Original 104 g\n\nDe R$ 12,99\n💰 Por R$ 9,49 no Mercado Livre\n\n💬 Comente EU QUERO que eu te mando o link no direct!\n🔗 Ou pegue no link da bio.\n\nPreço pode mudar a qualquer momento. #publi #achadinhos #linkdeafiliado #homeoffice #setup #ofertas #promocao",
-   "loja": "Mercado Livre",
-   "tentativas": 0
-  }
- ],
- "story_ultima_loja": "Shopee"
+ "midia_pendente": [],
+ "story_ultima_loja": "Shopee",
+ "reel_ultima_loja": "Mercado Livre"
 }
