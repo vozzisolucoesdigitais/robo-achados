@@ -1,0 +1,4 @@
+RewriteEngine On
+RewriteBase /achados/
+RewriteRule ^cache/ - [F,L]
+RewriteRule ^(feed\.xml|index\.html|p/[0-9a-f]{10}\.html|img/[A-Za-z0-9_-]+\.jpg)$ index.php?f=$1 [L]

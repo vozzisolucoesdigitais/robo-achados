@@ -15,6 +15,7 @@ Variáveis de ambiente (no GitHub: Settings > Secrets and variables > Actions):
   META_IG_USER_ID    (opcional) id da conta profissional do Instagram
   THREADS_TOKEN      (opcional) token de 60 dias da Threads API (posta junto com IG/FB)
   PINTEREST_VERIFY   (opcional) código da meta tag p:domain_verify do Pinterest
+  VITRINE_URL        (opcional) endereço público da vitrine, ex.: https://exemplo.com.br/achados/
   DRY_RUN=1          não posta nada, só mostra o que faria
 """
 import csv, hashlib, html, io, json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
@@ -394,7 +395,8 @@ def vez_das_redes(estado, agora):
 
 
 # ---------- vitrine ----------
-SITE = "https://vozzisolucoesdigitais.github.io/robo-achados/"
+PAGES = "https://vozzisolucoesdigitais.github.io/robo-achados/"   # de onde o Instagram baixa Reels e Stories
+SITE = env("VITRINE_URL", PAGES).rstrip("/") + "/"                 # endereço público da vitrine (páginas e feed)
 
 
 def oid(o):
@@ -404,6 +406,14 @@ def oid(o):
 def meta_pinterest():
     v = env("PINTEREST_VERIFY", "061599180005e5bb3466516de7b29d22")  # código público da conta do Rafael
     return f'<meta name="p:domain_verify" content="{html.escape(v)}"/>' if v else ""
+
+
+def redirecionar(caminho=""):
+    """Quem abrir o endereço antigo (GitHub Pages) vai para o novo. Sem VITRINE_URL, não faz nada."""
+    if SITE == PAGES:
+        return ""
+    destino = json.dumps(SITE + caminho).replace("<", "\\u003c")
+    return f'<script>if(location.hostname.endsWith("github.io"))location.replace({destino})</script>'
 
 
 def gerar_paginas_e_feed(ofertas, agora):
@@ -421,7 +431,7 @@ def gerar_paginas_e_feed(ofertas, agora):
         preco = f"<b>R$ {html.escape(o['preco'])}</b>" if o.get("preco") else ""
         cupom = f"<p>🎟️ Cupom: <b>{html.escape(o['cupom'])}</b></p>" if o.get("cupom") else ""
         pagina = f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">{meta_pinterest()}
+<meta name="viewport" content="width=device-width,initial-scale=1">{meta_pinterest()}{redirecionar(f'p/{i}.html')}
 <title>{t} | Achados</title><meta property="og:title" content="{t}"><meta property="og:image" content="{html.escape(o['imagem_url'])}">
 <style>body{{font-family:system-ui,sans-serif;max-width:480px;margin:auto;padding:16px;text-align:center;background:#f6f6f6}}
 img{{width:100%;border-radius:12px;background:#fff}}s{{color:#888}}b{{font-size:1.4em;color:#e4572e}}
@@ -484,7 +494,7 @@ def gerar_vitrine(ofertas, agora):
              ("Facebook", env("LINK_FACEBOOK", "https://www.facebook.com/1004891909370407"))]
     botoes = "\n    ".join(f'<a href="{html.escape(u)}" target="_blank" rel="noopener">{n}</a>'
                           for n, u in redes if u.startswith("http"))
-    links = {"{{BOTOES}}": botoes, "{{CATEGORIAS}}": cats, "{{HEAD_EXTRA}}": meta_pinterest(),
+    links = {"{{BOTOES}}": botoes, "{{CATEGORIAS}}": cats, "{{HEAD_EXTRA}}": meta_pinterest() + redirecionar(),
              "{{ATUALIZADO}}": agora.strftime("%d/%m/%Y às %H:%M"),
              "{{CARDS}}": "\n".join(cards) or '<p class="vazio">Novas ofertas em breve.</p>'}
     for k, v in links.items():
@@ -556,7 +566,7 @@ def publicar_midia():
         return
     ig, agora, resto = env("META_IG_USER_ID"), datetime.now(BRT), []
     for p in pend:
-        url = SITE + "midia/" + p["arquivo"]
+        url = PAGES + "midia/" + p["arquivo"]
         try:
             for _ in range(30):  # até ~10 min para o Pages publicar
                 try:
