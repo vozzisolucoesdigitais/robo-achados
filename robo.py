@@ -15,6 +15,7 @@ Variáveis de ambiente (no GitHub: Settings > Secrets and variables > Actions):
   META_IG_USER_ID    (opcional) id da conta profissional do Instagram
   THREADS_TOKEN      (opcional) token de 60 dias da Threads API (posta junto com IG/FB)
   PINTEREST_VERIFY   (opcional) código da meta tag p:domain_verify do Pinterest
+  VITRINE_URL        (opcional) endereço público da vitrine, ex.: https://exemplo.com.br/achados/
   DRY_RUN=1          não posta nada, só mostra o que faria
 """
 import csv, hashlib, html, io, json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
@@ -394,7 +395,8 @@ def vez_das_redes(estado, agora):
 
 
 # ---------- vitrine ----------
-SITE = "https://vozzisolucoesdigitais.github.io/robo-achados/"
+PAGES = "https://vozzisolucoesdigitais.github.io/robo-achados/"   # de onde o Instagram baixa Reels e Stories
+SITE = env("VITRINE_URL", PAGES).rstrip("/") + "/"                 # endereço público da vitrine (páginas e feed)
 
 
 def oid(o):
@@ -556,7 +558,7 @@ def publicar_midia():
         return
     ig, agora, resto = env("META_IG_USER_ID"), datetime.now(BRT), []
     for p in pend:
-        url = SITE + "midia/" + p["arquivo"]
+        url = PAGES + "midia/" + p["arquivo"]
         try:
             for _ in range(30):  # até ~10 min para o Pages publicar
                 try:
