@@ -1,5 +1,7 @@
 {
- "postados": {},
+ "postados": {
+  "https://meli.la/14QvYo9": "2026-12-24T18:01:51.323897-03:00"
+ },
  "shopee": [],
  "meta_postados": {
   "https://meli.la/1PWUxNi": "2026-12-19T09:19:27.044899-03:00",
@@ -135,5 +137,6 @@
  "threads_ultimo": {
   "quando": "2026-12-24T17:31:40.891768-03:00",
   "ok": true
- }
+ },
+ "ultima_loja": "Mercado Livre"
 }
