@@ -58,7 +58,7 @@ jobs:
           LINK_GRUPO_TELEGRAM: ${{ vars.LINK_GRUPO_TELEGRAM }}
           LINK_CANAL_WHATSAPP: ${{ vars.LINK_CANAL_WHATSAPP }}
           LINK_INSTAGRAM: ${{ vars.LINK_INSTAGRAM }}
-          VITRINE_URL: ${{ vars.VITRINE_URL }}
+          VITRINE_URL: ${{ vars.VITRINE_URL || 'https://vozzimidiasdigitais.com.br/achados/' }}
         run: python robo.py
       - name: Salvar estado e vitrine
         run: |
@@ -85,7 +85,7 @@ jobs:
           LINK_GRUPO_TELEGRAM: ${{ vars.LINK_GRUPO_TELEGRAM }}
           LINK_CANAL_WHATSAPP: ${{ vars.LINK_CANAL_WHATSAPP }}
           LINK_INSTAGRAM: ${{ vars.LINK_INSTAGRAM }}
-          VITRINE_URL: ${{ vars.VITRINE_URL }}
+          VITRINE_URL: ${{ vars.VITRINE_URL || 'https://vozzimidiasdigitais.com.br/achados/' }}
         run: python robo.py midia
       - name: Salvar estado dos Reels e Stories
         run: |
