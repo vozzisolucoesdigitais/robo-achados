@@ -52,8 +52,8 @@ def quadro(o, foto, rodape):
     # tudo entre y=220 e y=1700: o Instagram cobre o topo (perfil) e o rodapé (legenda) dos Stories e Reels
     d.rectangle([0, 220, L, 340], fill=LARANJA)
     centralizar(d, 252, f"ACHADO {o.get('loja', '').upper()}", fonte(56), "white")
-    f = foto.copy()
-    f.thumbnail((880, 880))
+    esc = min(880 / foto.width, 880 / foto.height)  # amplia também fotos pequenas
+    f = foto.resize((max(1, round(foto.width * esc)), max(1, round(foto.height * esc))), Image.LANCZOS)
     tela.paste(f, ((L - f.width) // 2, 370 + (880 - f.height) // 2))
     y = 1275
     for linha in textwrap.wrap(o.get("titulo", ""), 30)[:2]:
