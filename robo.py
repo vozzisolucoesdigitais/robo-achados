@@ -491,7 +491,8 @@ def gerar_vitrine(ofertas, agora):
     redes = [("Grupo no Telegram", env("LINK_GRUPO_TELEGRAM", "https://t.me/+tm9Yv3GCIpQ5MjUx")),
              ("Canal no WhatsApp", env("LINK_CANAL_WHATSAPP", "https://whatsapp.com/channel/0029Vb9gE38KQuJNgMEhNE00")),
              ("Instagram", env("LINK_INSTAGRAM", "https://www.instagram.com/shopee.mercadolivre.amazon/")),
-             ("Facebook", env("LINK_FACEBOOK", "https://www.facebook.com/1004891909370407"))]
+             ("Facebook", env("LINK_FACEBOOK", "https://www.facebook.com/1004891909370407")),
+             ("Pinterest", env("LINK_PINTEREST", "https://br.pinterest.com/shopeemercadolivreamazon/"))]
     botoes = "\n    ".join(f'<a href="{html.escape(u)}" target="_blank" rel="noopener">{n}</a>'
                           for n, u in redes if u.startswith("http"))
     links = {"{{BOTOES}}": botoes, "{{CATEGORIAS}}": cats, "{{HEAD_EXTRA}}": meta_pinterest() + redirecionar(),
