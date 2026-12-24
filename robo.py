@@ -634,8 +634,12 @@ def main():
                 if env("THREADS_TOKEN"):
                     try:
                         postar_threads(rede); feitos.append("Threads")
+                        estado["threads_ultimo"] = {"quando": agora.isoformat(), "ok": True}
                     except Exception as e:
                         print("Falha no Threads:", e)
+                        estado["threads_ultimo"] = {"quando": agora.isoformat(), "ok": False, "erro": str(e)[:300]}
+                else:
+                    estado["threads_ultimo"] = {"quando": agora.isoformat(), "ok": False, "erro": "THREADS_TOKEN vazio"}
                 print("Redes:", feitos, "->", rede["titulo"])
                 marcar_postado_redes(estado, rede, agora)
                 estado["meta_ultima_loja"] = rede.get("loja")
