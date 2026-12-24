@@ -146,11 +146,29 @@ def legenda(o):
     return "\n".join(linhas)
 
 
+def imagem_redes(url):
+    """Foto em alta (1080x1080, fundo branco) para as redes. A do ML na planilha tem só 448 px."""
+    m = re.search(r"mlstatic\.com/D_[A-Z_0-9]*?_(\d+-ML[AB]\d+_\d{6})-[A-Z]+\.jpg", url)
+    if m:
+        url = f"https://http2.mlstatic.com/D_NQ_NP_2X_{m.group(1)}-F.jpg"
+    return ("https://wsrv.nl/?url=" + urllib.parse.quote(url, safe="") +
+            "&w=1080&h=1080&fit=contain&cbg=white&output=jpg&q=90")
+
+
+def com_foto_boa(o, enviar):
+    """Tenta postar com a foto em alta; se o serviço de imagem falhar, usa a foto original."""
+    try:
+        return enviar(imagem_redes(o["imagem_url"]))
+    except Exception as e:  # noqa: BLE001
+        print("foto em alta falhou, usando a original:", e)
+        return enviar(o["imagem_url"])
+
+
 def postar_telegram(o):
     token, chat = env("TELEGRAM_TOKEN"), env("TELEGRAM_CHAT_ID")
     botao = json.dumps({"inline_keyboard": [[{"text": f"Ver na {o['loja']}", "url": o["link_afiliado"]}]]})
     if o.get("imagem_url", "").startswith("http"):
-        metodo, dados = "sendPhoto", {"chat_id": chat, "photo": o["imagem_url"], "caption": legenda(o)}
+        metodo, dados = "sendPhoto", {"chat_id": chat, "photo": imagem_redes(o["imagem_url"]), "caption": legenda(o)}
     else:
         metodo, dados = "sendMessage", {"chat_id": chat, "text": legenda(o)}
     dados.update({"parse_mode": "HTML", "reply_markup": botao})
@@ -216,13 +234,14 @@ def postar_redes(o):
     feitos = []
     if env("META_PAGE_ID"):
         if o.get("imagem_url", "").startswith("http"):
-            meta_post(f"{env('META_PAGE_ID')}/photos", {"url": o["imagem_url"], "caption": texto_redes(o, False)})
+            com_foto_boa(o, lambda img: meta_post(f"{env('META_PAGE_ID')}/photos",
+                                                  {"url": img, "caption": texto_redes(o, False)}))
         else:
             meta_post(f"{env('META_PAGE_ID')}/feed", {"message": texto_redes(o, False), "link": o["link_afiliado"]})
         feitos.append("Facebook")
     if env("META_IG_USER_ID") and o.get("imagem_url", "").startswith("http"):
         ig = env("META_IG_USER_ID")
-        cont = meta_post(f"{ig}/media", {"image_url": o["imagem_url"], "caption": texto_redes(o, True)})
+        cont = com_foto_boa(o, lambda img: meta_post(f"{ig}/media", {"image_url": img, "caption": texto_redes(o, True)}))
         for _ in range(10):  # espera o Instagram processar a imagem
             st = json.loads(baixar(f"https://graph.facebook.com/{META_VERSAO}/{cont['id']}?fields=status_code"
                                    f"&access_token={urllib.parse.quote(token_pagina())}"))
@@ -252,7 +271,7 @@ def postar_threads(o):
     base = "https://graph.threads.net/v1.0/me"
     dados = {"text": texto_threads(o), "access_token": tk}
     if o.get("imagem_url", "").startswith("http"):
-        dados.update(media_type="IMAGE", image_url=o["imagem_url"])
+        dados.update(media_type="IMAGE", image_url=imagem_redes(o["imagem_url"]))
     else:
         dados["media_type"] = "TEXT"
     cont = json.loads(baixar(f"{base}/threads", urllib.parse.urlencode(dados).encode()))
