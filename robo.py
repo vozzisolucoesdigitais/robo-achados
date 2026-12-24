@@ -402,7 +402,7 @@ def oid(o):
 
 
 def meta_pinterest():
-    v = env("PINTEREST_VERIFY")
+    v = env("PINTEREST_VERIFY", "061599180005e5bb3466516de7b29d22")  # código público da conta do Rafael
     return f'<meta name="p:domain_verify" content="{html.escape(v)}"/>' if v else ""
 
 
