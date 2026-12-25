@@ -13,7 +13,8 @@
   "https://meli.la/1QL4SXg": "2026-12-25T08:26:59.893738-03:00",
   "https://s.shopee.com.br/2VtzfR1VIQ": "2026-12-25T08:59:35.306699-03:00",
   "https://meli.la/2uxx1Lc": "2026-12-25T09:38:24.803838-03:00",
-  "https://s.shopee.com.br/9fMqPKeXyU": "2026-12-25T10:41:27.935984-03:00"
+  "https://s.shopee.com.br/9fMqPKeXyU": "2026-12-25T10:41:27.935984-03:00",
+  "https://meli.la/2s66EM4": "2026-12-25T11:34:41.387587-03:00"
  },
  "shopee": [],
  "meta_postados": {
@@ -154,14 +155,25 @@
   "tablet vaio tl10 128gb tela 2k com teclado magnetico",
   "travesseiro ortopedico cervical ajustavel"
  ],
- "midia_pendente": [],
+ "midia_pendente": [
+  {
+   "tipo": "reel",
+   "arquivo": "reel-20261225-1134-9a08d1.mp4",
+   "link_afiliado": "https://meli.la/14SSGo6",
+   "titulo": "Chiclete Trident Melancia sem açúcar, caixa com 21",
+   "imagem_url": "https://http2.mlstatic.com/D_Q_NP_2X_948164-MLA120615740098_112026-AB.jpg",
+   "legenda": "🔥 Chiclete Trident Melancia sem açúcar, caixa com 21\n\nDe R$ 66,99\n💰 Por R$ 36,99 no Mercado Livre\n\n💬 Comente EU QUERO que eu te mando o link no direct!\n🔗 Ou pegue no link da bio.\n\nPreço pode mudar a qualquer momento. #publi #achadinhos #linkdeafiliado #homeoffice #setup #ofertas #promocao",
+   "loja": "Mercado Livre",
+   "tentativas": 0
+  }
+ ],
  "story_ultima_loja": "Shopee",
  "reel_ultima_loja": "Shopee",
  "story_ultimo": "2026-12-25-10",
- "reel_ultimo": "2026-12-24-17",
+ "reel_ultimo": "2026-12-25-11",
  "threads_ultimo": {
   "quando": "2026-12-25T09:38:24.803838-03:00",
   "ok": true
  },
- "ultima_loja": "Shopee"
+ "ultima_loja": "Mercado Livre"
 }
