@@ -5,7 +5,8 @@
   "https://meli.la/1yUFHsa": "2026-12-24T18:58:12.045885-03:00",
   "https://s.shopee.com.br/60TrpvdLu2": "2026-12-24T19:28:22.453610-03:00",
   "https://meli.la/33KRP6a": "2026-12-24T20:06:21.161846-03:00",
-  "https://s.shopee.com.br/80EwDcIcFN": "2026-12-24T20:55:27.379364-03:00"
+  "https://s.shopee.com.br/80EwDcIcFN": "2026-12-24T20:55:27.379364-03:00",
+  "https://meli.la/2pQLJZH": "2026-12-24T21:26:19.371156-03:00"
  },
  "shopee": [],
  "meta_postados": {
@@ -137,14 +138,25 @@
   "tablet vaio tl10 128gb tela 2k com teclado magnetico",
   "travesseiro ortopedico cervical ajustavel"
  ],
- "midia_pendente": [],
+ "midia_pendente": [
+  {
+   "tipo": "story",
+   "arquivo": "story-20261224-2126-68f72a.jpg",
+   "link_afiliado": "https://meli.la/1uWVURo",
+   "titulo": "Monitor LG 24\" Full HD IPS 144Hz 1ms gamer e escritório",
+   "imagem_url": "https://http2.mlstatic.com/D_Q_NP_2X_750767-MLA120880534596_112026-AB.jpg",
+   "legenda": "🔥 Monitor LG 24\" Full HD IPS 144Hz 1ms gamer e escritório\n\nDe R$ 1.500,00\n💰 Por R$ 529,00 no Mercado Livre\n\n💬 Comente EU QUERO que eu te mando o link no direct!\n🔗 Ou pegue no link da bio.\n\nPreço pode mudar a qualquer momento. #publi #achadinhos #linkdeafiliado #homeoffice #setup #ofertas #promocao",
+   "loja": "Mercado Livre",
+   "tentativas": 0
+  }
+ ],
  "story_ultima_loja": "Shopee",
  "reel_ultima_loja": "Shopee",
- "story_ultimo": "2026-12-24-15",
+ "story_ultimo": "2026-12-24-21",
  "reel_ultimo": "2026-12-24-17",
  "threads_ultimo": {
   "quando": "2026-12-24T19:28:22.453610-03:00",
   "ok": true
  },
- "ultima_loja": "Shopee"
+ "ultima_loja": "Mercado Livre"
 }
