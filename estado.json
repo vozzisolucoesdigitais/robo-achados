@@ -18,7 +18,8 @@
   "https://s.shopee.com.br/3B9L8rhrJF": "2026-12-25T12:29:24.150110-03:00",
   "https://meli.la/2gnQdm2": "2026-12-25T13:06:09.140589-03:00",
   "https://s.shopee.com.br/1CIOR7B15": "2026-12-25T14:01:50.191541-03:00",
-  "https://meli.la/22qcCEF": "2026-12-25T14:55:48.853397-03:00"
+  "https://meli.la/22qcCEF": "2026-12-25T14:55:48.853397-03:00",
+  "https://s.shopee.com.br/gRzMrf0g9": "2026-12-25T15:26:21.075440-03:00"
  },
  "shopee": [],
  "meta_postados": {
@@ -165,14 +166,25 @@
   "tablet vaio tl10 128gb tela 2k com teclado magnetico",
   "travesseiro ortopedico cervical ajustavel"
  ],
- "midia_pendente": [],
+ "midia_pendente": [
+  {
+   "tipo": "story",
+   "arquivo": "story-20261225-1526-af2933.jpg",
+   "link_afiliado": "https://meli.la/1mNxzVp",
+   "titulo": "Tablet Lenovo Tab 10.1\" Wi-Fi 64GB 4GB RAM Android 14",
+   "imagem_url": "https://http2.mlstatic.com/D_Q_NP_2X_684905-MLA106055190360_022026-AB.jpg",
+   "legenda": "🔥 Tablet Lenovo Tab 10.1\" Wi-Fi 64GB 4GB RAM Android 14\n\nDe R$ 1.899,00\n💰 Por R$ 919,08 no Mercado Livre\n\n💬 Comente EU QUERO que eu te mando o link no direct!\n🔗 Ou pegue no link da bio.\n\nPreço pode mudar a qualquer momento. #publi #achadinhos #linkdeafiliado #homeoffice #setup #ofertas #promocao",
+   "loja": "Mercado Livre",
+   "tentativas": 0
+  }
+ ],
  "story_ultima_loja": "Shopee",
  "reel_ultima_loja": "Mercado Livre",
- "story_ultimo": "2026-12-25-10",
+ "story_ultimo": "2026-12-25-15",
  "reel_ultimo": "2026-12-25-11",
  "threads_ultimo": {
   "quando": "2026-12-25T13:06:09.140589-03:00",
   "ok": true
  },
- "ultima_loja": "Mercado Livre"
+ "ultima_loja": "Shopee"
 }
