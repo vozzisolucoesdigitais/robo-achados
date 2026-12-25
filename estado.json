@@ -21,7 +21,8 @@
   "https://meli.la/22qcCEF": "2026-12-25T14:55:48.853397-03:00",
   "https://s.shopee.com.br/gRzMrf0g9": "2026-12-25T15:26:21.075440-03:00",
   "https://meli.la/31yT8X1": "2026-12-25T16:12:18.378270-03:00",
-  "https://s.shopee.com.br/9pgDttmNZ4": "2026-12-25T16:57:21.743706-03:00"
+  "https://s.shopee.com.br/9pgDttmNZ4": "2026-12-25T16:57:21.743706-03:00",
+  "https://meli.la/2XuLGXy": "2026-12-25T17:26:36.107500-03:00"
  },
  "shopee": [],
  "meta_postados": {
@@ -171,14 +172,25 @@
   "tablet vaio tl10 128gb tela 2k com teclado magnetico",
   "travesseiro ortopedico cervical ajustavel"
  ],
- "midia_pendente": [],
+ "midia_pendente": [
+  {
+   "tipo": "reel",
+   "arquivo": "reel-20261225-1726-62ac48.mp4",
+   "link_afiliado": "https://s.shopee.com.br/5VTbcpRn7y",
+   "titulo": "Torneira de cozinha de parede articulada 360° em inox",
+   "imagem_url": "https://down-bs-br.img.susercontent.com/file/br-11134207-820lp-msbmdvq9u7t380",
+   "legenda": "🔥 Torneira de cozinha de parede articulada 360° em inox\n\nDe R$ 115,99\n💰 Por R$ 110,20 na Shopee\n\n💬 Comente EU QUERO que eu te mando o link no direct!\n🔗 Ou pegue no link da bio.\n\nPreço pode mudar a qualquer momento. #publi #achadinhos #linkdeafiliado #homeoffice #setup #ofertas #promocao",
+   "loja": "Shopee",
+   "tentativas": 0
+  }
+ ],
  "story_ultima_loja": "Mercado Livre",
  "reel_ultima_loja": "Mercado Livre",
  "story_ultimo": "2026-12-25-15",
- "reel_ultimo": "2026-12-25-11",
+ "reel_ultimo": "2026-12-25-17",
  "threads_ultimo": {
   "quando": "2026-12-25T13:06:09.140589-03:00",
   "ok": true
  },
- "ultima_loja": "Shopee"
+ "ultima_loja": "Mercado Livre"
 }
