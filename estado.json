@@ -44,7 +44,8 @@
   "https://s.shopee.com.br/7fY1qbXJBu": "2026-12-26T10:15:41.441631-03:00",
   "https://meli.la/1941die": "2026-12-26T10:22:45.545730-03:00",
   "https://s.shopee.com.br/8V73rYNktN": "2026-12-26T10:41:08.139340-03:00",
-  "https://meli.la/1bGWfkB": "2026-12-26T10:59:06.658818-03:00"
+  "https://meli.la/1bGWfkB": "2026-12-26T10:59:06.658818-03:00",
+  "https://s.shopee.com.br/4LHQafAYBF": "2026-12-26T11:00:46.975437-03:00"
  },
  "shopee": [],
  "meta_postados": {
@@ -206,14 +207,25 @@
   "torneira de cozinha de parede articulada 360 em inox",
   "travesseiro ortopedico cervical ajustavel"
  ],
- "midia_pendente": [],
+ "midia_pendente": [
+  {
+   "tipo": "reel",
+   "arquivo": "reel-20261226-1100-0947e0.mp4",
+   "link_afiliado": "https://meli.la/187ixhv",
+   "titulo": "Cesta de Natal Bauducco 2,755 kg com 20 itens",
+   "imagem_url": "https://http2.mlstatic.com/D_Q_NP_2X_796865-MLA120859883018_112026-AB.jpg",
+   "legenda": "🔥 Cesta de Natal Bauducco 2,755 kg com 20 itens\n\n💰 Por R$ 152,00 no Mercado Livre\n\n💬 Comente EU QUERO que eu te mando o link no direct!\n🔗 Ou pegue no link da bio.\n\nPreço pode mudar a qualquer momento. #publi #achadinhos #linkdeafiliado #homeoffice #setup #ofertas #promocao",
+   "loja": "Mercado Livre",
+   "tentativas": 0
+  }
+ ],
  "story_ultima_loja": "Shopee",
  "reel_ultima_loja": "Shopee",
  "story_ultimo": "2026-12-26-10",
- "reel_ultimo": "2026-12-25-17",
+ "reel_ultimo": "2026-12-26-11",
  "threads_ultimo": {
   "quando": "2026-12-26T09:22:41.298566-03:00",
   "ok": true
  },
- "ultima_loja": "Mercado Livre"
+ "ultima_loja": "Shopee"
 }
