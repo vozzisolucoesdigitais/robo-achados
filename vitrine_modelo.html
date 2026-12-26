@@ -92,6 +92,7 @@
   .preco s { color:var(--suave); font-size:.78rem; }
   .preco i { font-style:normal; font-weight:700; font-size:.7rem; background:var(--vermelho); color:#fff; border-radius:99px; padding:3px 9px; white-space:nowrap; }
   .preco b { display:block; margin-top:3px; font:800 1.45rem/1.1 "Sora",system-ui,sans-serif; letter-spacing:-.05em; color:var(--vermelho); white-space:nowrap; }
+  .preco small { display:block; margin-top:4px; color:var(--suave); font-size:.72rem; line-height:1.3; }
   .preco .ver { font:700 .95rem/1.3 "DM Sans",system-ui,sans-serif; letter-spacing:0; white-space:normal; }
   .cupom { margin:-4px 14px 14px; font-size:.75rem; font-weight:700; background:#ffe3cf; padding:4px 10px; border-radius:99px; align-self:flex-start; }
   .vazio { grid-column:1/-1; text-align:center; color:var(--suave); padding:30px 0; }
@@ -215,8 +216,8 @@
     document.getElementById("nada").hidden = vistos > 0;
     var texto = vistos === 1 ? "1 oferta" : vistos + " ofertas";
     var total = Object.keys(salvos).length, sumiram = Object.keys(salvos).filter(function (i) { return !document.getElementById(i); });
-    if (escolha.p && (!escolha.f || escolha.f === "Amazon") && !soLista)
-      texto += ". Os produtos da Amazon ficam fora do filtro por preço, porque o valor deles aparece só na loja.";
+    if (escolha.p && (!escolha.f || escolha.f === "Amazon") && !soLista && document.querySelector('.card[data-loja="Amazon"][data-preco=""]'))
+      texto += ". Produtos da Amazon sem preço nesta página ficam fora do filtro, porque o valor deles aparece só na loja.";
     if (soLista) {
       texto += " na sua lista, com o preço que está na página agora. A lista fica guardada neste navegador.";
       if (sumiram.length) texto += " Fora da página no momento: " + sumiram.map(function (i) { return salvos[i]; }).join("; ") + ".";
@@ -228,6 +229,15 @@
     var fixos = document.querySelector(".fixos"), sobe = document.getElementById("conta").getBoundingClientRect().top - fixos.offsetHeight;
     if (sobe < 0) window.scrollBy(0, sobe);  // quem filtra no meio da lista volta ao primeiro resultado
   }
+  // Preço da Amazon vale por 24 h depois da conferência; vencido o prazo, some mesmo se a página não foi refeita.
+  function vencerPrecos() {
+    document.querySelectorAll(".card[data-ate]").forEach(function (c) {
+      if (Date.now() < c.dataset.ate * 1000) return;
+      c.removeAttribute("data-ate"); c.dataset.preco = "";
+      c.querySelector(".preco").innerHTML = '<span class="antes"></span> <b class="ver">Ver preço na Amazon</b>';
+    });
+  }
+  vencerPrecos(); setInterval(vencerPrecos, 60000);
   function grupo(id, chave) {
     document.querySelectorAll("#" + id + " button").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -289,7 +299,7 @@
     b.setAttribute("aria-label", "Por que este produto não entra na lista: " + c.querySelector(".titulo").textContent);
     b.setAttribute("aria-expanded", "false");
     aviso.className = "porque"; aviso.setAttribute("role", "status");
-    aviso.textContent = "Na Amazon o preço muda a toda hora e não dá para garantir o valor aqui. Por isso, este produto não entra na lista. Toque nele para ver o preço de agora na loja.";
+    aviso.textContent = "Na Amazon o preço muda a toda hora, e o valor pode já ser outro. Por isso, este produto não entra na lista. Toque nele para ver o preço de agora na loja.";
     b.addEventListener("click", function () {
       fecharAvisos(b);
       b.setAttribute("aria-expanded", b.getAttribute("aria-expanded") !== "true");
