@@ -105,15 +105,16 @@ def preco_amazon_vale_ate(o, agora):
 
 
 def ordenar_vitrine(ofertas, agora):
-    """Mais novos no topo; Amazon sem preço fica espalhada por igual na metade de baixo (pedido do Rafael, 26/12)."""
-    novos = list(reversed(ofertas))
-    sem_preco = [o for o in novos if o.get("loja", "").lower() == "amazon" and not preco_amazon_vale_ate(o, agora)]
-    fora = {id(o) for o in sem_preco}
-    ordem = [o for o in novos if id(o) not in fora]
-    meio = len(ordem) // 2
-    baixo = [((i + 0.5) / (len(ordem) - meio), o) for i, o in enumerate(ordem[meio:])]
-    baixo += [((i + 0.5) / len(sem_preco), o) for i, o in enumerate(sem_preco)]
-    return ordem[:meio] + [o for _, o in sorted(baixo, key=lambda x: x[0])]
+    """Mais novos no topo, sem a Amazon tomar o começo da página (pedido do Rafael, 26/12):
+    com preço, ela se mistura por igual na página toda; sem preço, só na metade de baixo."""
+    outras, com_preco, sem_preco = [], [], []
+    for o in reversed(ofertas):
+        amazon = o.get("loja", "").lower() == "amazon"
+        (outras if not amazon else com_preco if preco_amazon_vale_ate(o, agora) else sem_preco).append(o)
+    lugares = [((i + 0.5) / len(outras), o) for i, o in enumerate(outras)]
+    lugares += [((i + 0.5) / len(com_preco), o) for i, o in enumerate(com_preco)]
+    lugares += [(0.5 + (i + 0.5) / len(sem_preco) / 2, o) for i, o in enumerate(sem_preco)]
+    return [o for _, o in sorted(lugares, key=lambda x: x[0])]
 
 
 # ---------- Shopee Open API (só funciona depois que a Shopee liberar o acesso) ----------
