@@ -6,6 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Achados Shopee, Mercado Livre e Amazon</title>
 <meta name="description" content="As melhores ofertas da Shopee, Mercado Livre e Amazon num lugar só.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{SITE}}">
+<meta property="og:title" content="Achados Shopee, Mercado Livre e Amazon">
+<meta property="og:description" content="Ofertas escolhidas a dedo, atualizadas todo dia.">
+<meta property="og:image" content="{{SITE}}img/vitrine-compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
@@ -34,10 +42,23 @@
   .entrar { display:flex; gap:8px; flex-wrap:wrap; margin-top:22px; }
   .entrar a { background:var(--claro); color:var(--texto); padding:10px 18px; border-radius:999px; font-weight:700; text-decoration:none; font-size:.88rem; box-shadow:0 6px 14px -6px rgba(120,80,50,.45), inset 0 -2px 0 rgba(120,80,50,.08); }
   .entrar a:hover { color:var(--vermelho); }
+  .entrar button { display:inline-flex; align-items:center; gap:8px; border:0; background:var(--vermelho); color:#fff; padding:10px 18px; border-radius:999px; font:700 .88rem "DM Sans",system-ui,sans-serif; cursor:pointer; box-shadow:0 8px 16px -6px rgba(200,20,27,.6); }
+  .entrar button:hover { background:#a90f15; }
+  dialog { border:0; border-radius:24px; padding:24px; width:min(360px,calc(100vw - 32px)); background:var(--claro); color:var(--texto); box-shadow:0 30px 60px -20px rgba(90,50,30,.6); }
+  dialog::backdrop { background:rgba(27,22,19,.5); }
+  dialog h2 { margin:0 0 4px; font:800 1.3rem/1.2 "Sora",system-ui,sans-serif; letter-spacing:-.03em; }
+  dialog p { margin:0 0 16px; color:var(--suave); font-size:.9rem; }
+  dialog a, dialog button { display:block; width:100%; margin-top:8px; border:0; border-radius:999px; padding:12px 16px; background:var(--fundo); color:var(--texto); font:700 .92rem "DM Sans",system-ui,sans-serif; text-align:center; text-decoration:none; cursor:pointer; }
+  dialog #copiar { background:var(--vermelho); color:#fff; }
+  dialog #fechar { background:none; color:var(--suave); }
 
   .filtros, .fixos { max-width:1160px; margin:0 auto; padding:0 20px; }
   .fixos { position:sticky; top:0; z-index:2; max-width:none; padding:10px max(20px,calc(50% - 560px)) 0; background:var(--fundo); border-bottom:1px solid var(--linha); }
-  .busca { display:flex; align-items:center; gap:10px; background:var(--claro); border-radius:999px; padding:12px 18px; margin:0 0 10px; box-shadow:inset 0 2px 5px rgba(120,80,50,.16); }
+  .linha { display:flex; gap:10px; align-items:center; margin:0 0 10px; }
+  #lista { flex:none; display:flex; align-items:center; gap:7px; border:0; background:var(--claro); color:var(--texto); border-radius:999px; padding:0 16px; height:46px; font:700 .87rem "DM Sans",system-ui,sans-serif; cursor:pointer; white-space:nowrap; box-shadow:0 3px 8px -4px rgba(120,80,50,.5); }
+  #lista svg { color:var(--vermelho); fill:currentColor; }
+  #lista[aria-pressed=true] { background:var(--vermelho); color:#fff; } #lista[aria-pressed=true] svg { color:#fff; }
+  .busca { flex:1; min-width:0; display:flex; align-items:center; gap:10px; background:var(--claro); border-radius:999px; padding:0 18px; height:46px; box-shadow:inset 0 2px 5px rgba(120,80,50,.16); }
   .busca:focus-within { outline:2px solid var(--laranja); }
   .busca svg { flex:none; color:var(--suave); }
   .busca input { border:0; outline:0; font:500 1rem "DM Sans",system-ui,sans-serif; color:inherit; width:100%; background:transparent; }
@@ -50,13 +71,17 @@
   #conta { max-width:1160px; margin:0 auto; padding:14px 20px 10px; font-size:.88rem; color:var(--suave); }
 
   main { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:18px; padding:0 20px 40px; max-width:1160px; margin:0 auto; }
-  .card { background:var(--claro); border-radius:22px; overflow:hidden; text-decoration:none; color:inherit; display:flex; flex-direction:column; box-shadow:0 14px 24px -16px rgba(120,80,50,.5); transition:transform .2s; content-visibility:auto; contain-intrinsic-size:auto 340px; }
+  .card { position:relative; background:var(--claro); border-radius:22px; overflow:hidden; text-decoration:none; color:inherit; display:flex; flex-direction:column; box-shadow:0 14px 24px -16px rgba(120,80,50,.5); transition:transform .2s; content-visibility:auto; contain-intrinsic-size:auto 340px; }
   .card { scroll-margin-top:140px; }
   .foto { display:block; position:relative; padding:14px 14px 24px; background:linear-gradient(#e8dacb,#f3e7da 70%,#fbf1e6); }
   .foto::before { content:""; position:absolute; left:4%; right:4%; bottom:8px; height:34px; border-radius:50%; background:#fffaf3; box-shadow:0 6px 0 #ecdfd1, 0 12px 10px -2px rgba(120,80,50,.28); }
   .card img, .semfoto { position:relative; width:100%; aspect-ratio:1; object-fit:cover; border-radius:14px; background:#fff; display:flex; align-items:center; justify-content:center; font-size:2.5rem; }
   .loja { font-size:.74rem; font-weight:700; margin:12px 14px 0; color:var(--suave); }
-  .titulo { font-size:.9rem; font-weight:500; line-height:1.3; margin:3px 14px 10px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .salvar { position:absolute; z-index:1; top:8px; right:8px; width:42px; height:42px; display:grid; place-items:center; border:0; border-radius:50%; background:var(--claro); color:var(--vermelho); cursor:pointer; box-shadow:0 5px 12px -4px rgba(90,50,30,.55); }
+  .salvar svg { fill:none; } .salvar[aria-pressed=true] svg { fill:currentColor; }
+  .titulo::after { content:""; position:absolute; inset:0; }  /* o cartão inteiro abre a oferta */
+  .titulo:focus-visible { outline:0; } .card:focus-within:has(.titulo:focus-visible) { outline:3px solid var(--laranja); }
+  .titulo { color:inherit; text-decoration:none; font-size:.9rem; font-weight:500; line-height:1.3; margin:3px 14px 10px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
   .preco { margin:auto 14px 14px; }
   .antes { display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; min-height:22px; }
   .preco s { color:var(--suave); font-size:.78rem; }
@@ -75,6 +100,8 @@
     header { padding:14px 16px 0; }
     header p { font-size:.95rem; }
     .entrar { margin-top:16px; }
+    #lista { padding:0 13px; } .busca { padding:0 14px; }
+    .salvar { top:4px; right:4px; }
     .cena { position:relative; inset:auto; margin-top:-30px; }
     .cena img { height:auto; aspect-ratio:1080/745; object-position:center bottom; }
     .topo { display:flex; flex-direction:column; background:#dfd3c5; }
@@ -107,6 +134,7 @@
   <h1>Achados <span>Shopee, Mercado Livre e Amazon</span></h1>
   <p>Ofertas escolhidas a dedo, atualizadas todo dia.</p>
   <div class="entrar">
+    <button id="compartilhar" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 0L7 8m5-5 5 5M5 13v7h14v-7"/></svg>Compartilhar</button>
     {{BOTOES}}
   </div>
 </header>
@@ -123,10 +151,13 @@
   </nav>
 </div>
 <div class="fixos">
+  <div class="linha">
   <label class="busca">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input id="q" type="search" placeholder="O que você procura?" autocomplete="off">
+    <input id="q" type="search" placeholder="Buscar produto" autocomplete="off">
   </label>
+  <button id="lista" type="button" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21S3 15 3 8.8A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 2.8C21 15 12 21 12 21z"/></svg><span>Minha lista</span></button>
+  </div>
   <nav id="faixas" aria-label="Faixa de preço">
     <button class="ativo" data-p="">Qualquer preço</button>
     <button data-p="0-10">Até R$ 10</button>
@@ -142,13 +173,25 @@
 {{CARDS}}
 <p class="vazio" id="nada" hidden>Nenhum produto encontrado. Tente outra palavra, categoria ou faixa de preço.</p>
 </main>
+<dialog id="convite" aria-labelledby="convite-titulo">
+  <h2 id="convite-titulo">Mostre para um amigo</h2>
+  <p>Escolha onde mandar a página de achados.</p>
+  <a data-rede="https://wa.me/?text=" target="_blank" rel="noopener">WhatsApp</a>
+  <a data-rede="https://www.facebook.com/sharer/sharer.php?u=" data-so-link target="_blank" rel="noopener">Facebook</a>
+  <a data-rede="https://t.me/share/url?url=" data-so-link target="_blank" rel="noopener">Telegram</a>
+  <button id="copiar" type="button">Copiar link</button>
+  <button id="fechar" type="button">Fechar</button>
+</dialog>
 <footer>
   <a href="https://vozzimidiasdigitais.com.br/"><img src="data:image/png;base64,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" alt="" width="23" height="26">Uma página da Vozzi Mídias Digitais</a><br>
   Atualizado em {{ATUALIZADO}}. Os preços podem mudar a qualquer momento; confira na loja antes de comprar.<br>
   Esta página contém links de afiliado: podemos ganhar uma comissão pelas compras, sem custo extra para você.
 </footer>
 <script>
-  var escolha = { f: "", c: "", p: "" };
+  var escolha = { f: "", c: "", p: "" }, soLista = false;
+  // A lista fica só neste navegador: { id do cartão: título }.
+  var salvos = {};
+  try { salvos = JSON.parse(localStorage.getItem("achados-lista")) || {}; } catch (e) {}
   function sem(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
   function filtrar() {
     var termos = sem(document.getElementById("q").value).split(/\s+/).filter(Boolean), vistos = 0;
@@ -156,14 +199,23 @@
     var faixa = escolha.p.split("-"), min = +faixa[0], max = +faixa[1] || Infinity;
     document.querySelectorAll(".card").forEach(function (c) {
       var txt = sem(c.textContent + " " + c.dataset.cat);
-      var ok = (!escolha.f || c.dataset.loja === escolha.f) && (!escolha.c || c.dataset.cat === escolha.c) &&
+      var ok = (!soLista || salvos[c.id]) && (!escolha.f || c.dataset.loja === escolha.f) && (!escolha.c || c.dataset.cat === escolha.c) &&
                (!escolha.p || (+c.dataset.preco > min && +c.dataset.preco <= max)) &&
                termos.every(function (t) { return txt.indexOf(t) >= 0; });
       c.style.display = ok ? "" : "none";
       if (ok) vistos++;
     });
     document.getElementById("nada").hidden = vistos > 0;
-    document.getElementById("conta").textContent = vistos === 1 ? "1 oferta" : vistos + " ofertas";
+    var texto = vistos === 1 ? "1 oferta" : vistos + " ofertas";
+    var total = Object.keys(salvos).length, sumiram = Object.keys(salvos).filter(function (i) { return !document.getElementById(i); });
+    if (soLista) {
+      texto += " na sua lista, com o preço que está na página agora. A lista fica guardada neste navegador.";
+      if (sumiram.length) texto += " Fora da página no momento: " + sumiram.map(function (i) { return salvos[i]; }).join("; ") + ".";
+    }
+    document.getElementById("conta").textContent = texto;
+    document.getElementById("nada").textContent = soLista && !total
+      ? "Sua lista está vazia. Toque no coração de um produto da Shopee ou do Mercado Livre para salvar e ver o preço quando voltar."
+      : "Nenhum produto encontrado. Tente outra palavra, categoria ou faixa de preço.";
     var fixos = document.querySelector(".fixos"), sobe = document.getElementById("conta").getBoundingClientRect().top - fixos.offsetHeight;
     if (sobe < 0) window.scrollBy(0, sobe);  // quem filtra no meio da lista volta ao primeiro resultado
   }
@@ -179,6 +231,63 @@
   }
   grupo("lojas", "f"); grupo("cats", "c"); grupo("faixas", "p");
   document.getElementById("q").addEventListener("input", filtrar);
+
+  var botaoLista = document.getElementById("lista"), coracao = botaoLista.querySelector("svg").innerHTML;
+  function contarLista() {
+    var n = Object.keys(salvos).length;
+    botaoLista.querySelector("span").textContent = "Minha lista" + (n ? " (" + n + ")" : "");
+  }
+  botaoLista.addEventListener("click", function () {
+    soLista = !soLista;
+    botaoLista.setAttribute("aria-pressed", soLista);
+    if (soLista) {  // mostra a lista inteira, sem os filtros de antes
+      document.getElementById("q").value = "";
+      document.querySelectorAll("nav").forEach(function (n) {
+        n.querySelectorAll("button").forEach(function (b, i) { b.classList.toggle("ativo", i === 0); });
+        n.scrollLeft = 0;
+      });
+      escolha = { f: "", c: "", p: "" };
+    }
+    filtrar();
+  });
+  document.querySelectorAll('.card:not([data-loja="Amazon"])').forEach(function (c) {  // lista só com Shopee e Mercado Livre
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "salvar";
+    b.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">' + coracao + "</svg>";
+    b.setAttribute("aria-label", "Salvar na minha lista: " + c.querySelector(".titulo").textContent);
+    b.setAttribute("aria-pressed", !!salvos[c.id]);
+    b.addEventListener("click", function () {
+      if (salvos[c.id]) delete salvos[c.id]; else salvos[c.id] = c.querySelector(".titulo").textContent;
+      b.setAttribute("aria-pressed", !!salvos[c.id]);
+      try { localStorage.setItem("achados-lista", JSON.stringify(salvos)); } catch (e) {}
+      contarLista();
+      if (soLista) filtrar();
+    });
+    c.appendChild(b);
+  });
+  contarLista();
+
+  var convite = document.getElementById("convite"), pagina = "{{SITE}}", frase = "Olha essa página de achados da Shopee, Mercado Livre e Amazon:";
+  convite.querySelectorAll("a").forEach(function (a) {
+    a.href = a.dataset.rede + encodeURIComponent("soLink" in a.dataset ? pagina : frase + " " + pagina);
+  });
+  document.getElementById("compartilhar").addEventListener("click", function () {
+    // No celular abre a janela do aparelho, com todos os aplicativos; no computador, as opções da página.
+    if (navigator.share && matchMedia("(pointer:coarse)").matches) {
+      navigator.share({ title: document.title, text: frase, url: pagina }).catch(function (e) {
+        if (e.name !== "AbortError") convite.showModal();
+      });
+    } else convite.showModal();
+  });
+  document.getElementById("fechar").addEventListener("click", function () { convite.close(); });
+  convite.addEventListener("click", function (e) { if (e.target === convite) convite.close(); });
+  convite.addEventListener("close", function () { document.getElementById("copiar").textContent = "Copiar link"; });
+  document.getElementById("copiar").addEventListener("click", function () {
+    var b = this;
+    (navigator.clipboard ? navigator.clipboard.writeText(pagina) : Promise.reject()).then(
+      function () { b.textContent = "Link copiado"; },
+      function () { b.textContent = pagina.replace("https://", ""); });
+  });
   filtrar();
 </script>
 </body>
