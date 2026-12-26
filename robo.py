@@ -9,7 +9,7 @@ Variáveis de ambiente (no GitHub: Settings > Secrets and variables > Actions):
   SHOPEE_APP_ID      (opcional) AppID da Open API de Afiliados Shopee
   SHOPEE_SECRET      (opcional) senha da Open API
   SHOPEE_PALAVRAS    (opcional) termos de busca separados por vírgula
-  LINK_GRUPO_TELEGRAM / LINK_CANAL_WHATSAPP / LINK_INSTAGRAM  (opcional) aparecem na vitrine
+  LINK_INSTAGRAM / LINK_FACEBOOK / LINK_PINTEREST  (opcional) aparecem na vitrine
   META_PAGE_TOKEN    (opcional) token da página do Facebook (serve também para o Instagram ligado)
   META_PAGE_ID       (opcional) id da página do Facebook
   META_IG_USER_ID    (opcional) id da conta profissional do Instagram
@@ -67,7 +67,18 @@ def ler_planilha():
         l = {k.strip().lower(): (v or "").strip() for k, v in l.items() if k}
         if l.get("link_afiliado", "").startswith("http") and l.get("status", "fila") not in ("pausado", "exemplo"):
             linhas.append(l)
-    return linhas
+    return esconder_preco_amazon(linhas)
+
+
+VER_AMAZON = "Ver preço na Amazon"
+
+
+def esconder_preco_amazon(ofertas):
+    """A Amazon só permite mostrar preço servido por ela, e os da planilha são digitados à mão."""
+    for o in ofertas:
+        if o.get("loja", "").lower() == "amazon":
+            o.update(preco="", preco_antigo="", cupom="")
+    return ofertas
 
 
 # ---------- Shopee Open API (só funciona depois que a Shopee liberar o acesso) ----------
@@ -141,6 +152,8 @@ def legenda(o):
         linhas.append(f"De <s>R$ {html.escape(o['preco_antigo'])}</s>")
     if o.get("preco"):
         linhas.append(f"💰 <b>Por R$ {html.escape(o['preco'])}</b>")
+    elif o["loja"] == "Amazon":
+        linhas.append(f"💰 <b>{VER_AMAZON}</b>")
     if o.get("cupom"):
         linhas.append(f"🎟️ Cupom: <code>{html.escape(o['cupom'])}</code>")
     linhas += ["", f"🛒 {html.escape(o['loja'])}: {o['link_afiliado']}", "",
@@ -220,6 +233,8 @@ def texto_redes(o, instagram):
     if o.get("preco"):
         artigo = "no" if o["loja"] == "Mercado Livre" else "na"
         linhas.append(f"💰 Por R$ {o['preco']} {artigo} {o['loja']}")
+    elif o["loja"] == "Amazon":
+        linhas.append(f"💰 {VER_AMAZON}")
     if o.get("cupom"):
         linhas.append(f"🎟️ Cupom: {o['cupom']}")
     linhas.append("")
@@ -320,6 +335,8 @@ def texto_threads(o):
     if o.get("preco"):
         artigo = "no" if o["loja"] == "Mercado Livre" else "na"
         linhas.append(f"💰 Por R$ {o['preco']} {artigo} {o['loja']}")
+    elif o["loja"] == "Amazon":
+        linhas.append(f"💰 {VER_AMAZON}")
     if o.get("cupom"):
         linhas.append(f"🎟️ Cupom: {o['cupom']}")
     linhas += ["", f"🛒 {o['link_afiliado']}", "", "Link de afiliado. Preço pode mudar. #achadinhos"]
@@ -432,15 +449,17 @@ def gerar_paginas_e_feed(ofertas, agora):
             continue
         i, t = oid(o), html.escape(o["titulo"])
         antigo = f"<s>R$ {html.escape(o['preco_antigo'])}</s> " if o.get("preco_antigo") else ""
-        preco = f"<b>R$ {html.escape(o['preco'])}</b>" if o.get("preco") else ""
+        preco = f"<b>R$ {html.escape(o['preco'])}</b>" if o.get("preco") else VER_AMAZON if o["loja"] == "Amazon" else ""
         cupom = f"<p>🎟️ Cupom: <b>{html.escape(o['cupom'])}</b></p>" if o.get("cupom") else ""
         pagina = f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">{meta_pinterest()}{redirecionar(f'p/{i}.html')}
 <title>{t} | Achados</title><meta property="og:title" content="{t}"><meta property="og:image" content="{html.escape(o['imagem_url'])}">
-<style>body{{font-family:system-ui,sans-serif;max-width:480px;margin:auto;padding:16px;text-align:center;background:#f6f6f6}}
-img{{width:100%;border-radius:12px;background:#fff}}s{{color:#888}}b{{font-size:1.4em;color:#e4572e}}
-a.btn{{display:block;margin:16px 0;padding:14px;border-radius:10px;background:#e4572e;color:#fff;font-weight:700;text-decoration:none}}
-small{{color:#888}}</style></head><body>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@800&display=swap" rel="stylesheet">
+<style>body{{font-family:"DM Sans",system-ui,sans-serif;max-width:480px;margin:auto;padding:16px;text-align:center;background:#f6ebdf;color:#1b1613}}
+img{{width:100%;border-radius:24px;background:#fff;box-shadow:0 18px 30px -16px rgba(120,80,50,.45)}}s{{color:#5a4e47}}
+b{{font:800 1.9em Sora,sans-serif;letter-spacing:-.04em;color:#c8141b}}
+a{{color:#5a4e47}}a.btn{{display:block;margin:16px 0;padding:16px;border-radius:99px;background:#c8141b;color:#fff;font-weight:700;text-decoration:none}}
+small{{color:#5a4e47}}</style></head><body>
 <img src="{html.escape(o['imagem_url'])}" alt="{t}"><h1 style="font-size:1.2em">{t}</h1>
 <p>{antigo}{preco}</p>{cupom}
 <a class="btn" href="{html.escape(o['link_afiliado'])}" rel="nofollow sponsored noopener">Ver {'no' if o['loja'] == 'Mercado Livre' else 'na'} {html.escape(o['loja'])}</a>
@@ -448,7 +467,8 @@ small{{color:#888}}</style></head><body>
 </body></html>"""
         with open(os.path.join(pasta, f"{i}.html"), "w", encoding="utf-8") as f:
             f.write(pagina)
-        desc = f"{o['titulo']} por R$ {o.get('preco','')} {'no' if o['loja'] == 'Mercado Livre' else 'na'} {o['loja']}. Link de afiliado."
+        por = f" por R$ {o['preco']}" if o.get("preco") else ""
+        desc = f"{o['titulo']}{por} {'no' if o['loja'] == 'Mercado Livre' else 'na'} {o['loja']}. Link de afiliado."
         itens.append(f"<item><title>{t}</title><link>{SITE}p/{i}.html</link><guid isPermaLink=\"false\">{i}</guid>"
                      f"<description>{html.escape(desc)}</description>"
                      f"<enclosure url=\"{html.escape(o['imagem_url'])}\" type=\"image/jpeg\" length=\"0\"/></item>")
@@ -469,21 +489,31 @@ def categoria(o):
     return CATEGORIAS_JUNTAR.get(c, c)
 
 
+def valor(preco):
+    """"1.315,07" -> 1315.07; None se não for um preço."""
+    m = re.fullmatch(r"(?:R\$)?\s*(\d{1,3}(?:\.\d{3})+|\d+)(?:[.,](\d{1,2}))?", (preco or "").strip())
+    return float(f"{m[1].replace('.', '')}.{m[2] or 0}") if m else None
+
+
 def gerar_vitrine(ofertas, agora):
     gerar_paginas_e_feed([o for o in ofertas if o.get("status") != "vitrine"], agora)
     cards = []
     for o in list(reversed(ofertas))[:2000]:  # mais novos no topo
-        img = (f'<img src="{html.escape(o["imagem_url"])}" alt="" loading="lazy">'
+        img = (f'<img src="{html.escape(o["imagem_url"])}" alt="" loading="lazy" decoding="async">'
                if o.get("imagem_url", "").startswith("http") else '<div class="semfoto">🛍️</div>')
         antigo = f'<s>R$ {html.escape(o["preco_antigo"])}</s>' if o.get("preco_antigo") else ""
-        preco = f'<b>R$ {html.escape(o["preco"])}</b>' if o.get("preco") else ""
+        preco = f'<b>R$ {html.escape(o["preco"])}</b>' if o.get("preco") else f'<b class="ver">{VER_AMAZON}</b>' if o["loja"] == "Amazon" else ""
+        v, va = valor(o.get("preco")), valor(o.get("preco_antigo"))
+        queda = int((1 - v / va) * 100) if v and va else 0
+        menos = f'<i>{queda}% a menos</i>' if queda >= 1 else ""
         cupom = f'<span class="cupom">Cupom {html.escape(o["cupom"])}</span>' if o.get("cupom") else ""
         loja = html.escape(o["loja"])
         cat = html.escape(categoria(o))
         cards.append(
-            f'<a class="card" id="o{oid(o)}" data-loja="{loja}" data-cat="{cat}" href="{html.escape(o["link_afiliado"])}" target="_blank" rel="nofollow sponsored noopener">'
-            f'{img}<span class="loja">{loja}</span><span class="titulo">{html.escape(o["titulo"])}</span>'
-            f'<span class="preco">{antigo} {preco}</span>{cupom}</a>')
+            f'<article class="card" id="o{oid(o)}" data-loja="{loja}" data-cat="{cat}" data-preco="{v or ''}">'
+            f'<span class="foto">{img}</span><span class="loja">{loja}</span>'
+            f'<a class="titulo" href="{html.escape(o["link_afiliado"])}" target="_blank" rel="nofollow sponsored noopener">{html.escape(o["titulo"])}</a>'
+            f'<span class="preco"><span class="antes">{antigo} {menos}</span> {preco}</span>{cupom}</article>')
     contagem = {}
     for o in ofertas:
         c = categoria(o)
@@ -492,15 +522,13 @@ def gerar_vitrine(ofertas, agora):
     cats = "".join(f'<button data-c="{html.escape(c)}">{html.escape(c)}</button>'
                    for c in sorted(contagem, key=lambda c: -contagem[c]))
     modelo = open(MODELO, encoding="utf-8").read()
-    redes = [("Grupo no Telegram", env("LINK_GRUPO_TELEGRAM", "https://t.me/+tm9Yv3GCIpQ5MjUx")),
-             ("Canal no WhatsApp", env("LINK_CANAL_WHATSAPP", "https://whatsapp.com/channel/0029Vb9gE38KQuJNgMEhNE00")),
-             ("Instagram", env("LINK_INSTAGRAM", "https://www.instagram.com/shopee.mercadolivre.amazon/")),
+    redes = [("Instagram", env("LINK_INSTAGRAM", "https://www.instagram.com/shopee.mercadolivre.amazon/")),
              ("Facebook", env("LINK_FACEBOOK", "https://www.facebook.com/1004891909370407")),
              ("Pinterest", env("LINK_PINTEREST", "https://br.pinterest.com/shopeemercadolivreamazon/"))]
     botoes = "\n    ".join(f'<a href="{html.escape(u)}" target="_blank" rel="noopener">{n}</a>'
                           for n, u in redes if u.startswith("http"))
     links = {"{{BOTOES}}": botoes, "{{CATEGORIAS}}": cats, "{{HEAD_EXTRA}}": meta_pinterest() + redirecionar(),
-             "{{ATUALIZADO}}": agora.strftime("%d/%m/%Y às %H:%M"),
+             "{{SITE}}": html.escape(SITE), "{{ATUALIZADO}}": agora.strftime("%d/%m/%Y às %H:%M"),
              "{{CARDS}}": "\n".join(cards) or '<p class="vazio">Novas ofertas em breve.</p>'}
     for k, v in links.items():
         modelo = modelo.replace(k, v)
