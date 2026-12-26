@@ -492,9 +492,10 @@ def gerar_vitrine(ofertas, agora):
         loja = html.escape(o["loja"])
         cat = html.escape(categoria(o))
         cards.append(
-            f'<a class="card" id="o{oid(o)}" data-loja="{loja}" data-cat="{cat}" data-preco="{v or ''}" href="{html.escape(o["link_afiliado"])}" target="_blank" rel="nofollow sponsored noopener">'
-            f'<span class="foto">{img}</span><span class="loja">{loja}</span><span class="titulo">{html.escape(o["titulo"])}</span>'
-            f'<span class="preco"><span class="antes">{antigo} {menos}</span> {preco}</span>{cupom}</a>')
+            f'<article class="card" id="o{oid(o)}" data-loja="{loja}" data-cat="{cat}" data-preco="{v or ''}">'
+            f'<span class="foto">{img}</span><span class="loja">{loja}</span>'
+            f'<a class="titulo" href="{html.escape(o["link_afiliado"])}" target="_blank" rel="nofollow sponsored noopener">{html.escape(o["titulo"])}</a>'
+            f'<span class="preco"><span class="antes">{antigo} {menos}</span> {preco}</span>{cupom}</article>')
     contagem = {}
     for o in ofertas:
         c = categoria(o)
@@ -509,7 +510,7 @@ def gerar_vitrine(ofertas, agora):
     botoes = "\n    ".join(f'<a href="{html.escape(u)}" target="_blank" rel="noopener">{n}</a>'
                           for n, u in redes if u.startswith("http"))
     links = {"{{BOTOES}}": botoes, "{{CATEGORIAS}}": cats, "{{HEAD_EXTRA}}": meta_pinterest() + redirecionar(),
-             "{{ATUALIZADO}}": agora.strftime("%d/%m/%Y às %H:%M"),
+             "{{SITE}}": html.escape(SITE), "{{ATUALIZADO}}": agora.strftime("%d/%m/%Y às %H:%M"),
              "{{CARDS}}": "\n".join(cards) or '<p class="vazio">Novas ofertas em breve.</p>'}
     for k, v in links.items():
         modelo = modelo.replace(k, v)
