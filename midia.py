@@ -72,6 +72,8 @@ def quadro(o, foto, rodape):
         y += 64
     if o.get("preco"):
         centralizar(d, y, f"Por R$ {o['preco']}", fonte(88), LARANJA)
+    elif o.get("loja") == "Amazon":
+        centralizar(d, y, "Ver preço na Amazon", fonte(72), LARANJA)
     d.rectangle([90, 1600, L - 90, 1700], fill=(30, 30, 30))
     centralizar(d, 1622, rodape, fonte(48), "white")
     return tela

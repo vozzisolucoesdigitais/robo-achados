@@ -67,7 +67,18 @@ def ler_planilha():
         l = {k.strip().lower(): (v or "").strip() for k, v in l.items() if k}
         if l.get("link_afiliado", "").startswith("http") and l.get("status", "fila") not in ("pausado", "exemplo"):
             linhas.append(l)
-    return linhas
+    return esconder_preco_amazon(linhas)
+
+
+VER_AMAZON = "Ver preço na Amazon"
+
+
+def esconder_preco_amazon(ofertas):
+    """A Amazon só permite mostrar preço servido por ela, e os da planilha são digitados à mão."""
+    for o in ofertas:
+        if o.get("loja", "").lower() == "amazon":
+            o.update(preco="", preco_antigo="", cupom="")
+    return ofertas
 
 
 # ---------- Shopee Open API (só funciona depois que a Shopee liberar o acesso) ----------
@@ -141,6 +152,8 @@ def legenda(o):
         linhas.append(f"De <s>R$ {html.escape(o['preco_antigo'])}</s>")
     if o.get("preco"):
         linhas.append(f"💰 <b>Por R$ {html.escape(o['preco'])}</b>")
+    elif o["loja"] == "Amazon":
+        linhas.append(f"💰 <b>{VER_AMAZON}</b>")
     if o.get("cupom"):
         linhas.append(f"🎟️ Cupom: <code>{html.escape(o['cupom'])}</code>")
     linhas += ["", f"🛒 {html.escape(o['loja'])}: {o['link_afiliado']}", "",
@@ -220,6 +233,8 @@ def texto_redes(o, instagram):
     if o.get("preco"):
         artigo = "no" if o["loja"] == "Mercado Livre" else "na"
         linhas.append(f"💰 Por R$ {o['preco']} {artigo} {o['loja']}")
+    elif o["loja"] == "Amazon":
+        linhas.append(f"💰 {VER_AMAZON}")
     if o.get("cupom"):
         linhas.append(f"🎟️ Cupom: {o['cupom']}")
     linhas.append("")
@@ -320,6 +335,8 @@ def texto_threads(o):
     if o.get("preco"):
         artigo = "no" if o["loja"] == "Mercado Livre" else "na"
         linhas.append(f"💰 Por R$ {o['preco']} {artigo} {o['loja']}")
+    elif o["loja"] == "Amazon":
+        linhas.append(f"💰 {VER_AMAZON}")
     if o.get("cupom"):
         linhas.append(f"🎟️ Cupom: {o['cupom']}")
     linhas += ["", f"🛒 {o['link_afiliado']}", "", "Link de afiliado. Preço pode mudar. #achadinhos"]
@@ -432,7 +449,7 @@ def gerar_paginas_e_feed(ofertas, agora):
             continue
         i, t = oid(o), html.escape(o["titulo"])
         antigo = f"<s>R$ {html.escape(o['preco_antigo'])}</s> " if o.get("preco_antigo") else ""
-        preco = f"<b>R$ {html.escape(o['preco'])}</b>" if o.get("preco") else ""
+        preco = f"<b>R$ {html.escape(o['preco'])}</b>" if o.get("preco") else VER_AMAZON if o["loja"] == "Amazon" else ""
         cupom = f"<p>🎟️ Cupom: <b>{html.escape(o['cupom'])}</b></p>" if o.get("cupom") else ""
         pagina = f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">{meta_pinterest()}{redirecionar(f'p/{i}.html')}
@@ -450,7 +467,8 @@ small{{color:#5a4e47}}</style></head><body>
 </body></html>"""
         with open(os.path.join(pasta, f"{i}.html"), "w", encoding="utf-8") as f:
             f.write(pagina)
-        desc = f"{o['titulo']} por R$ {o.get('preco','')} {'no' if o['loja'] == 'Mercado Livre' else 'na'} {o['loja']}. Link de afiliado."
+        por = f" por R$ {o['preco']}" if o.get("preco") else ""
+        desc = f"{o['titulo']}{por} {'no' if o['loja'] == 'Mercado Livre' else 'na'} {o['loja']}. Link de afiliado."
         itens.append(f"<item><title>{t}</title><link>{SITE}p/{i}.html</link><guid isPermaLink=\"false\">{i}</guid>"
                      f"<description>{html.escape(desc)}</description>"
                      f"<enclosure url=\"{html.escape(o['imagem_url'])}\" type=\"image/jpeg\" length=\"0\"/></item>")
@@ -484,7 +502,7 @@ def gerar_vitrine(ofertas, agora):
         img = (f'<img src="{html.escape(o["imagem_url"])}" alt="" loading="lazy" decoding="async">'
                if o.get("imagem_url", "").startswith("http") else '<div class="semfoto">🛍️</div>')
         antigo = f'<s>R$ {html.escape(o["preco_antigo"])}</s>' if o.get("preco_antigo") else ""
-        preco = f'<b>R$ {html.escape(o["preco"])}</b>' if o.get("preco") else ""
+        preco = f'<b>R$ {html.escape(o["preco"])}</b>' if o.get("preco") else f'<b class="ver">{VER_AMAZON}</b>' if o["loja"] == "Amazon" else ""
         v, va = valor(o.get("preco")), valor(o.get("preco_antigo"))
         queda = int((1 - v / va) * 100) if v and va else 0
         menos = f'<i>{queda}% a menos</i>' if queda >= 1 else ""
