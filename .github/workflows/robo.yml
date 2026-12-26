@@ -32,12 +32,12 @@ jobs:
           python-version: "3.12"
       - name: Instalar Pillow (artes de Reels e Stories)
         run: pip install --quiet pillow
-      - name: Instalar ffmpeg (só na hora dos Reels)
-        # Reels às 11h e 17h de Brasília = 14h e 20h UTC
-        if: ${{ inputs.midia == 'reel' || github.event_name == 'schedule' }}
+      - name: Instalar ffmpeg (só na hora dos Reels e Stories)
+        # Reels às 11h e 17h de Brasília = 14h e 20h UTC; Stories às 10h, 15h e 21h = 13h, 18h e 0h UTC
+        if: ${{ inputs.midia != '' || github.event_name == 'schedule' }}
         run: |
           h=$(date -u +%H)
-          if [ "${{ inputs.midia }}" = "reel" ] || [ "$h" = "14" ] || [ "$h" = "20" ]; then
+          if [ -n "${{ inputs.midia }}" ] || [[ " 13 14 18 20 00 " == *" $h "* ]]; then
             which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null)
           fi
       - name: Rodar o robô
