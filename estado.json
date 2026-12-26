@@ -60,7 +60,8 @@
   "https://s.shopee.com.br/5VPhbpvTO2": "2026-12-26T14:53:07.023804-03:00",
   "https://meli.la/2jxmeu1": "2026-12-26T15:18:10.087096-03:00",
   "https://s.shopee.com.br/115D6yWUGZ": "2026-12-26T16:08:20.933181-03:00",
-  "https://meli.la/2LLjyr6": "2026-12-26T16:53:36.851387-03:00"
+  "https://meli.la/2LLjyr6": "2026-12-26T16:53:36.851387-03:00",
+  "https://s.shopee.com.br/3g5yHsQFnX": "2026-12-26T17:17:11.834457-03:00"
  },
  "shopee": [],
  "meta_postados": {
@@ -231,15 +232,26 @@
   "torneira de cozinha de parede articulada 360 em inox",
   "travesseiro ortopedico cervical ajustavel"
  ],
- "midia_pendente": [],
+ "midia_pendente": [
+  {
+   "tipo": "reel",
+   "arquivo": "reel-20261226-1717-6f65b5.mp4",
+   "link_afiliado": "https://s.shopee.com.br/7fY1qbXJBu",
+   "titulo": "Bateria eletrônica portátil AeroBand PocketDrum Air",
+   "imagem_url": "https://down-bs-br.img.susercontent.com/file/br-11134207-7r98o-mdltfl6at9kp4c",
+   "legenda": "🔥 Bateria eletrônica portátil AeroBand PocketDrum Air\n\nDe R$ 1.272,92\n💰 Por R$ 1.112,53 na Shopee\n\n💬 Comente EU QUERO que eu te mando o link no direct!\n🔗 Ou pegue no link da bio.\n\nPreço pode mudar a qualquer momento. #publi #achadinhos #linkdeafiliado #homeoffice #setup #ofertas #promocao",
+   "loja": "Shopee",
+   "tentativas": 0
+  }
+ ],
  "story_ultima_loja": "Mercado Livre",
  "reel_ultima_loja": "Mercado Livre",
  "story_ultimo": "2026-12-26-15",
- "reel_ultimo": "2026-12-26-11",
+ "reel_ultimo": "2026-12-26-17",
  "threads_ultimo": {
   "quando": "2026-12-26T13:19:55.277379-03:00",
   "ok": true
  },
- "ultima_loja": "Mercado Livre",
- "trilha_vez": 1
+ "ultima_loja": "Shopee",
+ "trilha_vez": 2
 }
