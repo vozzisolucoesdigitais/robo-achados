@@ -36,7 +36,8 @@
   "https://s.shopee.com.br/5VTbcpRn7y": "2026-12-26T07:55:10.249506-03:00",
   "https://meli.la/1LhKJQX": "2026-12-26T08:16:33.994714-03:00",
   "https://s.shopee.com.br/8AUId7e9Cc": "2026-12-26T08:34:41.221224-03:00",
-  "https://meli.la/1mNxzVp": "2026-12-26T08:54:35.641685-03:00"
+  "https://meli.la/1mNxzVp": "2026-12-26T08:54:35.641685-03:00",
+  "https://s.shopee.com.br/6AjED2OM4i": "2026-12-26T09:22:41.298566-03:00"
  },
  "shopee": [],
  "meta_postados": {
@@ -93,10 +94,11 @@
   "https://meli.la/1mNxzVp": "2026-12-25T15:26:25.627329-03:00",
   "https://s.shopee.com.br/5VTbcpRn7y": "2026-12-25T17:26:43.379162-03:00",
   "https://s.shopee.com.br/8AUId7e9Cc": "2026-12-25T19:31:36.383326-03:00",
-  "https://s.shopee.com.br/6AjED2OM4i": "2026-12-25T21:23:39.949618-03:00"
+  "https://s.shopee.com.br/6AjED2OM4i": "2026-12-25T21:23:39.949618-03:00",
+  "https://meli.la/2ujw5Km": "2026-12-26T09:22:41.298566-03:00"
  },
- "meta_ultimo": "2026-12-25-19",
- "meta_ultima_loja": "Shopee",
+ "meta_ultimo": "2026-12-26-09",
+ "meta_ultima_loja": "Mercado Livre",
  "meta_postados_img": [
   "https://down-bs-br.img.susercontent.com/file/br-11134207-7qukw-li8txvm0m2wl05",
   "https://down-bs-br.img.susercontent.com/file/br-11134207-7r98o-lywceo0a82ad56",
@@ -141,6 +143,7 @@
   "https://http2.mlstatic.com/D_Q_NP_2X_948164-MLA120615740098_112026-AB.jpg",
   "https://http2.mlstatic.com/D_Q_NP_2X_966546-MLA99465508236_112025-AB.jpg",
   "https://http2.mlstatic.com/D_Q_NP_2X_987462-MLA99509630578_112025-AB.jpg",
+  "https://http2.mlstatic.com/D_Q_NP_2X_993199-MLA99451678190_112025-AB.jpg",
   "https://vozzisolucoesdigitais.github.io/robo-achados/img/shopee-r01.jpg",
   "https://vozzisolucoesdigitais.github.io/robo-achados/img/shopee-r02.jpg",
   "https://vozzisolucoesdigitais.github.io/robo-achados/img/shopee-r03.jpg",
@@ -179,6 +182,7 @@
   "mouse pad desk pad de couro gigante antiderrapante",
   "mouse sem fio home office recarregavel com led rgb",
   "notebook asus vivobook go 15 amd athlon silver 4gb ssd 128gb",
+  "notebook asus vivobook go 15 amd ryzen 5 7520",
   "notebook dell inspiron 15 core i5 8 gb ssd 512 gb",
   "relogio smartwatch t800 ultra a prova d agua",
   "smartwatch s20 pro 45 mm com 7 pulseiras e pelicula",
@@ -201,8 +205,8 @@
  "story_ultimo": "2026-12-25-21",
  "reel_ultimo": "2026-12-25-17",
  "threads_ultimo": {
-  "quando": "2026-12-25T19:31:36.383326-03:00",
+  "quando": "2026-12-26T09:22:41.298566-03:00",
   "ok": true
  },
- "ultima_loja": "Mercado Livre"
+ "ultima_loja": "Shopee"
 }
