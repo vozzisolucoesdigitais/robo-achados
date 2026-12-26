@@ -498,7 +498,9 @@ def valor(preco):
 def gerar_vitrine(ofertas, agora):
     gerar_paginas_e_feed([o for o in ofertas if o.get("status") != "vitrine"], agora)
     cards = []
-    for o in list(reversed(ofertas))[:2000]:  # mais novos no topo
+    # Mais novos no topo, mas a Amazon sempre depois das outras lojas (pedido do Rafael, 26/12).
+    ordem = sorted(reversed(ofertas), key=lambda o: o.get("loja", "").strip().lower() == "amazon")
+    for o in ordem[:2000]:
         img = (f'<img src="{html.escape(o["imagem_url"])}" alt="" loading="lazy" decoding="async">'
                if o.get("imagem_url", "").startswith("http") else '<div class="semfoto">🛍️</div>')
         antigo = f'<s>R$ {html.escape(o["preco_antigo"])}</s>' if o.get("preco_antigo") else ""
