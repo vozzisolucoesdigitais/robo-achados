@@ -79,6 +79,11 @@
   .loja { font-size:.74rem; font-weight:700; margin:12px 14px 0; color:var(--suave); }
   .salvar { position:absolute; z-index:1; top:8px; right:8px; width:42px; height:42px; display:grid; place-items:center; border:0; border-radius:50%; background:var(--claro); color:var(--vermelho); cursor:pointer; box-shadow:0 5px 12px -4px rgba(90,50,30,.55); }
   .salvar svg { fill:none; } .salvar[aria-pressed=true] svg { fill:currentColor; }
+  .salvar.fora { color:#a08f82; }
+  .porque { position:absolute; z-index:1; top:56px; left:8px; right:8px; padding:11px 13px; border-radius:14px; background:var(--texto); color:#fff; font-size:.8rem; font-weight:500; line-height:1.4; visibility:hidden; opacity:0; transition:opacity .15s; }
+  .porque::before { content:""; position:absolute; top:-6px; right:15px; width:13px; height:13px; background:inherit; transform:rotate(45deg); }
+  .salvar[aria-expanded=true] + .porque { visibility:visible; opacity:1; }
+  @media (hover:hover) { .salvar.fora:hover + .porque { visibility:visible; opacity:1; } }
   .titulo::after { content:""; position:absolute; inset:0; }  /* o cartão inteiro abre a oferta */
   .titulo:focus-visible { outline:0; } .card:focus-within:has(.titulo:focus-visible) { outline:3px solid var(--laranja); }
   .titulo { color:inherit; text-decoration:none; font-size:.9rem; font-weight:500; line-height:1.3; margin:3px 14px 10px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
@@ -608,7 +613,7 @@
 </dialog>
 <footer>
   <a href="https://vozzimidiasdigitais.com.br/"><img src="data:image/png;base64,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" alt="" width="23" height="26">Uma página da Vozzi Mídias Digitais</a><br>
-  Atualizado em 26/12/2026 às 10:15. Os preços podem mudar a qualquer momento; confira na loja antes de comprar.<br>
+  Atualizado em 26/12/2026 às 10:22. Os preços podem mudar a qualquer momento; confira na loja antes de comprar.<br>
   Esta página contém links de afiliado: podemos ganhar uma comissão pelas compras, sem custo extra para você.
 </footer>
 <script>
@@ -622,7 +627,7 @@
     // Cada faixa vai de "mais que o mínimo" até "o máximo, inclusive": R$ 50,00 entra só em "R$ 10 a 50".
     var faixa = escolha.p.split("-"), min = +faixa[0], max = +faixa[1] || Infinity;
     document.querySelectorAll(".card").forEach(function (c) {
-      var txt = sem(c.textContent + " " + c.dataset.cat);
+      var txt = sem(c.querySelector(".titulo").textContent + " " + c.dataset.loja + " " + c.dataset.cat);
       var ok = (!soLista || salvos[c.id]) && (!escolha.f || c.dataset.loja === escolha.f) && (!escolha.c || c.dataset.cat === escolha.c) &&
                (!escolha.p || (+c.dataset.preco > min && +c.dataset.preco <= max)) &&
                termos.every(function (t) { return txt.indexOf(t) >= 0; });
@@ -690,6 +695,29 @@
     c.appendChild(b);
   });
   contarLista();
+
+  // Produto da Amazon não entra na lista: o coração explica por quê.
+  function fecharAvisos(menos) {
+    document.querySelectorAll('.salvar.fora[aria-expanded="true"]').forEach(function (b) {
+      if (b !== menos) b.setAttribute("aria-expanded", "false");
+    });
+  }
+  document.querySelectorAll('.card[data-loja="Amazon"]').forEach(function (c) {
+    var b = document.createElement("button"), aviso = document.createElement("span");
+    b.type = "button"; b.className = "salvar fora";
+    b.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">' + coracao + "</svg>";
+    b.setAttribute("aria-label", "Por que este produto não entra na lista: " + c.querySelector(".titulo").textContent);
+    b.setAttribute("aria-expanded", "false");
+    aviso.className = "porque"; aviso.setAttribute("role", "status");
+    aviso.textContent = "Na Amazon o preço muda a toda hora e não dá para garantir o valor aqui. Por isso, este produto não entra na lista. Toque nele para ver o preço de agora na loja.";
+    b.addEventListener("click", function () {
+      fecharAvisos(b);
+      b.setAttribute("aria-expanded", b.getAttribute("aria-expanded") !== "true");
+    });
+    c.appendChild(b); c.appendChild(aviso);
+  });
+  document.addEventListener("click", function (e) { if (!e.target.closest(".fora")) fecharAvisos(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") fecharAvisos(); });
 
   var convite = document.getElementById("convite"), pagina = "https://vozzimidiasdigitais.com.br/achados/", frase = "Olha essa página de achados da Shopee, Mercado Livre e Amazon:";
   convite.querySelectorAll("a").forEach(function (a) {
