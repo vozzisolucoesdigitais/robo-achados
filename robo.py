@@ -9,7 +9,7 @@ Variáveis de ambiente (no GitHub: Settings > Secrets and variables > Actions):
   SHOPEE_APP_ID      (opcional) AppID da Open API de Afiliados Shopee
   SHOPEE_SECRET      (opcional) senha da Open API
   SHOPEE_PALAVRAS    (opcional) termos de busca separados por vírgula
-  LINK_INSTAGRAM / LINK_FACEBOOK / LINK_PINTEREST  (opcional) aparecem na vitrine
+  LINK_INSTAGRAM / LINK_FACEBOOK / LINK_PINTEREST / LINK_TELEGRAM  (opcional) aparecem na vitrine
   META_PAGE_TOKEN    (opcional) token da página do Facebook (serve também para o Instagram ligado)
   META_PAGE_ID       (opcional) id da página do Facebook
   META_IG_USER_ID    (opcional) id da conta profissional do Instagram
@@ -568,7 +568,8 @@ def gerar_vitrine(ofertas, agora):
     modelo = open(MODELO, encoding="utf-8").read()
     redes = [("Instagram", env("LINK_INSTAGRAM", "https://www.instagram.com/achadosvozzi/")),
              ("Facebook", env("LINK_FACEBOOK", "https://www.facebook.com/1004891909370407")),
-             ("Pinterest", env("LINK_PINTEREST", "https://br.pinterest.com/shopeemercadolivreamazon/"))]
+             ("Pinterest", env("LINK_PINTEREST", "https://br.pinterest.com/shopeemercadolivreamazon/")),
+             ("Telegram", env("LINK_TELEGRAM", "https://t.me/+tm9Yv3GCIpQ5MjUx"))]  # grupo de ofertas
     botoes = "\n    ".join(f'<a href="{html.escape(u)}" target="_blank" rel="noopener">{n}</a>'
                           for n, u in redes if u.startswith("http"))
     links = {"{{BOTOES}}": botoes, "{{CATEGORIAS}}": cats, "{{HEAD_EXTRA}}": meta_pinterest() + redirecionar(),
