@@ -28,7 +28,8 @@
   "https://s.shopee.com.br/40iMWnPqi5": "2026-12-25T18:59:42.263160-03:00",
   "https://meli.la/11sEkni": "2026-12-25T19:31:36.383326-03:00",
   "https://s.shopee.com.br/80AzYxgQDm": "2026-12-25T20:21:31.584304-03:00",
-  "https://meli.la/1VYbtgT": "2026-12-25T20:53:35.885030-03:00"
+  "https://meli.la/1VYbtgT": "2026-12-25T20:53:35.885030-03:00",
+  "https://s.shopee.com.br/20tlPTEn1s": "2026-12-25T21:23:35.365128-03:00"
  },
  "shopee": [],
  "meta_postados": {
@@ -184,14 +185,25 @@
   "torneira de cozinha de parede articulada 360 em inox",
   "travesseiro ortopedico cervical ajustavel"
  ],
- "midia_pendente": [],
+ "midia_pendente": [
+  {
+   "tipo": "story",
+   "arquivo": "story-20261225-2123-929a92.jpg",
+   "link_afiliado": "https://s.shopee.com.br/6AjED2OM4i",
+   "titulo": "Kit guitarra elétrica Tagima Strato Sixmart com efeitos e acessórios",
+   "imagem_url": "https://down-bs-br.img.susercontent.com/file/sg-11134201-7rdw8-lzrp6zs1rquv24",
+   "legenda": "🔥 Kit guitarra elétrica Tagima Strato Sixmart com efeitos e acessórios\n\nDe R$ 1.671,97\n💰 Por R$ 1.461,31 na Shopee\n\n💬 Comente EU QUERO que eu te mando o link no direct!\n🔗 Ou pegue no link da bio.\n\nPreço pode mudar a qualquer momento. #publi #achadinhos #linkdeafiliado #homeoffice #setup #ofertas #promocao",
+   "loja": "Shopee",
+   "tentativas": 0
+  }
+ ],
  "story_ultima_loja": "Mercado Livre",
  "reel_ultima_loja": "Shopee",
- "story_ultimo": "2026-12-25-15",
+ "story_ultimo": "2026-12-25-21",
  "reel_ultimo": "2026-12-25-17",
  "threads_ultimo": {
   "quando": "2026-12-25T19:31:36.383326-03:00",
   "ok": true
  },
- "ultima_loja": "Mercado Livre"
+ "ultima_loja": "Shopee"
 }
