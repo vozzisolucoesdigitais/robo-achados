@@ -57,7 +57,8 @@
   "https://meli.la/1XsXFDQ": "2026-12-26T13:34:38.594297-03:00",
   "https://s.shopee.com.br/4VXATjkpN2": "2026-12-26T13:57:27.206654-03:00",
   "https://meli.la/1q7e678": "2026-12-26T14:20:56.012567-03:00",
-  "https://s.shopee.com.br/5VPhbpvTO2": "2026-12-26T14:53:07.023804-03:00"
+  "https://s.shopee.com.br/5VPhbpvTO2": "2026-12-26T14:53:07.023804-03:00",
+  "https://meli.la/2jxmeu1": "2026-12-26T15:18:10.087096-03:00"
  },
  "shopee": [],
  "meta_postados": {
@@ -225,14 +226,26 @@
   "torneira de cozinha de parede articulada 360 em inox",
   "travesseiro ortopedico cervical ajustavel"
  ],
- "midia_pendente": [],
+ "midia_pendente": [
+  {
+   "tipo": "story",
+   "arquivo": "story-20261226-1518-ee22d7.mp4",
+   "link_afiliado": "https://meli.la/1941die",
+   "titulo": "Notebook VAIO FE16 AMD Ryzen 3 7330U, 8GB, SSD 256GB",
+   "imagem_url": "https://http2.mlstatic.com/D_Q_NP_2X_704811-MLA118636981993_102026-AB.jpg",
+   "legenda": "🔥 Notebook VAIO FE16 AMD Ryzen 3 7330U, 8GB, SSD 256GB\n\nDe R$ 3.999,00\n💰 Por R$ 2.799,00 no Mercado Livre\n\n💬 Comente EU QUERO que eu te mando o link no direct!\n🔗 Ou pegue no link da bio.\n\nPreço pode mudar a qualquer momento. #publi #achadinhos #linkdeafiliado #homeoffice #setup #ofertas #promocao",
+   "loja": "Mercado Livre",
+   "tentativas": 0
+  }
+ ],
  "story_ultima_loja": "Shopee",
  "reel_ultima_loja": "Mercado Livre",
- "story_ultimo": "2026-12-26-10",
+ "story_ultimo": "2026-12-26-15",
  "reel_ultimo": "2026-12-26-11",
  "threads_ultimo": {
   "quando": "2026-12-26T13:19:55.277379-03:00",
   "ok": true
  },
- "ultima_loja": "Shopee"
+ "ultima_loja": "Mercado Livre",
+ "trilha_vez": 1
 }
