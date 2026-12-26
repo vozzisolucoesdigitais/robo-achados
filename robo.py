@@ -73,12 +73,47 @@ def ler_planilha():
 VER_AMAZON = "Ver preço na Amazon"
 
 
+HORAS_PRECO_AMAZON = 24
+
+
+def ler_data(texto):
+    """"26/12/2026 10:59" (horário de Brasília) -> datetime; None se não for uma data."""
+    for formato in ("%d/%m/%Y %H:%M", "%d/%m/%Y %H:%M:%S", "%d/%m/%Y"):
+        try:
+            return datetime.strptime((texto or "").strip(), formato).replace(tzinfo=BRT)
+        except ValueError:
+            pass
+    return None
+
+
 def esconder_preco_amazon(ofertas):
-    """A Amazon só permite mostrar preço servido por ela, e os da planilha são digitados à mão."""
+    """Posts e páginas de produto nunca mostram preço da Amazon (ela só permite preço servido por ela).
+    Na vitrine, o Rafael decidiu (26/12) mostrar o preço por 24 h depois da conferência (coluna conferido_em)."""
     for o in ofertas:
         if o.get("loja", "").lower() == "amazon":
-            o.update(preco="", preco_antigo="", cupom="")
+            o.update(preco_conferido=o.get("preco", ""), preco="", preco_antigo="", cupom="")
     return ofertas
+
+
+def preco_amazon_vale_ate(o, agora):
+    """Até quando a vitrine pode mostrar o preço conferido; None se não houver preço ou o prazo passou."""
+    conferido = ler_data(o.get("conferido_em"))
+    if not conferido or not valor(o.get("preco_conferido")) or conferido > agora:
+        return None
+    ate = conferido + timedelta(hours=HORAS_PRECO_AMAZON)
+    return ate if agora < ate else None
+
+
+def ordenar_vitrine(ofertas, agora):
+    """Mais novos no topo; Amazon sem preço fica espalhada por igual na metade de baixo (pedido do Rafael, 26/12)."""
+    novos = list(reversed(ofertas))
+    sem_preco = [o for o in novos if o.get("loja", "").lower() == "amazon" and not preco_amazon_vale_ate(o, agora)]
+    fora = {id(o) for o in sem_preco}
+    ordem = [o for o in novos if id(o) not in fora]
+    meio = len(ordem) // 2
+    baixo = [((i + 0.5) / (len(ordem) - meio), o) for i, o in enumerate(ordem[meio:])]
+    baixo += [((i + 0.5) / len(sem_preco), o) for i, o in enumerate(sem_preco)]
+    return ordem[:meio] + [o for _, o in sorted(baixo, key=lambda x: x[0])]
 
 
 # ---------- Shopee Open API (só funciona depois que a Shopee liberar o acesso) ----------
@@ -498,21 +533,26 @@ def valor(preco):
 def gerar_vitrine(ofertas, agora):
     gerar_paginas_e_feed([o for o in ofertas if o.get("status") != "vitrine"], agora)
     cards = []
-    # Mais novos no topo, mas a Amazon sempre depois das outras lojas (pedido do Rafael, 26/12).
-    ordem = sorted(reversed(ofertas), key=lambda o: o.get("loja", "").strip().lower() == "amazon")
-    for o in ordem[:2000]:
+    for o in ordenar_vitrine(ofertas, agora)[:2000]:
+        ate = preco_amazon_vale_ate(o, agora)
         img = (f'<img src="{html.escape(o["imagem_url"])}" alt="" loading="lazy" decoding="async">'
                if o.get("imagem_url", "").startswith("http") else '<div class="semfoto">🛍️</div>')
         antigo = f'<s>R$ {html.escape(o["preco_antigo"])}</s>' if o.get("preco_antigo") else ""
         preco = f'<b>R$ {html.escape(o["preco"])}</b>' if o.get("preco") else f'<b class="ver">{VER_AMAZON}</b>' if o["loja"] == "Amazon" else ""
         v, va = valor(o.get("preco")), valor(o.get("preco_antigo"))
+        prazo = ""
+        if ate:  # a página troca sozinha por VER_AMAZON quando o prazo acaba, mesmo se o robô atrasar
+            v = valor(o["preco_conferido"])
+            preco = (f'<b>R$ {html.escape(o["preco_conferido"])}</b>'
+                     f'<small>Conferido em {ler_data(o["conferido_em"]).strftime("%d/%m às %H:%M")}. Pode mudar na loja.</small>')
+            prazo = f' data-ate="{int(ate.timestamp())}"'
         queda = int((1 - v / va) * 100) if v and va else 0
         menos = f'<i>{queda}% a menos</i>' if queda >= 1 else ""
         cupom = f'<span class="cupom">Cupom {html.escape(o["cupom"])}</span>' if o.get("cupom") else ""
         loja = html.escape(o["loja"])
         cat = html.escape(categoria(o))
         cards.append(
-            f'<article class="card" id="o{oid(o)}" data-loja="{loja}" data-cat="{cat}" data-preco="{v or ''}">'
+            f'<article class="card" id="o{oid(o)}" data-loja="{loja}" data-cat="{cat}" data-preco="{v or ''}"{prazo}>'
             f'<span class="foto">{img}</span><span class="loja">{loja}</span>'
             f'<a class="titulo" href="{html.escape(o["link_afiliado"])}" target="_blank" rel="nofollow sponsored noopener">{html.escape(o["titulo"])}</a>'
             f'<span class="preco"><span class="antes">{antigo} {menos}</span> {preco}</span>{cupom}</article>')
