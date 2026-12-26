@@ -230,7 +230,8 @@ def postar_telegram(o):
 
 
 # ---------- Instagram e página do Facebook (API oficial da Meta) ----------
-META_HORARIOS = (9, 13, 19)            # posta nas redes às 9h, 13h e 19h (horário de Brasília)
+META_HORARIOS = (9, 13, 19)            # posta no Facebook e no Threads às 9h, 13h e 19h (horário de Brasília)
+INSTAGRAM_FEED = False                 # fotos automáticas de um produto só não vão para o feed do Instagram
 META_VERSAO = os.environ.get("META_API_VERSION", "v27.0")
 
 
@@ -346,7 +347,7 @@ def postar_redes(o):
         else:
             meta_post(f"{pagina}/feed", {"message": texto_redes(o, False), "link": o["link_afiliado"]})
         feitos.append("Facebook")
-    if env("META_IG_USER_ID") and fotos:
+    if INSTAGRAM_FEED and env("META_IG_USER_ID") and fotos:
         ig = env("META_IG_USER_ID")
         feito = False
         if len(fotos) > 1:
@@ -699,7 +700,7 @@ def main():
         estado["postados"][o["link_afiliado"]] = agora.isoformat()
         estado["ultima_loja"] = o.get("loja")
         print("Postado:", o["titulo"])
-    # Instagram e Facebook: 3 vezes por dia, a oferta mais antiga ainda não postada nas redes
+    # Facebook e Threads: 3 vezes por dia, a oferta mais antiga ainda não postada nas redes
     if (env("META_PAGE_TOKEN") or env("THREADS_TOKEN")) and vez_das_redes(estado, agora):
         livres = livres_redes(ofertas, estado)
         if not livres:
