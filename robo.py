@@ -549,12 +549,11 @@ def preparar_midia(ofertas, estado, agora):
             continue
         nome = f"{tipo}-{agora.strftime('%Y%m%d-%H%M')}-{hashlib.md5(o['link_afiliado'].encode()).hexdigest()[:6]}"
         try:
+            arq = nome + ".mp4"
             if tipo == "reel":
-                arq = nome + ".mp4"
                 midia.video_reel(o, fotos_redes(o), os.path.join(MIDIA_DIR, arq))
             else:
-                arq = nome + ".jpg"
-                midia.arte_story(o, os.path.join(MIDIA_DIR, arq))
+                midia.video_story(o, os.path.join(MIDIA_DIR, arq))
             pend.append({"tipo": tipo, "arquivo": arq, "link_afiliado": o["link_afiliado"],
                          "titulo": o.get("titulo", ""), "imagem_url": o.get("imagem_url", ""),
                          "legenda": texto_redes(o, True), "loja": o.get("loja", ""), "tentativas": 0})
@@ -582,17 +581,16 @@ def publicar_midia():
             if p["tipo"] == "reel":
                 cont = meta_post(f"{ig}/media", {"media_type": "REELS", "video_url": url,
                                                  "caption": p["legenda"], "share_to_feed": "true"})
-                for _ in range(40):  # vídeo demora mais para processar
-                    st = json.loads(baixar(f"https://graph.facebook.com/{META_VERSAO}/{cont['id']}?fields=status_code"
-                                           f"&access_token={urllib.parse.quote(token_pagina())}"))
-                    if st.get("status_code") == "FINISHED":
-                        break
-                    if st.get("status_code") == "ERROR":
-                        raise RuntimeError(f"Instagram recusou o vídeo: {st}")
-                    time.sleep(10)
             else:
-                cont = meta_post(f"{ig}/media", {"media_type": "STORIES", "image_url": url})
-                esperar_ig(cont["id"])
+                cont = meta_post(f"{ig}/media", {"media_type": "STORIES", "video_url": url})
+            for _ in range(40):  # vídeo demora mais para processar
+                st = json.loads(baixar(f"https://graph.facebook.com/{META_VERSAO}/{cont['id']}?fields=status_code"
+                                       f"&access_token={urllib.parse.quote(token_pagina())}"))
+                if st.get("status_code") == "FINISHED":
+                    break
+                if st.get("status_code") == "ERROR":
+                    raise RuntimeError(f"Instagram recusou o vídeo: {st}")
+                time.sleep(10)
             meta_post(f"{ig}/media_publish", {"creation_id": cont["id"]})
             marcar_postado_redes(estado, p, agora)
             estado[f"{p['tipo']}_ultima_loja"] = p.get("loja")

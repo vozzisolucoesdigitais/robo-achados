@@ -1,4 +1,4 @@
-"""Monta as artes de Story (1080x1920) e os vídeos de Reels a partir das fotos do produto.
+"""Monta os vídeos com música de Stories e Reels (1080x1920) a partir das fotos do produto.
 
 Usa Pillow para desenhar e o ffmpeg (já vem no Ubuntu do GitHub Actions) para o vídeo.
 """
@@ -7,6 +7,8 @@ import io, os, subprocess, tempfile, textwrap, urllib.request
 from PIL import Image, ImageDraw, ImageFont
 
 L, A = 1080, 1920
+# trilha instrumental original do projeto (sem direitos de terceiros); repete até o fim do vídeo
+TRILHA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "audio", "trilha.flac")
 LARANJA = (238, 77, 45)
 CINZA = (90, 90, 90)
 FONTES = ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
@@ -75,9 +77,29 @@ def quadro(o, foto, rodape):
     return tela
 
 
-def arte_story(o, destino):
+def montar_video(telas, segundos, destino):
+    """Junta as telas num vídeo com a trilha tocando do começo ao fim."""
+    total = segundos * len(telas)
+    with tempfile.TemporaryDirectory() as tmp:
+        lista = os.path.join(tmp, "lista.txt")
+        with open(lista, "w") as f:
+            for i, tela in enumerate(telas):
+                p = os.path.join(tmp, f"q{i}.jpg")
+                tela.save(p, "JPEG", quality=92)
+                f.write(f"file '{p}'\nduration {segundos}\n")
+            f.write(f"file '{p}'\n")  # o concat do ffmpeg precisa repetir o último quadro
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lista,
+               "-stream_loop", "-1", "-i", TRILHA, "-map", "0:v", "-map", "1:a",
+               "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+               "-af", f"afade=t=out:st={total - 1.2}:d=1.2", "-c:a", "aac", "-b:a", "128k", "-ar", "44100",
+               "-t", str(total), "-movflags", "+faststart", destino]
+        subprocess.run(cmd, check=True)
+
+
+def video_story(o, destino):
+    """Story em vídeo: foto não toca música no Instagram quando é postada pela API."""
     foto = baixar_foto(foto_alta(o["imagem_url"]))
-    quadro(o, foto, "Link na bio do perfil").save(destino, "JPEG", quality=90)
+    montar_video([quadro(o, foto, "Link na bio do perfil")], 15.0, destino)
 
 
 def video_reel(o, fotos, destino, segundos=3.0):
@@ -92,17 +114,5 @@ def video_reel(o, fotos, destino, segundos=3.0):
         raise RuntimeError("sem fotos para o reel")
     if len(imgs) == 1:
         segundos = 10.0
-    with tempfile.TemporaryDirectory() as tmp:
-        lista = os.path.join(tmp, "lista.txt")
-        with open(lista, "w") as f:
-            for i, im in enumerate(imgs):
-                rod = "Comente EU QUERO" if i % 2 == 0 else "Link na bio"
-                p = os.path.join(tmp, f"q{i}.jpg")
-                quadro(o, im, rod).save(p, "JPEG", quality=92)
-                f.write(f"file '{p}'\nduration {segundos}\n")
-            f.write(f"file '{p}'\n")  # o concat do ffmpeg precisa repetir o último quadro
-        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lista,
-               "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100",
-               "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
-               "-c:a", "aac", "-shortest", "-movflags", "+faststart", destino]
-        subprocess.run(cmd, check=True)
+    telas = [quadro(o, im, "Comente EU QUERO" if i % 2 == 0 else "Link na bio") for i, im in enumerate(imgs)]
+    montar_video(telas, segundos, destino)
