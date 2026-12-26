@@ -621,10 +621,13 @@ def preparar_midia(ofertas, estado, agora):
         nome = f"{tipo}-{agora.strftime('%Y%m%d-%H%M')}-{hashlib.md5(o['link_afiliado'].encode()).hexdigest()[:6]}"
         try:
             arq = nome + ".mp4"
+            # rodízio: posts seguidos nunca saem com a mesma música nem com o mesmo cenário
+            vez = estado.get("trilha_vez", 0)
             if tipo == "reel":
-                midia.video_reel(o, fotos_redes(o), os.path.join(MIDIA_DIR, arq))
+                midia.video_reel(o, fotos_redes(o), os.path.join(MIDIA_DIR, arq), vez)
             else:
-                midia.video_story(o, os.path.join(MIDIA_DIR, arq))
+                midia.video_story(o, os.path.join(MIDIA_DIR, arq), vez)
+            estado["trilha_vez"] = vez + 1
             pend.append({"tipo": tipo, "arquivo": arq, "link_afiliado": o["link_afiliado"],
                          "titulo": o.get("titulo", ""), "imagem_url": o.get("imagem_url", ""),
                          "legenda": texto_redes(o, True), "loja": o.get("loja", ""), "tentativas": 0})
