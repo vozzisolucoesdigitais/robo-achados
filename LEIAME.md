@@ -31,7 +31,7 @@ O robô lê a planilha **Ofertas - Achados (robô)** no Google Drive, posta 1 of
 2. **Planilha:** Arquivo > Compartilhar > Publicar na Web > aba "Ofertas" > formato CSV > Publicar. Copie o link.
 3. **GitHub:** crie um repositório **público** com estes arquivos. Precisa ser público porque o GitHub Pages grátis só funciona assim. Os tokens ficam nos Secrets e não aparecem para ninguém.
 4. Em Settings > Secrets and variables > Actions, crie os secrets `TELEGRAM_TOKEN`, `TELEGRAM_CHAT_ID` e `PLANILHA_CSV_URL`. Depois, quando a Shopee liberar, crie também `SHOPEE_APP_ID` e `SHOPEE_SECRET`.
-5. Em Variables, crie se quiser: `LINK_GRUPO_TELEGRAM`, `LINK_CANAL_WHATSAPP`, `LINK_INSTAGRAM` e `SHOPEE_PALAVRAS` (ex.: `home office,setup gamer,organizador escritorio`).
+5. Em Variables, crie se quiser: `LINK_INSTAGRAM` e `SHOPEE_PALAVRAS` (ex.: `home office,setup gamer,organizador escritorio`).
 6. Em Settings > Pages, escolha a branch `main` e a pasta `/docs`. A vitrine fica em `https://SEU_USUARIO.github.io/NOME_DO_REPO/`.
 7. Em Actions, abra "Robô de achados" e clique em "Run workflow" para testar.
 
