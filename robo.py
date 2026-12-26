@@ -588,6 +588,7 @@ def preparar_midia(ofertas, estado, agora):
             print(f"{tipo} preparado:", arq, "->", o.get("titulo"))
         except Exception as e:  # noqa: BLE001
             print(f"Falha ao montar {tipo}:", e)
+            estado.pop(f"{tipo}_ultimo", None)  # não perde o horário: a próxima execução dessa hora tenta de novo
 
 
 def publicar_midia():
