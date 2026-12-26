@@ -524,7 +524,7 @@ def gerar_vitrine(ofertas, agora):
     cats = "".join(f'<button data-c="{html.escape(c)}">{html.escape(c)}</button>'
                    for c in sorted(contagem, key=lambda c: -contagem[c]))
     modelo = open(MODELO, encoding="utf-8").read()
-    redes = [("Instagram", env("LINK_INSTAGRAM", "https://www.instagram.com/shopee.mercadolivre.amazon/")),
+    redes = [("Instagram", env("LINK_INSTAGRAM", "https://www.instagram.com/achadosvozzi/")),
              ("Facebook", env("LINK_FACEBOOK", "https://www.facebook.com/1004891909370407")),
              ("Pinterest", env("LINK_PINTEREST", "https://br.pinterest.com/shopeemercadolivreamazon/"))]
     botoes = "\n    ".join(f'<a href="{html.escape(u)}" target="_blank" rel="noopener">{n}</a>'

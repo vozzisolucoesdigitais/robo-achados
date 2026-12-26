@@ -53,8 +53,8 @@ jobs:
           PINTEREST_VERIFY: ${{ vars.PINTEREST_VERIFY }}
           META_FORCAR: ${{ inputs.testar_redes && '1' || '' }}
           MIDIA_FORCAR: ${{ inputs.midia }}
-          META_PAGE_ID: "1004891909370407"      # página Shopee.Mercado-livre. Amazon
-          META_IG_USER_ID: "17841477065391951"  # @shopee.mercadolivre.amazon
+          META_PAGE_ID: "1004891909370407"      # página Achados Vozzi
+          META_IG_USER_ID: "17841477065391951"  # @achadosvozzi
           LINK_INSTAGRAM: ${{ vars.LINK_INSTAGRAM }}
           VITRINE_URL: ${{ vars.VITRINE_URL || 'https://vozzimidiasdigitais.com.br/achados/' }}
         run: python robo.py
@@ -78,8 +78,8 @@ jobs:
           PINTEREST_VERIFY: ${{ vars.PINTEREST_VERIFY }}
           META_FORCAR: ${{ inputs.testar_redes && '1' || '' }}
           MIDIA_FORCAR: ${{ inputs.midia }}
-          META_PAGE_ID: "1004891909370407"      # página Shopee.Mercado-livre. Amazon
-          META_IG_USER_ID: "17841477065391951"  # @shopee.mercadolivre.amazon
+          META_PAGE_ID: "1004891909370407"      # página Achados Vozzi
+          META_IG_USER_ID: "17841477065391951"  # @achadosvozzi
           LINK_INSTAGRAM: ${{ vars.LINK_INSTAGRAM }}
           VITRINE_URL: ${{ vars.VITRINE_URL || 'https://vozzimidiasdigitais.com.br/achados/' }}
         run: python robo.py midia
