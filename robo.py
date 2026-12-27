@@ -697,10 +697,15 @@ def main():
     elif env("DRY_RUN") or not env("TELEGRAM_TOKEN"):
         print("[teste] postaria (nada foi postado nem marcado):\n" + legenda(o))
     else:
-        postar_telegram(o)
-        estado["postados"][o["link_afiliado"]] = agora.isoformat()
-        estado["ultima_loja"] = o.get("loja")
-        print("Postado:", o["titulo"])
+        try:
+            postar_telegram(o)
+            estado["postados"][o["link_afiliado"]] = agora.isoformat()
+            estado["ultima_loja"] = o.get("loja")
+            print("Postado:", o["titulo"])
+        except Exception as e:  # noqa: BLE001  um erro do Telegram não pode travar a vitrine
+            corpo = e.read().decode("utf-8", "replace") if hasattr(e, "read") else ""
+            print("Telegram falhou:", o["titulo"], e, corpo)
+            estado["telegram_erro"] = {"quando": agora.isoformat(), "titulo": o["titulo"], "erro": f"{e} {corpo}"[:500]}
     # Facebook e Threads: 3 vezes por dia, a oferta mais antiga ainda não postada nas redes
     if (env("META_PAGE_TOKEN") or env("THREADS_TOKEN")) and vez_das_redes(estado, agora):
         livres = livres_redes(ofertas, estado)
