@@ -129,10 +129,11 @@
   "https://s.shopee.com.br/3B5cUrl4sM": "2026-12-26T13:19:55.277379-03:00",
   "https://meli.la/1941die": "2026-12-26T15:18:46.794372-03:00",
   "https://s.shopee.com.br/7fY1qbXJBu": "2026-12-26T17:17:22.582997-03:00",
-  "https://meli.la/1bGWfkB": "2026-12-26T19:18:33.256908-03:00"
+  "https://meli.la/1bGWfkB": "2026-12-26T19:18:33.256908-03:00",
+  "https://s.shopee.com.br/8V73rYNktN": "2026-12-27T09:32:38.800475-03:00"
  },
- "meta_ultimo": "2026-12-26-19",
- "meta_ultima_loja": "Mercado Livre",
+ "meta_ultimo": "2026-12-27-09",
+ "meta_ultima_loja": "Shopee",
  "meta_postados_img": [
   "https://down-bs-br.img.susercontent.com/file/br-11134207-7qukw-li8txvm0m2wl05",
   "https://down-bs-br.img.susercontent.com/file/br-11134207-7r98o-lywceo0a82ad56",
@@ -148,6 +149,7 @@
   "https://down-bs-br.img.susercontent.com/file/br-11134207-820mf-mncxnab1mfb64f",
   "https://down-bs-br.img.susercontent.com/file/br-11134207-820mg-mm22jene172803",
   "https://down-bs-br.img.susercontent.com/file/sg-11134201-7rcd1-lrs4fclyezce23",
+  "https://down-bs-br.img.susercontent.com/file/sg-11134201-7rd5e-m7z32g4cwwi952",
   "https://down-bs-br.img.susercontent.com/file/sg-11134201-7rdw8-lzrp6zs1rquv24",
   "https://down-bs-br.img.susercontent.com/file/sg-11134201-7rdwg-m04jsomq1hg519",
   "https://down-bs-br.img.susercontent.com/file/sg-11134201-7rdy3-lxyirow6iy5i4f",
@@ -201,6 +203,7 @@
   "caixa para ssd m 2 nvme 2230 com usb c 3 2",
   "caixinha de som g speaker com relogio luminaria e carregador sem fio",
   "caneta stylus universal para tablet e celular",
+  "caneta touch screen de ponta fina para tablet e celular",
   "cesta de natal bauducco 2 755 kg com 20 itens",
   "cesta de natal relogio big ben santa edwiges 1 33 kg 8 itens",
   "chiclete trident melancia sem acucar caixa com 21",
@@ -249,13 +252,13 @@
  "story_ultimo": "2026-12-26-15",
  "reel_ultimo": "2026-12-26-17",
  "threads_ultimo": {
-  "quando": "2026-12-26T19:18:33.256908-03:00",
+  "quando": "2026-12-27T09:32:38.800475-03:00",
   "ok": true
  },
  "ultima_loja": "Mercado Livre",
  "trilha_vez": 2,
  "telegram_erro": {
-  "quando": "2026-12-27T08:58:59.153209-03:00",
+  "quando": "2026-12-27T09:32:38.800475-03:00",
   "titulo": "Kit gamer para celular: teclado RGB, mouse e hub",
   "erro": "HTTP Error 400: Bad Request {\"ok\":false,\"error_code\":400,\"description\":\"Bad Request: chat not found\"}"
  }
