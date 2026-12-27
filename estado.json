@@ -249,19 +249,30 @@
   "torneira de cozinha de parede articulada 360 em inox",
   "travesseiro ortopedico cervical ajustavel"
  ],
- "midia_pendente": [],
+ "midia_pendente": [
+  {
+   "tipo": "reel",
+   "arquivo": "reel-20261227-1121-37a336.mp4",
+   "link_afiliado": "https://meli.la/15Yd1Qg",
+   "titulo": "Castanha de caju torrada W1 com sal 1 kg",
+   "imagem_url": "https://http2.mlstatic.com/D_Q_NP_2X_912136-MLB123052091145_122026-AB.jpg",
+   "legenda": "🔥 Castanha de caju torrada W1 com sal 1 kg\n\nDe R$ 133,00\n💰 Por R$ 96,00 no Mercado Livre\n\n💬 Comente EU QUERO que eu te mando o link no direct!\n🔗 Ou pegue no link da bio.\n\nPreço pode mudar a qualquer momento. #publi #achadinhos #linkdeafiliado #homeoffice #setup #ofertas #promocao",
+   "loja": "Mercado Livre",
+   "tentativas": 0
+  }
+ ],
  "story_ultima_loja": "Shopee",
  "reel_ultima_loja": "Shopee",
  "story_ultimo": "2026-12-27-10",
- "reel_ultimo": "2026-12-26-17",
+ "reel_ultimo": "2026-12-27-11",
  "threads_ultimo": {
   "quando": "2026-12-27T09:32:38.800475-03:00",
   "ok": true
  },
  "ultima_loja": "Mercado Livre",
- "trilha_vez": 3,
+ "trilha_vez": 4,
  "telegram_erro": {
-  "quando": "2026-12-27T10:35:59.711533-03:00",
+  "quando": "2026-12-27T11:21:44.141242-03:00",
   "titulo": "Kit gamer para celular: teclado RGB, mouse e hub",
   "erro": "HTTP Error 400: Bad Request {\"ok\":false,\"error_code\":400,\"description\":\"Bad Request: chat not found\"}"
  }
