@@ -255,7 +255,7 @@
  "ultima_loja": "Mercado Livre",
  "trilha_vez": 2,
  "telegram_erro": {
-  "quando": "2026-12-27T08:18:59.603424-03:00",
+  "quando": "2026-12-27T08:28:30.050198-03:00",
   "titulo": "Kit gamer para celular: teclado RGB, mouse e hub",
   "erro": "HTTP Error 400: Bad Request {\"ok\":false,\"error_code\":400,\"description\":\"Bad Request: chat not found\"}"
  }
