@@ -132,10 +132,11 @@
   "https://meli.la/1bGWfkB": "2026-12-26T19:18:33.256908-03:00",
   "https://s.shopee.com.br/8V73rYNktN": "2026-12-27T09:32:38.800475-03:00",
   "https://s.shopee.com.br/4LHQafAYBF": "2026-12-27T10:36:07.019707-03:00",
-  "https://meli.la/15Yd1Qg": "2026-12-27T11:21:55.877202-03:00"
+  "https://meli.la/15Yd1Qg": "2026-12-27T11:21:55.877202-03:00",
+  "https://meli.la/2D6cAVb": "2026-12-27T13:22:46.169489-03:00"
  },
- "meta_ultimo": "2026-12-27-09",
- "meta_ultima_loja": "Shopee",
+ "meta_ultimo": "2026-12-27-13",
+ "meta_ultima_loja": "Mercado Livre",
  "meta_postados_img": [
   "https://down-bs-br.img.susercontent.com/file/br-11134207-7qukw-li8txvm0m2wl05",
   "https://down-bs-br.img.susercontent.com/file/br-11134207-7r98o-lywceo0a82ad56",
@@ -175,6 +176,7 @@
   "https://http2.mlstatic.com/D_Q_NP_2X_696266-MLA97205822349_112025-AB.jpg",
   "https://http2.mlstatic.com/D_Q_NP_2X_700512-MLB119356118709_102026-AB.jpg",
   "https://http2.mlstatic.com/D_Q_NP_2X_704811-MLA118636981993_102026-AB.jpg",
+  "https://http2.mlstatic.com/D_Q_NP_2X_719608-MLA119298456538_112026-AB.jpg",
   "https://http2.mlstatic.com/D_Q_NP_2X_750767-MLA120880534596_112026-AB.jpg",
   "https://http2.mlstatic.com/D_Q_NP_2X_753003-MLA120147428973_102026-AB.jpg",
   "https://http2.mlstatic.com/D_Q_NP_2X_756222-MLA121224724407_112026-AB.jpg",
@@ -213,6 +215,7 @@
   "cesta de natal bauducco 2 755 kg com 20 itens",
   "cesta de natal relogio big ben santa edwiges 1 33 kg 8 itens",
   "chiclete trident melancia sem acucar caixa com 21",
+  "chuveiro eletronico fame intense black 7800w",
   "fone sem fio pro com estojo de carga e cordao",
   "impressora multifuncional brother dcp t436w tanque de tinta colorida",
   "impressora multifuncional epson ecotank l3250",
@@ -258,13 +261,13 @@
  "story_ultimo": "2026-12-27-10",
  "reel_ultimo": "2026-12-27-11",
  "threads_ultimo": {
-  "quando": "2026-12-27T09:32:38.800475-03:00",
+  "quando": "2026-12-27T13:22:46.169489-03:00",
   "ok": true
  },
  "ultima_loja": "Mercado Livre",
  "trilha_vez": 4,
  "telegram_erro": {
-  "quando": "2026-12-27T12:56:22.249495-03:00",
+  "quando": "2026-12-27T13:22:46.169489-03:00",
   "titulo": "Kit gamer para celular: teclado RGB, mouse e hub",
   "erro": "HTTP Error 400: Bad Request {\"ok\":false,\"error_code\":400,\"description\":\"Bad Request: chat not found\"}"
  }
