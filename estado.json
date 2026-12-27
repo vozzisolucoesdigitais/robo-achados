@@ -255,19 +255,30 @@
   "torneira de cozinha de parede articulada 360 em inox",
   "travesseiro ortopedico cervical ajustavel"
  ],
- "midia_pendente": [],
+ "midia_pendente": [
+  {
+   "tipo": "story",
+   "arquivo": "story-20261227-1519-d55776.mp4",
+   "link_afiliado": "https://meli.la/1MUvjEp",
+   "titulo": "Frigideira profissional 24 cm cerâmica antiaderente fundo triplo",
+   "imagem_url": "https://http2.mlstatic.com/D_Q_NP_2X_637830-MLA111944885957_052026-AB.jpg",
+   "legenda": "🔥 Frigideira profissional 24 cm cerâmica antiaderente fundo triplo\n\nDe R$ 121,00\n💰 Por R$ 52,99 no Mercado Livre\n\n💬 Comente EU QUERO que eu te mando o link no direct!\n🔗 Ou pegue no link da bio.\n\nPreço pode mudar a qualquer momento. #publi #achadinhos #linkdeafiliado #homeoffice #setup #ofertas #promocao",
+   "loja": "Mercado Livre",
+   "tentativas": 0
+  }
+ ],
  "story_ultima_loja": "Shopee",
  "reel_ultima_loja": "Mercado Livre",
- "story_ultimo": "2026-12-27-10",
+ "story_ultimo": "2026-12-27-15",
  "reel_ultimo": "2026-12-27-11",
  "threads_ultimo": {
   "quando": "2026-12-27T13:22:46.169489-03:00",
   "ok": true
  },
  "ultima_loja": "Mercado Livre",
- "trilha_vez": 4,
+ "trilha_vez": 5,
  "telegram_erro": {
-  "quando": "2026-12-27T14:52:51.537707-03:00",
+  "quando": "2026-12-27T15:19:52.858010-03:00",
   "titulo": "Kit gamer para celular: teclado RGB, mouse e hub",
   "erro": "HTTP Error 400: Bad Request {\"ok\":false,\"error_code\":400,\"description\":\"Bad Request: chat not found\"}"
  }
