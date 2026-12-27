@@ -135,10 +135,11 @@
   "https://meli.la/15Yd1Qg": "2026-12-27T11:21:55.877202-03:00",
   "https://meli.la/2D6cAVb": "2026-12-27T13:22:46.169489-03:00",
   "https://meli.la/1MUvjEp": "2026-12-27T15:20:02.208463-03:00",
-  "https://s.shopee.com.br/9Kg0vsKXXP": "2026-12-27T17:17:11.789766-03:00"
+  "https://s.shopee.com.br/9Kg0vsKXXP": "2026-12-27T17:17:11.789766-03:00",
+  "https://s.shopee.com.br/8079lUjyyr": "2026-12-27T19:20:44.408284-03:00"
  },
- "meta_ultimo": "2026-12-27-13",
- "meta_ultima_loja": "Mercado Livre",
+ "meta_ultimo": "2026-12-27-19",
+ "meta_ultima_loja": "Shopee",
  "meta_postados_img": [
   "https://down-bs-br.img.susercontent.com/file/br-11134207-7qukw-li8txvm0m2wl05",
   "https://down-bs-br.img.susercontent.com/file/br-11134207-7r98o-lywceo0a82ad56",
@@ -155,6 +156,7 @@
   "https://down-bs-br.img.susercontent.com/file/br-11134207-820m2-mukxh07hubr577",
   "https://down-bs-br.img.susercontent.com/file/br-11134207-820mf-mncxnab1mfb64f",
   "https://down-bs-br.img.susercontent.com/file/br-11134207-820mg-mm22jene172803",
+  "https://down-bs-br.img.susercontent.com/file/sg-11134201-7ra2r-m4u5wu23tg8bd3",
   "https://down-bs-br.img.susercontent.com/file/sg-11134201-7rcd1-lrs4fclyezce23",
   "https://down-bs-br.img.susercontent.com/file/sg-11134201-7rd5e-m7z32g4cwwi952",
   "https://down-bs-br.img.susercontent.com/file/sg-11134201-7rdw8-lzrp6zs1rquv24",
@@ -230,6 +232,7 @@
   "kit 2 microfones de lapela sem fio para celular",
   "kit 6 pecas de roupa infantil menina",
   "kit carregador 2 portas usb 15w com cabo para iphone",
+  "kit furadeira e parafusadeira lixadeira e serra tico tico com maleta",
   "kit guitarra eletrica tagima strato sixmart com efeitos e acessorios",
   "kit teclado e mouse sem fio recarregavel para tablet notebook e celular",
   "luminaria de mesa led recarregavel com protecao para os olhos",
@@ -267,13 +270,13 @@
  "story_ultimo": "2026-12-27-15",
  "reel_ultimo": "2026-12-27-17",
  "threads_ultimo": {
-  "quando": "2026-12-27T13:22:46.169489-03:00",
+  "quando": "2026-12-27T19:20:44.408284-03:00",
   "ok": true
  },
  "ultima_loja": "Mercado Livre",
  "trilha_vez": 6,
  "telegram_erro": {
-  "quando": "2026-12-27T18:55:37.521730-03:00",
+  "quando": "2026-12-27T19:20:44.408284-03:00",
   "titulo": "Kit gamer para celular: teclado RGB, mouse e hub",
   "erro": "HTTP Error 400: Bad Request {\"ok\":false,\"error_code\":400,\"description\":\"Bad Request: chat not found\"}"
  }
