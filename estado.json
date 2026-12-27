@@ -258,19 +258,30 @@
   "torneira de cozinha de parede articulada 360 em inox",
   "travesseiro ortopedico cervical ajustavel"
  ],
- "midia_pendente": [],
+ "midia_pendente": [
+  {
+   "tipo": "reel",
+   "arquivo": "reel-20261227-1717-7c71b2.mp4",
+   "link_afiliado": "https://s.shopee.com.br/9Kg0vsKXXP",
+   "titulo": "Câmera inteligente Wi-Fi Full HD com áudio bidirecional",
+   "imagem_url": "https://down-bs-br.img.susercontent.com/file/br-11134207-81z1k-mgf8iy4ho2klc7",
+   "legenda": "🔥 Câmera inteligente Wi-Fi Full HD com áudio bidirecional\n\nDe R$ 99,90\n💰 Por R$ 94,91 na Shopee\n\n💬 Comente EU QUERO que eu te mando o link no direct!\n🔗 Ou pegue no link da bio.\n\nPreço pode mudar a qualquer momento. #publi #achadinhos #linkdeafiliado #homeoffice #setup #ofertas #promocao",
+   "loja": "Shopee",
+   "tentativas": 0
+  }
+ ],
  "story_ultima_loja": "Mercado Livre",
  "reel_ultima_loja": "Mercado Livre",
  "story_ultimo": "2026-12-27-15",
- "reel_ultimo": "2026-12-27-11",
+ "reel_ultimo": "2026-12-27-17",
  "threads_ultimo": {
   "quando": "2026-12-27T13:22:46.169489-03:00",
   "ok": true
  },
  "ultima_loja": "Mercado Livre",
- "trilha_vez": 5,
+ "trilha_vez": 6,
  "telegram_erro": {
-  "quando": "2026-12-27T16:55:12.078895-03:00",
+  "quando": "2026-12-27T17:17:04.699426-03:00",
   "titulo": "Kit gamer para celular: teclado RGB, mouse e hub",
   "erro": "HTTP Error 400: Bad Request {\"ok\":false,\"error_code\":400,\"description\":\"Bad Request: chat not found\"}"
  }
