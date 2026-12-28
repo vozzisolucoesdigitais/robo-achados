@@ -264,19 +264,30 @@
   "torneira de cozinha de parede articulada 360 em inox",
   "travesseiro ortopedico cervical ajustavel"
  ],
- "midia_pendente": [],
+ "midia_pendente": [
+  {
+   "tipo": "story",
+   "arquivo": "story-20261227-2126-0ebe72.mp4",
+   "link_afiliado": "https://s.shopee.com.br/AABeKQSvlS",
+   "titulo": "Mala de viagem de bordo 10 kg com rodas 360°",
+   "imagem_url": "https://down-bs-br.img.susercontent.com/file/br-11134207-7r98o-m6kfam0o02sw54",
+   "legenda": "🔥 Mala de viagem de bordo 10 kg com rodas 360°\n\nDe R$ 148,50\n💰 Por R$ 141,08 na Shopee\n\n💬 Comente EU QUERO que eu te mando o link no direct!\n🔗 Ou pegue no link da bio.\n\nPreço pode mudar a qualquer momento. #publi #achadinhos #linkdeafiliado #homeoffice #setup #ofertas #promocao",
+   "loja": "Shopee",
+   "tentativas": 0
+  }
+ ],
  "story_ultima_loja": "Mercado Livre",
  "reel_ultima_loja": "Shopee",
- "story_ultimo": "2026-12-27-15",
+ "story_ultimo": "2026-12-27-21",
  "reel_ultimo": "2026-12-27-17",
  "threads_ultimo": {
   "quando": "2026-12-27T19:20:44.408284-03:00",
   "ok": true
  },
  "ultima_loja": "Mercado Livre",
- "trilha_vez": 6,
+ "trilha_vez": 7,
  "telegram_erro": {
-  "quando": "2026-12-27T20:54:05.789236-03:00",
+  "quando": "2026-12-27T21:26:05.384156-03:00",
   "titulo": "Kit gamer para celular: teclado RGB, mouse e hub",
   "erro": "HTTP Error 400: Bad Request {\"ok\":false,\"error_code\":400,\"description\":\"Bad Request: chat not found\"}"
  }
