@@ -10,6 +10,7 @@ jobs:
       - name: Lista os grupos/canais onde o bot recebeu mensagens
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           python3 - <<'PY'
           import json, os, urllib.request, urllib.error
@@ -24,6 +25,17 @@ jobs:
               d = json.load(urllib.request.urlopen(f"https://api.telegram.org/bot{t}/getUpdates"))
           except urllib.error.HTTPError as e:
               erro(f"Telegram respondeu {e.code}: {e.read().decode()[:200]}")
+          def tenta(metodo, **q):
+              try:
+                  return json.load(urllib.request.urlopen(f"https://api.telegram.org/bot{t}/{metodo}?" + urllib.parse.urlencode(q)))
+              except urllib.error.HTTPError as e:
+                  return {"ok": False, "erro": e.read().decode()[:300]}
+          import urllib.parse
+          antigo = os.environ.get("TELEGRAM_CHAT_ID", "").strip() or "-1005675533415"
+          teste_antigo = tenta("getChat", chat_id=antigo)
+          eventos = [{k: {"chat": (u.get(k) or {}).get("chat"), "novo": (u.get(k) or {}).get("new_chat_member", {}).get("status"),
+                          "texto": (u.get(k) or {}).get("text"), "migrou_para": (u.get(k) or {}).get("migrate_to_chat_id")}
+                      for k in u if k != "update_id"} for u in d.get("result", [])][-20:]
           vistos = {}
           for u in d.get("result", []):
               for k in ("message", "channel_post", "my_chat_member", "edited_message"):
@@ -32,7 +44,7 @@ jobs:
           if not vistos:
               print("Nenhuma mensagem ainda: mande um 'oi' no grupo depois de adicionar o bot e rode de novo.")
           os.makedirs("relatorios", exist_ok=True)
-          json.dump({"bot": me.get("username"), "chats": [{"id": i, "tipo": t2, "nome": n} for i, (t2, n) in vistos.items()]},
+          json.dump({"bot": me.get("username"), "rodou": __import__("datetime").datetime.utcnow().isoformat(), "grupo_antigo": {"id": antigo, "resposta": teste_antigo}, "eventos": eventos, "chats": [{"id": i, "tipo": t2, "nome": n} for i, (t2, n) in vistos.items()]},
                     open("relatorios/telegram-chats.json", "w"), ensure_ascii=False, indent=1)
           for i, (tipo, nome) in vistos.items():
               print(f"ID={i}  tipo={tipo}  nome={nome}")
