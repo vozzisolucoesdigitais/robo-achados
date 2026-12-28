@@ -70,7 +70,8 @@
   "https://s.shopee.com.br/2gDR64cX9i": "2026-12-28T08:36:13.266628-03:00",
   "https://meli.la/1oKt6p2": "2026-12-28T08:40:26.383104-03:00",
   "https://s.shopee.com.br/1gKtuEkG7g": "2026-12-28T09:07:54.064112-03:00",
-  "https://meli.la/1u2eEAz": "2026-12-28T10:35:03.533657-03:00"
+  "https://meli.la/1u2eEAz": "2026-12-28T10:35:03.533657-03:00",
+  "https://s.shopee.com.br/8po4RPNrD1": "2026-12-28T11:40:35.325746-03:00"
  },
  "shopee": [],
  "meta_postados": {
@@ -277,17 +278,28 @@
   "travesseiro ortopedico cervical ajustavel",
   "video porteiro intelbras ivr 1010"
  ],
- "midia_pendente": [],
+ "midia_pendente": [
+  {
+   "tipo": "reel",
+   "arquivo": "reel-20261228-1140-0e08cb.mp4",
+   "link_afiliado": "https://meli.la/2d923Xa",
+   "titulo": "Kit pipoca de cinema em casa",
+   "imagem_url": "https://http2.mlstatic.com/D_Q_NP_2X_961203-MLA121521394894_122026-AB.jpg",
+   "legenda": "🔥 Kit pipoca de cinema em casa\n\nDe R$ 49,11\n💰 Por R$ 39,28 no Mercado Livre\n\n💬 Comente EU QUERO que eu te mando o link no direct!\n🔗 Ou pegue no link da bio.\n\nPreço pode mudar a qualquer momento. #publi #achadinhos #linkdeafiliado #homeoffice #setup #ofertas #promocao",
+   "loja": "Mercado Livre",
+   "tentativas": 0
+  }
+ ],
  "story_ultima_loja": "Mercado Livre",
  "reel_ultima_loja": "Shopee",
  "story_ultimo": "2026-12-28-10",
- "reel_ultimo": "2026-12-27-17",
+ "reel_ultimo": "2026-12-28-11",
  "threads_ultimo": {
   "quando": "2026-12-28T09:07:54.064112-03:00",
   "ok": true
  },
- "ultima_loja": "Mercado Livre",
- "trilha_vez": 8,
+ "ultima_loja": "Shopee",
+ "trilha_vez": 9,
  "telegram_erro": {
   "quando": "2026-12-28T08:13:14.555746-03:00",
   "titulo": "Kit gamer para celular: teclado RGB, mouse e hub",
