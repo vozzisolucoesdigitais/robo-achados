@@ -69,7 +69,8 @@
   "https://meli.la/1tV9mEo": "2026-12-26T19:55:29.422058-03:00",
   "https://s.shopee.com.br/2gDR64cX9i": "2026-12-28T08:36:13.266628-03:00",
   "https://meli.la/1oKt6p2": "2026-12-28T08:40:26.383104-03:00",
-  "https://s.shopee.com.br/1gKtuEkG7g": "2026-12-28T09:07:54.064112-03:00"
+  "https://s.shopee.com.br/1gKtuEkG7g": "2026-12-28T09:07:54.064112-03:00",
+  "https://meli.la/1u2eEAz": "2026-12-28T10:35:03.533657-03:00"
  },
  "shopee": [],
  "meta_postados": {
@@ -273,17 +274,28 @@
   "torneira de cozinha de parede articulada 360 em inox",
   "travesseiro ortopedico cervical ajustavel"
  ],
- "midia_pendente": [],
+ "midia_pendente": [
+  {
+   "tipo": "story",
+   "arquivo": "story-20261228-1035-328815.mp4",
+   "link_afiliado": "https://meli.la/1XsXFDQ",
+   "titulo": "Vídeo porteiro Intelbras IVR 1010",
+   "imagem_url": "https://http2.mlstatic.com/D_Q_NP_2X_623972-MLA99988236647_112025-AB.jpg",
+   "legenda": "🔥 Vídeo porteiro Intelbras IVR 1010\n\nDe R$ 443,00\n💰 Por R$ 420,85 no Mercado Livre\n\n💬 Comente EU QUERO que eu te mando o link no direct!\n🔗 Ou pegue no link da bio.\n\nPreço pode mudar a qualquer momento. #publi #achadinhos #linkdeafiliado #homeoffice #setup #ofertas #promocao",
+   "loja": "Mercado Livre",
+   "tentativas": 0
+  }
+ ],
  "story_ultima_loja": "Shopee",
  "reel_ultima_loja": "Shopee",
- "story_ultimo": "2026-12-27-21",
+ "story_ultimo": "2026-12-28-10",
  "reel_ultimo": "2026-12-27-17",
  "threads_ultimo": {
   "quando": "2026-12-28T09:07:54.064112-03:00",
   "ok": true
  },
- "ultima_loja": "Shopee",
- "trilha_vez": 7,
+ "ultima_loja": "Mercado Livre",
+ "trilha_vez": 8,
  "telegram_erro": {
   "quando": "2026-12-28T08:13:14.555746-03:00",
   "titulo": "Kit gamer para celular: teclado RGB, mouse e hub",
