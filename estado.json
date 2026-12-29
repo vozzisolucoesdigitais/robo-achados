@@ -282,20 +282,31 @@
   "travesseiro ortopedico cervical ajustavel",
   "video porteiro intelbras ivr 1010"
  ],
- "midia_pendente": [],
+ "midia_pendente": [
+  {
+   "tipo": "story",
+   "arquivo": "story-20261228-2119-baa2ca.mp4",
+   "link_afiliado": "https://s.shopee.com.br/8KjzcmGzeU",
+   "titulo": "Câmera de segurança tipo lâmpada 360° Wi-Fi à prova d'água",
+   "imagem_url": "https://down-bs-br.img.susercontent.com/file/br-11134207-820li-mtgc0lu1b18g91",
+   "legenda": "🔥 Câmera de segurança tipo lâmpada 360° Wi-Fi à prova d'água\n\nDe R$ 150,99\n💰 Por R$ 52,99 na Shopee\n\n💬 Comente EU QUERO que eu te mando o link no direct!\n🔗 Ou pegue no link da bio.\n\nPreço pode mudar a qualquer momento. #publi #achadinhos #linkdeafiliado #homeoffice #setup #ofertas #promocao",
+   "loja": "Shopee",
+   "tentativas": 0
+  }
+ ],
  "story_ultima_loja": "Mercado Livre",
  "reel_ultima_loja": "Mercado Livre",
- "story_ultimo": "2026-12-28-10",
+ "story_ultimo": "2026-12-28-21",
  "reel_ultimo": "2026-12-28-11",
  "threads_ultimo": {
   "quando": "2026-12-28T09:07:54.064112-03:00",
   "ok": true
  },
  "ultima_loja": "Mercado Livre",
- "trilha_vez": 9,
+ "trilha_vez": 10,
  "telegram_erro": {
-  "quando": "2026-12-28T08:13:14.555746-03:00",
-  "titulo": "Kit gamer para celular: teclado RGB, mouse e hub",
-  "erro": "HTTP Error 400: Bad Request {\"ok\":false,\"error_code\":400,\"description\":\"Bad Request: chat not found\"}"
+  "quando": "2026-12-28T21:19:46.559660-03:00",
+  "titulo": "Mini caixa de som Bluetooth K12 para karaokê com microfone",
+  "erro": "HTTP Error 400: Bad Request {\"ok\":false,\"error_code\":400,\"description\":\"Bad Request: failed to get HTTP URL content\"}"
  }
 }
