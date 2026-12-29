@@ -288,19 +288,30 @@
   "travesseiro ortopedico cervical ajustavel",
   "video porteiro intelbras ivr 1010"
  ],
- "midia_pendente": [],
+ "midia_pendente": [
+  {
+   "tipo": "reel",
+   "arquivo": "reel-20261229-1103-c87e34.mp4",
+   "link_afiliado": "https://s.shopee.com.br/4VXATjkpN2",
+   "titulo": "Mesa de cabeceira retrô compacta com nicho",
+   "imagem_url": "https://down-bs-br.img.susercontent.com/file/sg-11134201-7rd6x-luv5vclgwaxb45",
+   "legenda": "🔥 Mesa de cabeceira retrô compacta com nicho\n\nDe R$ 49,90\n💰 Por R$ 29,90 na Shopee\n\n💬 Comente EU QUERO que eu te mando o link no direct!\n🔗 Ou pegue no link da bio.\n\nPreço pode mudar a qualquer momento. #publi #achadinhos #linkdeafiliado #homeoffice #setup #ofertas #promocao",
+   "loja": "Shopee",
+   "tentativas": 0
+  }
+ ],
  "story_ultima_loja": "Mercado Livre",
  "reel_ultima_loja": "Mercado Livre",
  "story_ultimo": "2026-12-29-10",
- "reel_ultimo": "2026-12-28-11",
+ "reel_ultimo": "2026-12-29-11",
  "threads_ultimo": {
   "quando": "2026-12-28T09:07:54.064112-03:00",
   "ok": true
  },
  "ultima_loja": "Mercado Livre",
- "trilha_vez": 11,
+ "trilha_vez": 12,
  "telegram_erro": {
-  "quando": "2026-12-29T10:59:03.562468-03:00",
+  "quando": "2026-12-29T11:03:56.774168-03:00",
   "titulo": "Mini caixa de som Bluetooth K12 para karaokê com microfone",
   "erro": "HTTP Error 400: Bad Request {\"ok\":false,\"error_code\":400,\"description\":\"Bad Request: failed to get HTTP URL content\"}"
  }
