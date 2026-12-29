@@ -466,6 +466,24 @@ def meta_pinterest():
     return f'<meta name="p:domain_verify" content="{html.escape(v)}"/>' if v else ""
 
 
+def pixel():
+    """Pixel da Meta (o mesmo do site): conta as visitas e os toques que levam às lojas. META_PIXEL_ID=0 desliga."""
+    p = env("META_PIXEL_ID", "2177361983146196")  # código público, já aparece no site do Rafael
+    if not p.isdigit() or p == "0":
+        return ""
+    return """<script>
+if(!location.hostname.endsWith("github.io")){
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+fbq("init","%s");fbq("track","PageView");
+document.addEventListener("click",function(e){
+  var a=e.target.closest('a[rel~="sponsored"]');if(!a)return;
+  var c=a.closest(".card"),h=document.querySelector("h1");
+  fbq("trackCustom","CliqueLoja",{loja:c?c.dataset.loja:a.textContent.replace(/^Ver (no|na) /,""),produto:c?a.textContent:h?h.textContent:""});
+});
+}
+</script>""" % p
+
+
 def redirecionar(caminho=""):
     """Quem abrir o endereço antigo (GitHub Pages) vai para o novo. Sem VITRINE_URL, não faz nada."""
     if SITE == PAGES:
@@ -489,7 +507,7 @@ def gerar_paginas_e_feed(ofertas, agora):
         preco = f"<b>R$ {html.escape(o['preco'])}</b>" if o.get("preco") else VER_AMAZON if o["loja"] == "Amazon" else ""
         cupom = f"<p>🎟️ Cupom: <b>{html.escape(o['cupom'])}</b></p>" if o.get("cupom") else ""
         pagina = f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">{meta_pinterest()}{redirecionar(f'p/{i}.html')}
+<meta name="viewport" content="width=device-width,initial-scale=1">{meta_pinterest()}{redirecionar(f'p/{i}.html')}{pixel()}
 <title>{t} | Achados</title><meta property="og:title" content="{t}"><meta property="og:image" content="{html.escape(o['imagem_url'])}">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@800&display=swap" rel="stylesheet">
 <style>body{{font-family:"DM Sans",system-ui,sans-serif;max-width:480px;margin:auto;padding:16px;text-align:center;background:#f6ebdf;color:#1b1613}}
@@ -572,7 +590,7 @@ def gerar_vitrine(ofertas, agora):
              ("Telegram", env("LINK_TELEGRAM", "https://t.me/+tm9Yv3GCIpQ5MjUx"))]  # grupo de ofertas
     botoes = "\n    ".join(f'<a href="{html.escape(u)}" target="_blank" rel="noopener">{n}</a>'
                           for n, u in redes if u.startswith("http"))
-    links = {"{{BOTOES}}": botoes, "{{CATEGORIAS}}": cats, "{{HEAD_EXTRA}}": meta_pinterest() + redirecionar(),
+    links = {"{{BOTOES}}": botoes, "{{CATEGORIAS}}": cats, "{{HEAD_EXTRA}}": meta_pinterest() + redirecionar() + pixel(),
              "{{SITE}}": html.escape(SITE), "{{ATUALIZADO}}": agora.strftime("%d/%m/%Y às %H:%M"),
              "{{CARDS}}": "\n".join(cards) or '<p class="vazio">Novas ofertas em breve.</p>'}
     for k, v in links.items():
