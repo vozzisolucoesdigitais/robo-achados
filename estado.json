@@ -285,19 +285,30 @@
   "travesseiro ortopedico cervical ajustavel",
   "video porteiro intelbras ivr 1010"
  ],
- "midia_pendente": [],
+ "midia_pendente": [
+  {
+   "tipo": "story",
+   "arquivo": "story-20261229-1059-332cee.mp4",
+   "link_afiliado": "https://meli.la/1q7e678",
+   "titulo": "Kit 10 potes 750 ml com tampa trava",
+   "imagem_url": "https://http2.mlstatic.com/D_Q_NP_2X_770265-MLA117214172384_102026-AB.jpg",
+   "legenda": "🔥 Kit 10 potes 750 ml com tampa trava\n\nDe R$ 55,00\n💰 Por R$ 31,99 no Mercado Livre\n\n💬 Comente EU QUERO que eu te mando o link no direct!\n🔗 Ou pegue no link da bio.\n\nPreço pode mudar a qualquer momento. #publi #achadinhos #linkdeafiliado #homeoffice #setup #ofertas #promocao",
+   "loja": "Mercado Livre",
+   "tentativas": 0
+  }
+ ],
  "story_ultima_loja": "Shopee",
  "reel_ultima_loja": "Mercado Livre",
- "story_ultimo": "2026-12-28-21",
+ "story_ultimo": "2026-12-29-10",
  "reel_ultimo": "2026-12-28-11",
  "threads_ultimo": {
   "quando": "2026-12-28T09:07:54.064112-03:00",
   "ok": true
  },
  "ultima_loja": "Mercado Livre",
- "trilha_vez": 10,
+ "trilha_vez": 11,
  "telegram_erro": {
-  "quando": "2026-12-28T21:19:46.559660-03:00",
+  "quando": "2026-12-29T10:59:03.562468-03:00",
   "titulo": "Mini caixa de som Bluetooth K12 para karaokê com microfone",
   "erro": "HTTP Error 400: Bad Request {\"ok\":false,\"error_code\":400,\"description\":\"Bad Request: failed to get HTTP URL content\"}"
  }
