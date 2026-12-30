@@ -151,10 +151,11 @@
   "https://meli.la/1q7e678": "2026-12-29T10:59:13.183946-03:00",
   "https://s.shopee.com.br/4VXATjkpN2": "2026-12-29T11:04:07.602082-03:00",
   "https://s.shopee.com.br/5VPhbpvTO2": "2026-12-29T21:01:33.565434-03:00",
-  "https://meli.la/2jxmeu1": "2026-12-30T10:39:39.278764-03:00"
+  "https://meli.la/2jxmeu1": "2026-12-30T10:39:39.278764-03:00",
+  "https://s.shopee.com.br/115D6yWUGZ": "2026-12-30T19:51:00.328821-03:00"
  },
- "meta_ultimo": "2026-12-28-09",
- "meta_ultima_loja": "Mercado Livre",
+ "meta_ultimo": "2026-12-30-19",
+ "meta_ultima_loja": "Shopee",
  "meta_postados_img": [
   "https://down-bs-br.img.susercontent.com/file/br-11134207-7qukw-li8txvm0m2wl05",
   "https://down-bs-br.img.susercontent.com/file/br-11134207-7r98o-lywceo0a82ad56",
@@ -182,6 +183,7 @@
   "https://down-bs-br.img.susercontent.com/file/sg-11134201-7rdwg-m04jsomq1hg519",
   "https://down-bs-br.img.susercontent.com/file/sg-11134201-7rdy3-lxyirow6iy5i4f",
   "https://down-bs-br.img.susercontent.com/file/sg-11134201-7rdym-lxrzfhio6fhl9d",
+  "https://down-bs-br.img.susercontent.com/file/sg-11134201-821fg-mgpea0fu8gln65",
   "https://down-bs-br.img.susercontent.com/file/sg-11134201-823q4-mp4lz351fthpa6",
   "https://down-bs-br.img.susercontent.com/file/sg-11134201-823qo-mp4mem3kj4zz46",
   "https://down-bs-br.img.susercontent.com/file/sg-11134201-824g8-mf2geadl4qh895",
@@ -293,6 +295,7 @@
   "tablet lenovo tab 10 1 wi fi 64gb 4gb ram android 14",
   "tablet tcl a1 plus 12 2 128gb 6gb ram com capa teclado",
   "tablet vaio tl10 128gb tela 2k com teclado magnetico",
+  "teclado mecanico tgt sherman compacto v2 rainbow abnt2",
   "torneira de cozinha de parede articulada 360 em inox",
   "travesseiro ortopedico cervical ajustavel",
   "video porteiro intelbras ivr 1010"
@@ -303,13 +306,13 @@
  "story_ultimo": "2026-12-30-10",
  "reel_ultimo": "2026-12-29-11",
  "threads_ultimo": {
-  "quando": "2026-12-28T09:07:54.064112-03:00",
+  "quando": "2026-12-30T19:51:00.328821-03:00",
   "ok": true
  },
  "ultima_loja": "Mercado Livre",
  "trilha_vez": 14,
  "telegram_erro": {
-  "quando": "2026-12-30T14:21:41.089155-03:00",
+  "quando": "2026-12-30T19:51:00.328821-03:00",
   "titulo": "Mini caixa de som Bluetooth K12 para karaokê com microfone",
   "erro": "HTTP Error 400: Bad Request {\"ok\":false,\"error_code\":400,\"description\":\"Bad Request: failed to get HTTP URL content\"}"
  },
