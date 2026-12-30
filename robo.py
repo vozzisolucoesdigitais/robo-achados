@@ -492,8 +492,10 @@ def redirecionar(caminho=""):
     return f'<script>if(location.hostname.endsWith("github.io"))location.replace({destino})</script>'
 
 
-def gerar_paginas_e_feed(ofertas, agora):
-    """Uma página por produto (docs/p/<id>.html) + docs/feed.xml (RSS para o Pinterest publicar sozinho)."""
+def gerar_paginas_e_feed(ofertas, agora, estado=None):
+    """Uma página por produto (docs/p/<id>.html) + docs/feed.xml (RSS para o Pinterest publicar sozinho).
+    Cada item leva pubDate = 1ª vez que entrou no feed (estado["feed_visto"]): sem data, o Pinterest parou de criar pins novos."""
+    visto = (estado if estado is not None else {}).setdefault("feed_visto", {})
     import shutil
     pasta = os.path.join(AQUI, "docs", "p")
     shutil.rmtree(pasta, ignore_errors=True)
@@ -524,7 +526,9 @@ small{{color:#5a4e47}}</style></head><body>
             f.write(pagina)
         por = f" por R$ {o['preco']}" if o.get("preco") else ""
         desc = f"{o['titulo']}{por} {'no' if o['loja'] == 'Mercado Livre' else 'na'} {o['loja']}. Link de afiliado."
-        itens.append(f"<item><title>{t}</title><link>{SITE}p/{i}.html</link><guid isPermaLink=\"false\">{i}</guid>"
+        quando = datetime.fromisoformat(visto.setdefault(i, agora.isoformat(timespec="seconds")))
+        data = quando.strftime("%a, %d %b %Y %H:%M:%S %z")
+        itens.append(f"<item><title>{t}</title><link>{SITE}p/{i}.html</link><guid isPermaLink=\"false\">{i}</guid><pubDate>{data}</pubDate>"
                      f"<description>{html.escape(desc)}</description>"
                      f"<enclosure url=\"{html.escape(o['imagem_url'])}\" type=\"image/jpeg\" length=\"0\"/></item>")
     rss = ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>'
@@ -550,8 +554,8 @@ def valor(preco):
     return float(f"{m[1].replace('.', '')}.{m[2] or 0}") if m else None
 
 
-def gerar_vitrine(ofertas, agora):
-    gerar_paginas_e_feed([o for o in ofertas if o.get("status") != "vitrine"], agora)
+def gerar_vitrine(ofertas, agora, estado=None):
+    gerar_paginas_e_feed([o for o in ofertas if o.get("status") != "vitrine"], agora, estado)
     cards = []
     for o in ordenar_vitrine(ofertas, agora)[:2000]:
         ate = preco_amazon_vale_ate(o, agora)
@@ -705,7 +709,7 @@ def main():
     atualizar_shopee(estado)
     ofertas = ler_planilha() + estado.get("shopee", [])   # planilha tem prioridade
     if ofertas:  # sem planilha ligada, mantém a vitrine que já está no ar
-        gerar_vitrine(ofertas, agora)
+        gerar_vitrine(ofertas, agora, estado)
     dentro_do_horario = HORA_INICIO <= agora.hour < HORA_FIM
     o = escolher(ofertas, estado, agora) if dentro_do_horario else None
     if not dentro_do_horario:
