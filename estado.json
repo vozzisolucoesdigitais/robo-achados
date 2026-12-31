@@ -152,10 +152,11 @@
   "https://s.shopee.com.br/4VXATjkpN2": "2026-12-29T11:04:07.602082-03:00",
   "https://s.shopee.com.br/5VPhbpvTO2": "2026-12-29T21:01:33.565434-03:00",
   "https://meli.la/2jxmeu1": "2026-12-30T10:39:39.278764-03:00",
-  "https://s.shopee.com.br/115D6yWUGZ": "2026-12-30T19:51:00.328821-03:00"
+  "https://s.shopee.com.br/115D6yWUGZ": "2026-12-30T19:51:00.328821-03:00",
+  "https://meli.la/12oF4E3": "2026-12-31T09:16:44.066772-03:00"
  },
- "meta_ultimo": "2026-12-30-19",
- "meta_ultima_loja": "Shopee",
+ "meta_ultimo": "2026-12-31-09",
+ "meta_ultima_loja": "Mercado Livre",
  "meta_postados_img": [
   "https://down-bs-br.img.susercontent.com/file/br-11134207-7qukw-li8txvm0m2wl05",
   "https://down-bs-br.img.susercontent.com/file/br-11134207-7r98o-lywceo0a82ad56",
@@ -206,6 +207,7 @@
   "https://http2.mlstatic.com/D_Q_NP_2X_696266-MLA97205822349_112025-AB.jpg",
   "https://http2.mlstatic.com/D_Q_NP_2X_700512-MLB119356118709_102026-AB.jpg",
   "https://http2.mlstatic.com/D_Q_NP_2X_704811-MLA118636981993_102026-AB.jpg",
+  "https://http2.mlstatic.com/D_Q_NP_2X_709681-MLA113660184429_062026-AB.jpg",
   "https://http2.mlstatic.com/D_Q_NP_2X_719608-MLA119298456538_112026-AB.jpg",
   "https://http2.mlstatic.com/D_Q_NP_2X_750767-MLA120880534596_112026-AB.jpg",
   "https://http2.mlstatic.com/D_Q_NP_2X_753003-MLA120147428973_102026-AB.jpg",
@@ -255,6 +257,7 @@
   "frigideira profissional 24 cm ceramica antiaderente fundo triplo",
   "impressora multifuncional brother dcp t436w tanque de tinta colorida",
   "impressora multifuncional epson ecotank l3250",
+  "impressora multifuncional epson ecotank l4360 wi fi",
   "kit 10 potes 750 ml com tampa trava",
   "kit 2 cameras de seguranca woosh a28b full hd lente dupla",
   "kit 2 lousas lcd infantis para escrever e desenhar 8 5 polegadas",
@@ -306,13 +309,13 @@
  "story_ultimo": "2026-12-30-10",
  "reel_ultimo": "2026-12-29-11",
  "threads_ultimo": {
-  "quando": "2026-12-30T19:51:00.328821-03:00",
+  "quando": "2026-12-31T09:16:44.066772-03:00",
   "ok": true
  },
  "ultima_loja": "Mercado Livre",
  "trilha_vez": 14,
  "telegram_erro": {
-  "quando": "2026-12-31T08:20:10.903898-03:00",
+  "quando": "2026-12-31T09:16:44.066772-03:00",
   "titulo": "Mini caixa de som Bluetooth K12 para karaokê com microfone",
   "erro": "HTTP Error 400: Bad Request {\"ok\":false,\"error_code\":400,\"description\":\"Bad Request: failed to get HTTP URL content\"}"
  },
@@ -853,6 +856,30 @@
   "d0353d0825": "2026-12-30T07:07:54-03:00",
   "8bbfeafbd8": "2026-12-30T07:07:54-03:00",
   "c880100eb7": "2026-12-30T07:07:54-03:00",
-  "4ed9ddd3d3": "2026-12-30T07:07:54-03:00"
+  "4ed9ddd3d3": "2026-12-30T07:07:54-03:00",
+  "2a8d8e9d7b": "2026-12-31T09:16:44-03:00",
+  "94d1bb330e": "2026-12-31T09:16:44-03:00",
+  "4b4408186c": "2026-12-31T09:16:44-03:00",
+  "562d85b5fb": "2026-12-31T09:16:44-03:00",
+  "6f03a33ba3": "2026-12-31T09:16:44-03:00",
+  "68bea3d3cf": "2026-12-31T09:16:44-03:00",
+  "3be5796863": "2026-12-31T09:16:44-03:00",
+  "5c4b752af1": "2026-12-31T09:16:44-03:00",
+  "c27f09792c": "2026-12-31T09:16:44-03:00",
+  "6e570abdb4": "2026-12-31T09:16:44-03:00",
+  "d3225b3eab": "2026-12-31T09:16:44-03:00",
+  "547c2f8c0e": "2026-12-31T09:16:44-03:00",
+  "774a2fa08b": "2026-12-31T09:16:44-03:00",
+  "d635333673": "2026-12-31T09:16:44-03:00",
+  "f802507669": "2026-12-31T09:16:44-03:00",
+  "9d2668c4a2": "2026-12-31T09:16:44-03:00",
+  "9da159f56d": "2026-12-31T09:16:44-03:00",
+  "574242343b": "2026-12-31T09:16:44-03:00",
+  "ecab1959b6": "2026-12-31T09:16:44-03:00",
+  "915a2ed311": "2026-12-31T09:16:44-03:00",
+  "1318105b24": "2026-12-31T09:16:44-03:00",
+  "03dfa404ab": "2026-12-31T09:16:44-03:00",
+  "78135e9856": "2026-12-31T09:16:44-03:00",
+  "dad3ba1151": "2026-12-31T09:16:44-03:00"
  }
 }
