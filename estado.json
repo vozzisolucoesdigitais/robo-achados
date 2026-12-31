@@ -303,19 +303,30 @@
   "travesseiro ortopedico cervical ajustavel",
   "video porteiro intelbras ivr 1010"
  ],
- "midia_pendente": [],
+ "midia_pendente": [
+  {
+   "tipo": "story",
+   "arquivo": "story-20261231-1554-9e8be5.mp4",
+   "link_afiliado": "https://s.shopee.com.br/3g5yHsQFnX",
+   "titulo": "Teclado gamer semi-mecânico RGB anti-ghosting",
+   "imagem_url": "https://down-bs-br.img.susercontent.com/file/br-11134207-7r98o-mcw6gui5vk1e01",
+   "legenda": "🔥 Teclado gamer semi-mecânico RGB anti-ghosting\n\nDe R$ 149,54\n💰 Por R$ 38,88 na Shopee\n\n💬 Comente EU QUERO que eu te mando o link no direct!\n🔗 Ou pegue no link da bio.\n\nPreço pode mudar a qualquer momento. #publi #achadinhos #linkdeafiliado #homeoffice #setup #ofertas #promocao",
+   "loja": "Shopee",
+   "tentativas": 0
+  }
+ ],
  "story_ultima_loja": "Mercado Livre",
  "reel_ultima_loja": "Shopee",
- "story_ultimo": "2026-12-30-10",
+ "story_ultimo": "2026-12-31-15",
  "reel_ultimo": "2026-12-29-11",
  "threads_ultimo": {
   "quando": "2026-12-31T09:16:44.066772-03:00",
   "ok": true
  },
  "ultima_loja": "Mercado Livre",
- "trilha_vez": 14,
+ "trilha_vez": 15,
  "telegram_erro": {
-  "quando": "2026-12-31T09:16:44.066772-03:00",
+  "quando": "2026-12-31T15:54:30.911373-03:00",
   "titulo": "Mini caixa de som Bluetooth K12 para karaokê com microfone",
   "erro": "HTTP Error 400: Bad Request {\"ok\":false,\"error_code\":400,\"description\":\"Bad Request: failed to get HTTP URL content\"}"
  },
