@@ -312,7 +312,7 @@
  "ultima_loja": "Mercado Livre",
  "trilha_vez": 14,
  "telegram_erro": {
-  "quando": "2026-12-30T19:51:00.328821-03:00",
+  "quando": "2026-12-31T08:20:10.903898-03:00",
   "titulo": "Mini caixa de som Bluetooth K12 para karaokê com microfone",
   "erro": "HTTP Error 400: Bad Request {\"ok\":false,\"error_code\":400,\"description\":\"Bad Request: failed to get HTTP URL content\"}"
  },
