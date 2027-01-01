@@ -156,7 +156,8 @@
   "https://s.shopee.com.br/115D6yWUGZ": "2026-12-30T19:51:00.328821-03:00",
   "https://meli.la/12oF4E3": "2026-12-31T09:16:44.066772-03:00",
   "https://s.shopee.com.br/3g5yHsQFnX": "2026-12-31T15:54:42.065526-03:00",
-  "https://meli.la/1byNNEN": "2026-12-31T17:09:54.057740-03:00"
+  "https://meli.la/1byNNEN": "2026-12-31T17:09:54.057740-03:00",
+  "https://meli.la/1rdYuby": "2027-01-01T10:00:27.564881-03:00"
  },
  "meta_ultimo": "2026-12-31-09",
  "meta_ultima_loja": "Mercado Livre",
@@ -204,6 +205,7 @@
   "https://http2.mlstatic.com/D_Q_NP_2X_624414-MLA111232702687_052026-AB.jpg",
   "https://http2.mlstatic.com/D_Q_NP_2X_635463-MLA99484900890_112025-AB.jpg",
   "https://http2.mlstatic.com/D_Q_NP_2X_637830-MLA111944885957_052026-AB.jpg",
+  "https://http2.mlstatic.com/D_Q_NP_2X_641445-MLA107256158981_022026-AB.jpg",
   "https://http2.mlstatic.com/D_Q_NP_2X_653368-MLA107759717948_032026-AB.jpg",
   "https://http2.mlstatic.com/D_Q_NP_2X_662172-MLA111321258724_052026-AB.jpg",
   "https://http2.mlstatic.com/D_Q_NP_2X_684399-MLA113374355923_062026-AB.jpg",
@@ -263,6 +265,7 @@
   "impressora multifuncional brother dcp t436w tanque de tinta colorida",
   "impressora multifuncional epson ecotank l3250",
   "impressora multifuncional epson ecotank l4360 wi fi",
+  "impressora multifuncional hp deskjet ink advantage 2975 colorida",
   "kit 10 potes 750 ml com tampa trava",
   "kit 2 cameras de seguranca woosh a28b full hd lente dupla",
   "kit 2 lousas lcd infantis para escrever e desenhar 8 5 polegadas",
@@ -310,19 +313,8 @@
   "travesseiro ortopedico cervical ajustavel",
   "video porteiro intelbras ivr 1010"
  ],
- "midia_pendente": [
-  {
-   "tipo": "story",
-   "arquivo": "story-20270101-1000-acfcf8.mp4",
-   "link_afiliado": "https://meli.la/1rdYuby",
-   "titulo": "Impressora multifuncional HP DeskJet Ink Advantage 2975 colorida",
-   "imagem_url": "https://http2.mlstatic.com/D_Q_NP_2X_641445-MLA107256158981_022026-AB.jpg",
-   "legenda": "🔥 Impressora multifuncional HP DeskJet Ink Advantage 2975 colorida\n\nDe R$ 712,86\n💰 Por R$ 474,99 no Mercado Livre\n\n💬 Comente EU QUERO que eu te mando o link no direct!\n🔗 Ou pegue no link da bio.\n\nPreço pode mudar a qualquer momento. #publi #achadinhos #linkdeafiliado #homeoffice #setup #ofertas #promocao",
-   "loja": "Mercado Livre",
-   "tentativas": 0
-  }
- ],
- "story_ultima_loja": "Shopee",
+ "midia_pendente": [],
+ "story_ultima_loja": "Mercado Livre",
  "reel_ultima_loja": "Mercado Livre",
  "story_ultimo": "2027-01-01-10",
  "reel_ultimo": "2026-12-31-17",
