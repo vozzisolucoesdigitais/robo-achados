@@ -72,7 +72,8 @@
   "https://s.shopee.com.br/1gKtuEkG7g": "2026-12-28T09:07:54.064112-03:00",
   "https://meli.la/1u2eEAz": "2026-12-28T10:35:03.533657-03:00",
   "https://s.shopee.com.br/8po4RPNrD1": "2026-12-28T11:40:35.325746-03:00",
-  "https://meli.la/115XeiZ": "2026-12-28T12:34:46.820348-03:00"
+  "https://meli.la/115XeiZ": "2026-12-28T12:34:46.820348-03:00",
+  "https://s.shopee.com.br/6q303k4bEn": "2027-01-01T10:00:15.826032-03:00"
  },
  "shopee": [],
  "meta_postados": {
@@ -309,17 +310,28 @@
   "travesseiro ortopedico cervical ajustavel",
   "video porteiro intelbras ivr 1010"
  ],
- "midia_pendente": [],
+ "midia_pendente": [
+  {
+   "tipo": "story",
+   "arquivo": "story-20270101-1000-acfcf8.mp4",
+   "link_afiliado": "https://meli.la/1rdYuby",
+   "titulo": "Impressora multifuncional HP DeskJet Ink Advantage 2975 colorida",
+   "imagem_url": "https://http2.mlstatic.com/D_Q_NP_2X_641445-MLA107256158981_022026-AB.jpg",
+   "legenda": "🔥 Impressora multifuncional HP DeskJet Ink Advantage 2975 colorida\n\nDe R$ 712,86\n💰 Por R$ 474,99 no Mercado Livre\n\n💬 Comente EU QUERO que eu te mando o link no direct!\n🔗 Ou pegue no link da bio.\n\nPreço pode mudar a qualquer momento. #publi #achadinhos #linkdeafiliado #homeoffice #setup #ofertas #promocao",
+   "loja": "Mercado Livre",
+   "tentativas": 0
+  }
+ ],
  "story_ultima_loja": "Shopee",
  "reel_ultima_loja": "Mercado Livre",
- "story_ultimo": "2026-12-31-15",
+ "story_ultimo": "2027-01-01-10",
  "reel_ultimo": "2026-12-31-17",
  "threads_ultimo": {
   "quando": "2026-12-31T09:16:44.066772-03:00",
   "ok": true
  },
- "ultima_loja": "Mercado Livre",
- "trilha_vez": 16,
+ "ultima_loja": "Shopee",
+ "trilha_vez": 17,
  "telegram_erro": {
   "quando": "2026-12-31T20:55:51.135031-03:00",
   "titulo": "Mini caixa de som Bluetooth K12 para karaokê com microfone",
